@@ -9,6 +9,7 @@ import { useFullscreen } from '@/hooks/useFullscreen';
 import { useIsLightUi } from '@/lib/uiTheme';
 import { LightFrame, LightPhoto, LIGHT } from '@/components/light/LightFrame';
 import { parseEmail, parseLetter, splitQuotedEmails } from '@/lib/readingEmails';
+import { ReadingEditor } from '@/components/MaterialEditors';
 
 // Light layout: 20px reading text at the default size (18px on a phone).
 const LIGHT_PARA_SIZES = ['text-base', 'text-[17px] sm:text-lg', 'text-lg sm:text-[20px]', 'text-[20px] sm:text-[23px]', 'text-[22px] sm:text-[27px]'];
@@ -215,7 +216,7 @@ function LightParagraph({ p, words, speakers, size, dropCap = false }) {
 // hideSave / onComplete: an Aurora Business student opens the lesson's reading from their course (2026-11-28) — no
 // Save, and an "I've read it" button at the end records it as done.
 // name: the saved activity's name, for the kicker ("FIRST STEPS · UNIT 3 · READING"); optional.
-export default function ReadingTextActivity({ activity, onClose, onDerive, hideSave, onComplete, name }) {
+export default function ReadingTextActivity({ activity, onClose, onDerive, hideSave, onComplete, name, onSaveMaterial }) {
     const navigate = useNavigate();
     const [bgUrl, setBgUrl]             = useState(null);
     const [showSave, setShowSave]       = useState(false);
@@ -235,6 +236,7 @@ export default function ReadingTextActivity({ activity, onClose, onDerive, hideS
     const canDerive   = typeof onDerive === 'function' && paragraphs.length > 0;
     const { dek, byline, pull, caption } = magazineExtras(activity);
     const kicker = kickerFromName(name);
+    const [editing, setEditing] = useState(false); // ✎ Edit inside the activity (teacher, saved reading; 2026-11-29)
     const leftRef = useRef(null);
     const stickyTop = useStickyTop(leftRef, light);
     const [readDone, setReadDone] = useState(false);
@@ -309,6 +311,7 @@ export default function ReadingTextActivity({ activity, onClose, onDerive, hideS
                     <LightFrame ground="#FAF6F0"
                         eyebrow={`Reading text · ${paragraphs.length} paragraph${paragraphs.length === 1 ? '' : 's'}`} title={activity.topic}
                         extra={<>
+                            {onSaveMaterial && !editing && <button type="button" onClick={() => setEditing(true)} className={LIGHT.iconBtn} title="Edit the reading" data-testid="reading-edit">✎ Edit</button>}
                             {vocabulary.length > 0 && <button type="button" onClick={() => setShowVocab(v => !v)} className={LIGHT.iconBtn} title="Toggle vocabulary (V)">{showVocab ? 'Hide words' : 'Words'}</button>}
                             <button type="button" onClick={() => window.print()} className={tool} title="Download as PDF">PDF</button>
                         </>}
@@ -338,7 +341,8 @@ export default function ReadingTextActivity({ activity, onClose, onDerive, hideS
                             {/* Magazine layout "A · Foto ao lado" (2026-11-28, mockup artifact WbHv5SHyEP9Ezv8a6oq8yH): photo +
                                 vocabulary on the left, sticky; the article on the right. Below 900px it stacks — photo,
                                 caption, article, then the vocabulary last (the left column becomes `contents`). */}
-                            <div className="grid grid-cols-1 min-[900px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-4 min-[900px]:gap-11" data-reading-layout>
+                            {editing && <div className="max-w-[900px] w-full mx-auto"><ReadingEditor activity={activity} onCancel={() => setEditing(false)} onSave={async c => { await onSaveMaterial(c); setEditing(false); }} /></div>}
+                            {!editing && <div className="grid grid-cols-1 min-[900px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-4 min-[900px]:gap-11" data-reading-layout>
                                 <div className="contents min-[900px]:flex min-[900px]:flex-col min-[900px]:gap-4 min-[900px]:sticky min-[900px]:self-start" style={{ top: stickyTop }} ref={leftRef} data-reading-left>
                                     <div className="order-1 min-[900px]:order-none relative aspect-[16/10] min-[900px]:aspect-[4/5] min-[900px]:max-h-[56vh] rounded-[14px] overflow-hidden bg-[#EDE6DB]" data-reading-photo>
                                         {bgUrl && <img src={bgUrl} alt="" className="absolute inset-0 w-full h-full object-cover" />}
@@ -398,7 +402,7 @@ export default function ReadingTextActivity({ activity, onClose, onDerive, hideS
                                         </div>
                                     )}
                                 </article>
-                            </div>
+                            </div>}
                         </div>
                     </LightFrame>
                 </div>

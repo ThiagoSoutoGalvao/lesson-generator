@@ -13,13 +13,15 @@ use Illuminate\Http\Request;
  */
 class ActivityTextController extends Controller
 {
-    public const TYPES = ['picture_prompts', 'discussion_questions', 'story_builder'];
+    public const TYPES = ['picture_prompts', 'discussion_questions', 'story_builder', 'reading_text', 'presentation'];
 
     public function update(Request $request, Activity $activity)
     {
         abort_if($activity->user_id !== auth()->id(), 403);
         abort_unless(in_array($activity->type, self::TYPES, true), 422, 'This activity type cannot be edited here yet.');
         if ($activity->type === 'story_builder') return $this->updateStories($request, $activity);
+        if ($activity->type === 'reading_text') return $this->updateReading($request, $activity);
+        if ($activity->type === 'presentation') return $this->updateSlides($request, $activity);
 
         $items = $activity->type === 'picture_prompts' ? 'prompts' : 'questions';
         $lines = $activity->type === 'picture_prompts' ? 'starters' : 'follow_ups';
@@ -51,6 +53,94 @@ class ActivityTextController extends Controller
         if (array_key_exists('targets', $in)) $content['targets'] = $tidy($in['targets']);
 
         $activity->update(['content' => $content]);
+        return response()->json(['activity' => $activity->fresh()]);
+    }
+
+    /**
+     * Reading, edited inside the activity (2026-11-29): title, intro line, byline, each paragraph (same number of
+     * paragraphs), the glossary (words can be fixed, removed or added) and the pulled quote. The screen warns about a
+     * glossary word that is no longer in the text before saving; here a pulled quote whose sentence is gone is dropped
+     * (ClaudeService::tidyMagazineExtras). Activities made from the reading are not remade (the card's
+     * "Write a new version" does that).
+     */
+    private function updateReading(Request $request, Activity $activity)
+    {
+        $saved = (array) ($activity->content['paragraphs'] ?? []);
+        $request->validate([
+            'content'                         => ['required', 'array'],
+            'content.topic'                   => ['required', 'string', 'max:200'],
+            'content.dek'                     => ['nullable', 'string', 'max:300'],
+            'content.byline'                  => ['nullable', 'array'],
+            'content.byline.name'             => ['nullable', 'string', 'max:80'],
+            'content.byline.role'             => ['nullable', 'string', 'max:80'],
+            'content.byline.company'          => ['nullable', 'string', 'max:120'],
+            'content.paragraphs'              => ['required', 'array', 'size:' . count($saved)],
+            'content.paragraphs.*'            => ['required', 'string', 'max:4000'],
+            'content.vocabulary'              => ['present', 'array', 'max:20'],
+            'content.vocabulary.*.word'       => ['required', 'string', 'max:80'],
+            'content.vocabulary.*.definition' => ['required', 'string', 'max:300'],
+            'content.pull'                    => ['nullable', 'array'],
+            'content.pull.after'              => ['nullable', 'integer', 'min:0'],
+            'content.pull.text'               => ['nullable', 'string', 'max:300'],
+        ], [
+            'content.paragraphs.*.required'       => 'A paragraph can’t be empty.',
+            'content.paragraphs.size'             => 'The number of paragraphs cannot change here.',
+            'content.vocabulary.*.word.required'  => 'Every word in the list needs some text.',
+            'content.vocabulary.*.definition.required' => 'Every word in the list needs a definition.',
+        ]);
+
+        $in = $request->input('content');
+        $c = $activity->content;
+        $c['topic'] = trim($in['topic']);
+        // Paragraphs keep their own line breaks (emails, dialogues), only the edges are trimmed.
+        $c['paragraphs'] = array_map(fn ($p) => trim(str_replace("\r", '', $p)), $in['paragraphs']);
+        $c['vocabulary'] = array_values(array_map(fn ($v) => ['word' => trim($v['word']), 'definition' => trim($v['definition'])], $in['vocabulary']));
+
+        $dek = trim((string) ($in['dek'] ?? ''));
+        if ($dek === '') unset($c['dek']); else $c['dek'] = $dek;
+        $b = array_filter(array_map(fn ($v) => trim((string) $v), (array) ($in['byline'] ?? [])), fn ($v) => $v !== '');
+        if (empty($b['name'])) unset($c['byline']); else $c['byline'] = array_intersect_key($b, array_flip(['name', 'role', 'company']));
+        $pull = (array) ($in['pull'] ?? []);
+        if (trim((string) ($pull['text'] ?? '')) === '') unset($c['pull']); else $c['pull'] = ['after' => (int) ($pull['after'] ?? 0), 'text' => $pull['text']];
+        if (isset($c['pull'])) {
+            // the quote must still be a sentence of the text, after a paragraph that isn't the last
+            $tidy = \App\Services\ClaudeService::tidyMagazineExtras(['paragraphs' => $c['paragraphs'], 'pull' => $c['pull']]);
+            if (isset($tidy['pull'])) $c['pull'] = $tidy['pull']; else unset($c['pull']);
+        }
+
+        $activity->update(['content' => $c]);
+        return response()->json(['activity' => $activity->fresh()]);
+    }
+
+    /** Presentation, edited inside the activity (2026-11-29): each slide's title, rule, form and examples; same slides. */
+    private function updateSlides(Request $request, Activity $activity)
+    {
+        $saved = (array) ($activity->content['slides'] ?? []);
+        $request->validate([
+            'content'                   => ['required', 'array'],
+            'content.slides'            => ['required', 'array', 'size:' . count($saved)],
+            'content.slides.*.title'    => ['required', 'string', 'max:300'],
+            'content.slides.*.rule'     => ['nullable', 'string', 'max:2000'],
+            'content.slides.*.form'     => ['nullable', 'string', 'max:1000'],
+            'content.slides.*.examples' => ['present', 'array', 'max:10'],
+            'content.slides.*.examples.*' => ['nullable', 'string', 'max:500'],
+        ], [
+            'content.slides.*.title.required' => 'Every slide needs a title.',
+            'content.slides.size'             => 'The number of slides cannot change here.',
+        ]);
+
+        $in = $request->input('content.slides');
+        $c = $activity->content;
+        foreach ($saved as $i => $slide) {
+            $slide['title'] = trim($in[$i]['title']);
+            $rule = trim((string) ($in[$i]['rule'] ?? ''));
+            $form = trim((string) ($in[$i]['form'] ?? ''));
+            if ($rule === '') unset($slide['rule']); else $slide['rule'] = $rule;
+            if ($form === '') unset($slide['form']); else $slide['form'] = $form;
+            $slide['examples'] = array_values(array_filter(array_map(fn ($e) => trim((string) $e), $in[$i]['examples']), fn ($e) => $e !== ''));
+            $c['slides'][$i] = $slide;
+        }
+        $activity->update(['content' => $c]);
         return response()->json(['activity' => $activity->fresh()]);
     }
 

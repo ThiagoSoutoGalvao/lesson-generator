@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { ITEM_SPECS, saveItems } from '@/lib/itemEdit';
+import { saveMaterial } from '@/components/MaterialEditors';
 import QuizActivity from '@/components/QuizActivity';
 import FlashcardActivity from '@/components/FlashcardActivity';
 import UnjumbleActivity from '@/components/UnjumbleActivity';
@@ -86,10 +87,18 @@ export default function ActivityRenderer({ content, savedId = null, name = null,
             onContentChange?.(saved);
         }
         : null;
+    // Reading / Presentation edited inside the activity (2026-11-29).
+    const onSaveMaterial = savedId && (type === 'reading_text' || type === 'presentation')
+        ? async content => {
+            const saved = await saveMaterial(savedId, content);
+            setLive(saved);
+            onContentChange?.(saved);
+        }
+        : null;
     if (type === 'quiz') return <QuizActivity quiz={live} onClose={onClose} onEditItems={onEditItems} />;
-    if (type === 'reading_text') return <ReadingTextActivity activity={live} name={name} onClose={onClose} onDerive={onDerive} />;
+    if (type === 'reading_text') return <ReadingTextActivity activity={live} name={name} onClose={onClose} onDerive={onDerive} onSaveMaterial={onSaveMaterial} />;
     const Speaking = SPEAKING[type];
     if (Speaking) return <Speaking activity={live} onClose={onClose} savedId={savedId} onTargetsChange={onTargetsChange} onContentChange={onContentChange} onEditItems={onEditItems} />;
     const Component = OTHERS[type];
-    return Component ? <Component activity={live} onClose={onClose} onEditItems={onEditItems} /> : null;
+    return Component ? <Component activity={live} onClose={onClose} onEditItems={onEditItems} onSaveMaterial={onSaveMaterial} /> : null;
 }

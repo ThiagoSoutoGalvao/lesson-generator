@@ -78,6 +78,47 @@ class ActivityTextEditTest extends TestCase
         $this->actingAs($u)->patchJson("/api/activities/{$a->id}/text", ['content' => ['stories' => [['steps' => [['ask' => ''], ['ask' => 'y']]], []]]])->assertStatus(422);
     }
 
+    public function test_reading_text_glossary_and_pulled_quote(): void
+    {
+        $u = User::factory()->create();
+        $a = $this->make($u, 'reading_text', ['topic' => 'A day', 'keyword' => 'office', 'level' => 'A2',
+            'paragraphs' => ['I check emails first.', 'The meetings are short but useful.', 'I go home at six.'],
+            'vocabulary' => [['word' => 'check emails', 'definition' => 'read messages']],
+            'pull' => ['after' => 1, 'text' => 'The meetings are short but useful.'], 'dek' => 'Old intro.']);
+        $this->actingAs($u)->patchJson("/api/activities/{$a->id}/text", ['content' => [
+            'topic' => 'My day', 'dek' => '', 'byline' => ['name' => 'Camila', 'role' => 'Assistant', 'company' => ''],
+            'paragraphs' => ["I read my emails first.\nThen coffee.", 'The meetings are long.', 'I go home at six.'],
+            'vocabulary' => [['word' => 'read my emails', 'definition' => 'look at messages'], ['word' => 'coffee', 'definition' => 'a hot drink']],
+            'pull' => ['after' => 1, 'text' => 'The meetings are short but useful.'],
+        ]])->assertOk();
+        $c = $a->fresh()->content;
+        $this->assertSame("I read my emails first.\nThen coffee.", $c['paragraphs'][0]); // line breaks kept
+        $this->assertSame('My day', $c['topic']);
+        $this->assertCount(2, $c['vocabulary']);
+        $this->assertArrayNotHasKey('pull', $c);  // its sentence is gone from the text
+        $this->assertArrayNotHasKey('dek', $c);
+        $this->assertSame(['name' => 'Camila', 'role' => 'Assistant'], $c['byline']);
+        $this->assertSame('office', $c['keyword']);
+
+        $this->actingAs($u)->patchJson("/api/activities/{$a->id}/text", ['content' => ['topic' => 'x', 'paragraphs' => ['only one'], 'vocabulary' => []]])->assertStatus(422);
+    }
+
+    public function test_presentation_slide_edit(): void
+    {
+        $u = User::factory()->create();
+        $a = $this->make($u, 'presentation', ['topic' => 'Present simple', 'slides' => [
+            ['title' => 'Routines', 'rule' => 'Use it for habits.', 'examples' => ['I **work** at nine.'], 'color' => 'blue'],
+            ['title' => 'He / she', 'rule' => 'Add -s.', 'form' => 'he + verb-s', 'examples' => ['She works.']],
+        ]]);
+        $this->actingAs($u)->patchJson("/api/activities/{$a->id}/text", ['content' => ['slides' => [
+            ['title' => 'Routines', 'rule' => 'Use it for habits.', 'form' => '', 'examples' => ['I **work** at nine.']],
+            ['title' => 'He, she, it', 'rule' => 'Add -s or -es.', 'form' => '', 'examples' => ['She works.', '', 'He watches TV.']],
+        ]]])->assertOk();
+        $s = $a->fresh()->content['slides'];
+        $this->assertSame(['title' => 'He, she, it', 'rule' => 'Add -s or -es.', 'examples' => ['She works.', 'He watches TV.']], $s[1]);
+        $this->assertSame('blue', $s[0]['color']);
+    }
+
     public function test_refuses_other_owners_other_types_wrong_count_and_empty_questions(): void
     {
         $u = User::factory()->create();

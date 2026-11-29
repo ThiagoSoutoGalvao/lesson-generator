@@ -161,6 +161,13 @@ times, who writes the placement test, what happens when a group falls to 2, cert
 ---
 
 ## 7. Done so far (newest first)
+- **2026-11-29** — **Edit Reading and Presentation inside the activity** (a teacher asked; the card's "Edit text" / "Write a
+  new version" stay). Reading: **✎ Edit** in the header opens the whole reading (title, intro line, name line, every
+  paragraph, pulled quote, "Words in this text" — fix, remove or add words). On Save a **glossary check** lists any word no
+  longer in the text: remove it and save / keep it and save / go back. A pulled quote whose sentence is gone is warned
+  about and dropped by the server. Presentation: **✎ Edit slide** (title, rule, form, examples). Same number of paragraphs /
+  slides; activities made from the material are not remade. `ActivityTextController` (+ reading_text, presentation),
+  `MaterialEditors.jsx`. Tests 6/6, QA `qa_material_edit.mjs` 10/10.
 - **2026-11-28** — **✎ Edit inside the activity for 13 more templates** (his groups 1 + 2; gap-fills and Listening left out
   on purpose: gap spacing is fragile, listening lines are recorded). Quiz, True/False, MC Reading, Odd One Out, Signs &
   Notices, Flashcards, Unjumble, Error Correction, Role-play, Debate, Mini presentation: ✎ Edit on the item on screen,

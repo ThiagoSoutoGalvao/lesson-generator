@@ -7,6 +7,7 @@ import { useDisplay } from '@/hooks/useDisplay';
 import { useFullscreen } from '@/hooks/useFullscreen';
 import { useIsLightUi } from '@/lib/uiTheme';
 import { LightFrame, LightPhoto, LIGHT } from '@/components/light/LightFrame';
+import { SlideEditor } from '@/components/MaterialEditors';
 
 const TITLE_SIZES   = ['text-3xl',  'text-4xl',  'text-5xl',  'text-6xl',  'text-7xl'];
 const LIGHT_TITLE_SIZES = ['text-2xl', 'text-[26px] sm:text-3xl', 'text-[28px] sm:text-[40px]', 'text-[32px] sm:text-[48px]', 'text-[36px] sm:text-[56px]'];
@@ -38,7 +39,8 @@ function parseText(text, accentClass) {
 // student, same as every other template's hideSave, and there was previously no finish signal at
 // all (nothing to record for a teacher's own use). Completion, no score — like the other
 // slide/reveal-through templates, it fires once the last slide is reached.
-export default function GrammarExplainerActivity({ activity, onClose, onComplete, hideSave }) {
+export default function GrammarExplainerActivity({ activity, onClose, onComplete, hideSave, onSaveMaterial }) {
+    const [editing, setEditing] = useState(false); // ✎ Edit this slide inside the activity (teacher, saved presentation; 2026-11-29)
     const navigate = useNavigate();
     const [slideIdx, setSlideIdx]         = useState(0);
     const [direction, setDirection]       = useState('next');
@@ -133,7 +135,10 @@ export default function GrammarExplainerActivity({ activity, onClose, onComplete
                 <div className="print:hidden">
                     <LightFrame
                         eyebrow={`Presentation · slide ${slideIdx + 1} of ${total}`} title={activity.topic}
-                        extra={<button type="button" onClick={() => window.print()} className={`${LIGHT.iconBtn} hidden md:grid`} title="Download as PDF">PDF</button>}
+                        extra={<>
+                            {onSaveMaterial && !editing && <button type="button" onClick={() => setEditing(true)} className={LIGHT.iconBtn} title="Edit this slide" data-testid="slide-edit">✎ Edit slide</button>}
+                            <button type="button" onClick={() => window.print()} className={`${LIGHT.iconBtn} hidden md:grid`} title="Download as PDF">PDF</button>
+                        </>}
                         onSave={hideSave ? null : () => setShowSave(true)} isFullscreen={isFullscreen} onFullscreen={toggleFullscreen} onClose={onClose}
                         overlay={!hideSave && showSave ? <SavePanel activity={activity} onDone={() => setShowSave(false)} /> : null}
                     >
@@ -146,6 +151,13 @@ export default function GrammarExplainerActivity({ activity, onClose, onComplete
                                     </button>
                                 ))}
                             </nav>
+                            {editing ? (
+                                <SlideEditor key={slideIdx} slide={slide} index={slideIdx} onCancel={() => setEditing(false)}
+                                    onSave={async changed => {
+                                        await onSaveMaterial({ slides: slides.map((sl, i) => (i === slideIdx ? changed : { title: sl.title, rule: sl.rule ?? '', form: sl.form ?? '', examples: sl.examples ?? [] })) });
+                                        setEditing(false);
+                                    }} />
+                            ) : <>
                             <div key={`${slideIdx}-${direction}`} className={`slide-content flex flex-col gap-4 sm:gap-5 ${direction === 'next' ? 'pres-enter-right' : 'pres-enter-left'}`}>
                                 <h1 className={`stagger-block font-display ${LIGHT_TITLE_SIZES[fontSizeIdx]} font-semibold leading-tight`}>{slide.title}</h1>
                                 {/* Photo top-left, growing to fill the height beside the examples, so neither column ends in
@@ -179,6 +191,7 @@ export default function GrammarExplainerActivity({ activity, onClose, onComplete
                                 <button type="button" onClick={handlePrev} disabled={slideIdx === 0} className={`${LIGHT.secondary} disabled:opacity-40 disabled:cursor-default`}>← Previous</button>
                                 <button type="button" onClick={handleNext} disabled={slideIdx === total - 1} className={LIGHT.primary}>{slideIdx === total - 1 ? 'Last slide' : 'Next slide'}</button>
                             </div>
+                            </>}
                         </div>
                     </LightFrame>
                 </div>
