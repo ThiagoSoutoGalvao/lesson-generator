@@ -217,7 +217,7 @@ export default function WordCategorisationActivity({ activity, onClose, onComple
                                             onClick={() => onClickWord(w, 'pool')}
                                             aria-pressed={isSel}
                                             className={`${L_TILE_SIZES[sizeIdx]} min-h-12 rounded-xl px-4 py-2 font-semibold text-[#271D62] cursor-pointer select-none
-                                                ${isSel ? 'ring-2 ring-[#E0521F] border border-[#E0521F] bg-[#FFF5F0]' : flashWrong ? LIGHT.wrong : 'border border-[#DDE1E8] bg-white hover:bg-[#F6F7F9]'}`}>
+                                                ${isSel ? 'ring-2 ring-[color:var(--tone)] border border-[color:var(--tone)] bg-[#FFF5F0]' : flashWrong ? LIGHT.wrong : 'border border-[#DDE1E8] bg-white hover:bg-[#F6F7F9]'}`}>
                                             {w}
                                         </button>
                                     );
@@ -239,10 +239,10 @@ export default function WordCategorisationActivity({ activity, onClose, onComple
                                 <section key={cat.name} aria-label={cat.name}
                                     onDragOver={e => e.preventDefault()} onDrop={e => onDropCategory(e, cat.name)}
                                     onClick={() => onClickCategory(cat.name)}
-                                    className={`${LIGHT.card} p-4 sm:p-5 flex flex-col gap-3 min-h-40 ${target ? 'cursor-pointer ring-2 ring-[#E0521F]/50 hover:bg-[#FFF5F0]' : ''}`}>
+                                    className={`${LIGHT.card} p-4 sm:p-5 flex flex-col gap-3 min-h-40 ${target ? 'cursor-pointer ring-2 ring-[color:var(--tone)]/50 hover:bg-[#FFF5F0]' : ''}`}>
                                     <div className="flex items-center gap-3">
                                         <h2 className={`font-display ${L_HEAD_SIZES[sizeIdx]} font-semibold flex-1`}>{cat.name}</h2>
-                                        {target && <button type="button" onClick={e => { e.stopPropagation(); onClickCategory(cat.name); }} className={`${LIGHT.iconBtn} text-[#E0521F]`}>Put it here</button>}
+                                        {target && <button type="button" onClick={e => { e.stopPropagation(); onClickCategory(cat.name); }} className={`${LIGHT.iconBtn} text-[color:var(--tone)]`}>Put it here</button>}
                                     </div>
                                     <div className="flex flex-wrap gap-2">
                                         {here.map(w => (

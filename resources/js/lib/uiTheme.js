@@ -6,18 +6,36 @@ import { TRILHAS } from '@/lib/trilhas';
 // light — the page frame (Layout reads useIsLightUi), the screen itself, and any activity launched inside it.
 // Every other screen keeps the "Aurora Night" look. Moving the whole app to light later = set it everywhere.
 
+// 2026-12-01: other trilhas can use the light theme too (TRILHAS[t].theme = 'light'), each with its own palette
+// (TRILHAS[t].tone → <html data-tone="…">, colours in app.css). Business keeps coral (no tone). Business-only
+// behaviour (group wording, taught marker, magazine extras, light-only formats) asks isBusinessCourse instead.
+
 let holders = 0;
+const tones = [];   // the tone of each mounted holder; the last one wins
 const listeners = new Set();
 const apply = () => {
     const on = holders > 0;
+    const tone = on ? tones[tones.length - 1] : null;
     if (on) document.documentElement.dataset.ui = 'light';
     else delete document.documentElement.dataset.ui;
+    if (tone) document.documentElement.dataset.tone = tone;
+    else delete document.documentElement.dataset.tone;
     listeners.forEach(fn => fn());
 };
 
-/** Is this course part of Aurora Business (and so drawn in the light theme)? */
-export function isLightCourse(trilha) {
+/** Is this course part of Aurora Business (group course: group wording, taught marker, the business grids…)? */
+export function isBusinessCourse(trilha) {
     return TRILHAS[trilha]?.program === 'business';
+}
+
+/** The light palette a course uses (null = the Business coral). */
+export function toneOf(trilha) {
+    return TRILHAS[trilha]?.tone ?? null;
+}
+
+/** Is this course drawn in the light theme (every Business course, and trilhas moved to it)? */
+export function isLightCourse(trilha) {
+    return isBusinessCourse(trilha) || TRILHAS[trilha]?.theme === 'light';
 }
 
 // Activity types whose screen has a light version (2026-11-18). On a business course only these can be made, so
@@ -27,14 +45,15 @@ export const LIGHT_TYPES = new Set([
     'role_play', 'story_builder', 'debate', 'mini_presentation', 'listening',
 ]);
 
-/** Switch the light theme on while the calling component is mounted (and `on` is true). */
-export function useLightUi(on) {
+/** Switch the light theme on while the calling component is mounted (and `on` is true), in `tone`'s palette. */
+export function useLightUi(on, tone = null) {
     useEffect(() => {
         if (!on) return undefined;
         holders += 1;
+        tones.push(tone);
         apply();
-        return () => { holders -= 1; apply(); };
-    }, [on]);
+        return () => { holders -= 1; tones.splice(tones.lastIndexOf(tone), 1); apply(); };
+    }, [on, tone]);
 }
 
 /** Whether the light theme is on right now — for the few places that pick an image or a class by theme. */

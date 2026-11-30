@@ -119,7 +119,7 @@ export default function DiscussionQuestionsActivity({ activity, onClose, onCompl
                                     <div className="flex flex-wrap gap-2.5">
                                         {followUps.map((fu, i) => (
                                             <button key={i} type="button" onClick={() => promoteFollowUp(fu)}
-                                                className={`text-left px-4 py-2.5 rounded-xl bg-[#F6F7F9] border border-[#DDE1E8] hover:bg-[#FDEEE7] hover:border-[#E0521F] ${FOLLOW_SIZES[fontSizeIdx]} cursor-pointer`}>
+                                                className={`text-left px-4 py-2.5 rounded-xl bg-[#F6F7F9] border border-[#DDE1E8] hover:bg-[color:var(--tone-soft)] hover:border-[color:var(--tone)] ${FOLLOW_SIZES[fontSizeIdx]} cursor-pointer`}>
                                                 {fu}
                                             </button>
                                         ))}

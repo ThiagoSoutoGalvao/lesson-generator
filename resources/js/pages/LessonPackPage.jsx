@@ -15,7 +15,7 @@ import { pickFill, FILLABLE_STAGES } from '@/lib/fillStage';
 import { gridsFor, slotPrompt, defaultGrid, earlierSummary, previousLessonTypes } from '@/lib/lessonGrids';
 import { tidyFocus } from '@/lib/naming';
 import { setLessonSession } from '@/lib/lessonSession';
-import { useLightUi, isLightCourse, LIGHT_TYPES } from '@/lib/uiTheme';
+import { useLightUi, isLightCourse, isBusinessCourse, toneOf, LIGHT_TYPES } from '@/lib/uiTheme';
 
 // One course lesson as a lesson pack (Aurora Lessons Phase 1, step 4): the lesson's contents, then its saved
 // activities under Warmer → Presentation → Practice → Production. Nothing is generated here — it shows what
@@ -46,7 +46,7 @@ export default function LessonPackPage() {
     const [params, setParams] = useSearchParams();
     const part     = parts.length ? (parts.includes(params.get('part')) ? params.get('part') : parts[0]) : null;
     const code     = `${lesson}${part ?? ''}`; // "1B" — the lesson's short name
-    useLightUi(isLightCourse(trilha)); // Aurora Business courses use the light theme
+    useLightUi(isLightCourse(trilha), toneOf(trilha)); // Aurora Business courses + trilhas moved to the light theme
 
     const [activities, setActivities] = useState([]); // the whole unit; `here` below is this tab's part of it
     const [library, setLibrary]       = useState([]); // every activity of the account, for "+ From Library"
@@ -174,7 +174,7 @@ export default function LessonPackPage() {
         let reading = readingHere, pres = presHere;
         if (!reading) {
             onStep('reading');
-            const { data } = await axios.post('/api/reading/generate', { topic: r.topic, vocabulary: r.vocabulary || undefined, extra: r.extra || undefined, paragraphs: r.paragraphs, level: r.level || TRILHA_LEVEL[trilha], group: isLightCourse(trilha) || undefined });
+            const { data } = await axios.post('/api/reading/generate', { topic: r.topic, vocabulary: r.vocabulary || undefined, extra: r.extra || undefined, paragraphs: r.paragraphs, level: r.level || TRILHA_LEVEL[trilha], group: isBusinessCourse(trilha) || undefined });
             reading = await save('reading_text', data, r.topic.split(/[—:–]/)[0]);
         }
         if (!pres) {
@@ -186,7 +186,7 @@ export default function LessonPackPage() {
     }
     async function buildSlot(slot, mats = {}) {
         const body = { type: slot.type, prompt: slotPrompt(slot, trilha), level: TRILHA_LEVEL[trilha] };
-        if (isLightCourse(trilha)) body.group = true;
+        if (isBusinessCourse(trilha)) body.group = true;
         const src = sourceFor(slot, mats);
         if (src) body.source_activity_id = src.id;
         else body.topic = (toc.slice(0, 2).join('; ') || `${config.label} lesson ${lesson}`).slice(0, 200);
@@ -204,12 +204,12 @@ export default function LessonPackPage() {
     }
 
     async function fill(stage) {
-        const pick = pickFill(stage, TRILHA_LEVEL[trilha], here.map(a => a.type), isLightCourse(trilha) ? LIGHT_TYPES : null);
+        const pick = pickFill(stage, TRILHA_LEVEL[trilha], here.map(a => a.type), isBusinessCourse(trilha) ? LIGHT_TYPES : null);
         if (!pick) return;
         setFilling(f => ({ ...f, [stage]: 'busy' }));
         try {
             const body = { type: pick.type, prompt: pick.prompt, level: TRILHA_LEVEL[trilha] };
-            if (isLightCourse(trilha)) {
+            if (isBusinessCourse(trilha)) {
                 body.group = true; // Aurora Business: always a group of 2–4
                 if (pick.type === 'role_play') body.prompt = 'Create 3 role-play cards for students working in pairs. Each has a work situation where the lesson’s target language is needed, a role for Student A and a role for Student B, and an optional role C for a third student.';
             }
@@ -291,7 +291,7 @@ export default function LessonPackPage() {
                     onClick={() => setTeaching(true)}
                     disabled={loading || sequence.length === 0}
                     title={sequence.length === 0 ? 'Place at least one activity in a stage first' : 'Play the whole lesson, stage by stage'}
-                    className="bg-[#e0521f] hover:bg-[#c9461a] disabled:bg-ui-well disabled:text-ui-faint disabled:cursor-not-allowed text-white font-semibold px-5 py-2.5 rounded-xl cursor-pointer"
+                    className="bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:bg-ui-well disabled:text-ui-faint disabled:cursor-not-allowed text-white font-semibold px-5 py-2.5 rounded-xl cursor-pointer"
                 >
                     {part ? `Teach ${code} now ▶` : 'Teach now ▶'}
                 </button>
@@ -337,7 +337,7 @@ export default function LessonPackPage() {
 
             {part && <PlanLine key={code} code={code} plan={plan} onSave={savePlan} />}
 
-            {part && isLightCourse(trilha) && <TaughtMarker trilha={trilha} lesson={lesson} part={part} />}
+            {part && isBusinessCourse(trilha) && <TaughtMarker trilha={trilha} lesson={lesson} part={part} />}
 
             {!loading && core && (
                 <p className="ui-shell-text text-ui-muted text-sm -mt-2" data-testid="pack-source">
@@ -357,7 +357,7 @@ export default function LessonPackPage() {
                     earlier={earlierSummary(library, trilha, lesson, part)}
                     onBuild={buildSlot}
                     built={here.some(a => !MATERIAL_TYPES.includes(a.type))}
-                    missing={isLightCourse(trilha) ? [!readingHere && 'reading', !presHere && 'presentation'].filter(Boolean) : []}
+                    missing={isBusinessCourse(trilha) ? [!readingHere && 'reading', !presHere && 'presentation'].filter(Boolean) : []}
                     onDraft={draftMaterials}
                     onMakeMaterials={makeMaterials}
                 />
@@ -375,7 +375,7 @@ export default function LessonPackPage() {
                                 <p className="text-ui-warn text-sm">Pick a stage for each one and it moves into the lesson below.</p>
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                {unplaced.map(a => <ActivityCard key={a.id} a={a} parts={parts} lesson={lesson} onMove={p => move(a, p)} onLaunch={() => setLaunched({ content: a.content, id: a.id, name: a.name })} onStage={updateOne} onMakeFrom={MATERIAL_TYPES.includes(a.type) ? () => makeFrom(a) : null} onApprove={() => approve(a)} onDelete={() => remove(a)} onReplaced={isLightCourse(trilha) ? replaced : null} onEdited={u => replaced(u, false)} />)}
+                                {unplaced.map(a => <ActivityCard key={a.id} a={a} parts={parts} lesson={lesson} onMove={p => move(a, p)} onLaunch={() => setLaunched({ content: a.content, id: a.id, name: a.name })} onStage={updateOne} onMakeFrom={MATERIAL_TYPES.includes(a.type) ? () => makeFrom(a) : null} onApprove={() => approve(a)} onDelete={() => remove(a)} onReplaced={isBusinessCourse(trilha) ? replaced : null} onEdited={u => replaced(u, false)} />)}
                             </div>
                         </section>
                     )}
@@ -395,11 +395,11 @@ export default function LessonPackPage() {
                                     </div>
                                     {items.length === 0 ? (
                                         FILLABLE_STAGES.includes(st.key)
-                                            ? <SuggestBox stage={st.key} state={filling[st.key]} pick={pickFill(st.key, TRILHA_LEVEL[trilha], here.map(a => a.type), isLightCourse(trilha) ? LIGHT_TYPES : null)} source={core?.name} onFill={() => fill(st.key)} />
+                                            ? <SuggestBox stage={st.key} state={filling[st.key]} pick={pickFill(st.key, TRILHA_LEVEL[trilha], here.map(a => a.type), isBusinessCourse(trilha) ? LIGHT_TYPES : null)} source={core?.name} onFill={() => fill(st.key)} />
                                             : <p className="rounded-xl border border-dashed border-ui-line text-ui-faint text-sm px-4 py-4">Nothing here yet.</p>
                                     ) : (
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                            {items.map(a => <ActivityCard key={a.id} a={a} parts={parts} lesson={lesson} onMove={p => move(a, p)} onLaunch={() => setLaunched({ content: a.content, id: a.id, name: a.name })} onStage={updateOne} onMakeFrom={MATERIAL_TYPES.includes(a.type) ? () => makeFrom(a) : null} onApprove={() => approve(a)} onDelete={() => remove(a)} onReplaced={isLightCourse(trilha) ? replaced : null} onEdited={u => replaced(u, false)} />)}
+                                            {items.map(a => <ActivityCard key={a.id} a={a} parts={parts} lesson={lesson} onMove={p => move(a, p)} onLaunch={() => setLaunched({ content: a.content, id: a.id, name: a.name })} onStage={updateOne} onMakeFrom={MATERIAL_TYPES.includes(a.type) ? () => makeFrom(a) : null} onApprove={() => approve(a)} onDelete={() => remove(a)} onReplaced={isBusinessCourse(trilha) ? replaced : null} onEdited={u => replaced(u, false)} />)}
                                         </div>
                                     )}
                                 </li>
@@ -518,7 +518,7 @@ function BuildLesson({ code, grids, suggested, has, hasMaterial, sourceName, ear
                     const there = has(s) && st !== 'done';
                     return (
                         <li key={i} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm" data-testid="grid-slot">
-                            <input type="checkbox" className="self-center accent-[#e0521f] cursor-pointer disabled:cursor-not-allowed"
+                            <input type="checkbox" className="self-center accent-[color:var(--tone)] cursor-pointer disabled:cursor-not-allowed"
                                 aria-label={`Make ${TYPE_LABELS[s.type] ?? s.type} (${STAGE_LABEL[s.stage]})`}
                                 checked={!there && st !== 'done' ? !skip.has(i) : true}
                                 disabled={running || there || st === 'done'}
@@ -553,7 +553,7 @@ function BuildLesson({ code, grids, suggested, has, hasMaterial, sourceName, ear
 
             <div className={`flex flex-wrap items-center gap-3 ${draftable && !hasMaterial ? 'hidden' : ''}`}>
                 <button type="button" onClick={() => run(todo)} disabled={running || todo.length === 0 || !hasMaterial}
-                    className="bg-[#e0521f] hover:bg-[#c9461a] disabled:bg-ui-well disabled:text-ui-faint disabled:cursor-not-allowed text-white font-semibold px-5 py-2.5 rounded-xl cursor-pointer">
+                    className="bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:bg-ui-well disabled:text-ui-faint disabled:cursor-not-allowed text-white font-semibold px-5 py-2.5 rounded-xl cursor-pointer">
                     {running ? 'Building…' : todo.length === 0 ? (skip.size ? 'Nothing ticked' : 'All made') : `Build ${todo.length} ${todo.length === 1 ? 'activity' : 'activities'}`}
                 </button>
                 {!hasMaterial && <p className="text-ui-danger text-sm font-semibold">This lesson has no reading or presentation yet. Add one first (+ Add in the Presentation stage) — the activities are made from it.</p>}
@@ -578,7 +578,7 @@ function MaterialDraft({ draft, setDraft, drafting, running, step, todo, missing
             <p className="text-sm text-ui-ink">This lesson has no {missing.length === 2 ? 'reading or presentation' : missing[0]} yet. Claude can draft the prompts from the unit plan and the earlier lessons — you check them, then it writes {what} and builds the grid.</p>
             <div className="flex flex-wrap items-center gap-3">
                 <button type="button" onClick={onDraft} disabled={drafting}
-                    className="bg-[#e0521f] hover:bg-[#c9461a] disabled:opacity-60 text-white font-semibold px-5 py-2.5 rounded-xl cursor-pointer">
+                    className="bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:opacity-60 text-white font-semibold px-5 py-2.5 rounded-xl cursor-pointer">
                     {drafting ? 'Drafting…' : missing.length === 2 ? 'Draft the reading and presentation' : `Draft the ${missing[0]}`}
                 </button>
                 {drafting && <p className="text-ui-muted text-sm">About 20 seconds.</p>}
@@ -606,7 +606,7 @@ function MaterialDraft({ draft, setDraft, drafting, running, step, todo, missing
             </fieldset>
             <div className="flex flex-wrap items-center gap-3">
                 <button type="button" onClick={onMake} disabled={running || !r.topic.trim() || !p.topic.trim()}
-                    className="bg-[#e0521f] hover:bg-[#c9461a] disabled:bg-ui-well disabled:text-ui-faint disabled:cursor-not-allowed text-white font-semibold px-5 py-2.5 rounded-xl cursor-pointer">
+                    className="bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:bg-ui-well disabled:text-ui-faint disabled:cursor-not-allowed text-white font-semibold px-5 py-2.5 rounded-xl cursor-pointer">
                     {running ? 'Building…' : todo ? `Make ${what}, then build ${todo} ${todo === 1 ? 'activity' : 'activities'}` : `Make ${what}`}
                 </button>
                 <button type="button" onClick={onDraft} disabled={running || drafting} className="text-sm text-ui-muted underline cursor-pointer disabled:cursor-not-allowed">
@@ -685,7 +685,7 @@ function PlanLine({ code, plan, onSave }) {
                     onKeyDown={e => { if (e.key === 'Escape') { setEditing(false); setValue(plan); } }}
                     placeholder="e.g. Controlled practice: ever / never"
                     className="flex-1 min-w-[14rem] bg-ui-field border border-ui-line text-ui-ink placeholder:text-ui-faint rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#fc6840]" />
-                <button type="submit" disabled={busy} className="bg-[#e0521f] hover:bg-[#c9461a] disabled:opacity-60 text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">Save</button>
+                <button type="submit" disabled={busy} className="bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:opacity-60 text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">Save</button>
                 <button type="button" onClick={() => { setEditing(false); setValue(plan); }} className="text-ui-muted hover:text-ui-ink text-sm px-2 py-2 cursor-pointer">Cancel</button>
                 {err && <span className="text-ui-danger text-xs basis-full">{err}</span>}
             </form>
@@ -751,7 +751,7 @@ function ActivityCard({ a, parts, lesson, onMove, onLaunch, onStage, onMakeFrom,
                 <p className="text-xs text-ui-faint">{targets.length > 0 ? `Use it!: ${targets.length} targets` : 'Use it!: no targets yet'}</p>
             )}
             <div className="flex flex-wrap items-center gap-3 pt-0.5">
-                <button type="button" onClick={onLaunch} className="bg-[#e0521f] hover:bg-[#c9461a] text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">Launch</button>
+                <button type="button" onClick={onLaunch} className="bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">Launch</button>
                 <StageSelect activity={a} onSaved={onStage} />
                 {parts.length > 0 && <PartSelect a={a} parts={parts} lesson={lesson} onMove={onMove} />}
             </div>

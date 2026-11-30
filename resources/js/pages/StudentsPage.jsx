@@ -118,7 +118,7 @@ function Handover({ info, onClose }) {
             )}
             <p className="text-white/45 text-xs">This is exactly what was saved — no spaces before or after. It won't be shown again.</p>
             <div className="flex gap-2">
-                <button onClick={copy} className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#e0521f] hover:bg-[#c9461a] text-white transition-colors cursor-pointer">
+                <button onClick={copy} className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] text-white transition-colors cursor-pointer">
                     {copied ? 'Copied ✓' : 'Copy details'}
                 </button>
                 <button onClick={onClose} className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-white/15 text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
@@ -174,7 +174,7 @@ function NewStudentForm({ onCreated }) {
                     <PasswordField placeholder="Password (min 8 chars)" value={password} onChange={e => setPassword(e.target.value)} />
                 </div>
                 {err && <p className="text-red-300 text-xs">{err}</p>}
-                <button disabled={busy} className="self-start bg-[#e0521f] hover:bg-[#c9461a] disabled:opacity-40 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors cursor-pointer">
+                <button disabled={busy} className="self-start bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:opacity-40 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors cursor-pointer">
                     {busy ? 'Creating…' : 'Create student'}
                 </button>
                 <p className="text-white/40 text-xs">You set the password and hand it over. The student logs in at the same page you do.</p>
@@ -235,7 +235,7 @@ function StudentProgressPanel({ studentId }) {
                     {data.activities_done}<span className="text-white/40 text-sm">/{data.activities_total} done</span>
                 </p>
                 <div className="h-1.5 flex-1 bg-white/10 rounded-full overflow-hidden">
-                    <div className="h-full bg-[#e0521f] rounded-full" style={{ width: `${pct}%` }} />
+                    <div className="h-full bg-[color:var(--tone)] rounded-full" style={{ width: `${pct}%` }} />
                 </div>
                 <p className="text-white/50 text-xs shrink-0">{pct}%</p>
             </div>
@@ -390,7 +390,7 @@ function HomeworkPanel({ studentId }) {
                 />
                 <button
                     disabled={busy || !activityId}
-                    className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#e0521f] hover:bg-[#c9461a] disabled:opacity-40 text-white transition-colors cursor-pointer shrink-0"
+                    className="text-xs font-semibold px-3 py-2 rounded-lg bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:opacity-40 text-white transition-colors cursor-pointer shrink-0"
                 >
                     Assign
                 </button>
@@ -463,7 +463,7 @@ function WritingPanel({ studentId }) {
                         <div className="px-3 pb-3 flex flex-col gap-3">
                             {w.parts.map(p => (
                                 <div key={p.part} className="rounded-lg bg-white text-[#1c1540] px-4 py-3" data-testid="writing-part">
-                                    <p className="text-xs font-bold uppercase tracking-wide text-[#9A3412]">Part {p.part} · {p.genre} · {p.words} words</p>
+                                    <p className="text-xs font-bold uppercase tracking-wide text-[color:var(--tone-ink)]">Part {p.part} · {p.genre} · {p.words} words</p>
                                     <details className="mt-1"><summary className="text-xs text-[#4A5163] cursor-pointer">The task</summary><p className="text-sm text-[#4A5163] whitespace-pre-line mt-1">{p.prompt}</p></details>
                                     <p className="mt-2 whitespace-pre-wrap leading-relaxed text-[15px]">{p.text || '(nothing written)'}</p>
                                 </div>
@@ -602,7 +602,7 @@ function StudentRow({ s, onChange, onRemoved }) {
                 <form onSubmit={resetPassword} className="border-t border-white/10 bg-black/15 px-4 py-3 flex flex-col gap-2">
                     <div className="flex flex-wrap gap-2">
                         <PasswordField placeholder="New password (min 8 chars)" value={newPassword} onChange={e => setNewPassword(e.target.value)} autoFocus />
-                        <button disabled={busy} className="text-xs font-semibold px-4 py-2 rounded-lg bg-[#e0521f] hover:bg-[#c9461a] disabled:opacity-40 text-white transition-colors cursor-pointer">
+                        <button disabled={busy} className="text-xs font-semibold px-4 py-2 rounded-lg bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:opacity-40 text-white transition-colors cursor-pointer">
                             Save password
                         </button>
                     </div>

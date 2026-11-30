@@ -22,7 +22,7 @@ export default function Layout({ children }) {
     const location = useLocation();
     const light    = useIsLightUi();
     const bgStyle  = light
-        ? { background: 'linear-gradient(180deg, #FBEFF3 0px, #FAF6F0 340px) #FAF6F0' } // warm paper + pink wash (2026-11-28, "B")
+        ? { background: 'linear-gradient(180deg, var(--wash) 0px, var(--paper) 340px) var(--paper)' } // warm paper + pink wash (2026-11-28, "B")
         : { backgroundImage: AURORA_GRADIENT, backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed' };
 
     return (
@@ -39,7 +39,7 @@ export default function Layout({ children }) {
                 />
             )}
 
-            <header className={`relative z-10 border-b px-6 py-3.5 sticky top-0 ${light ? 'bg-white border-[#E9E1D6]' : 'bg-[#160c33]/55 backdrop-blur-xl border-white/10'}`}>
+            <header className={`relative z-10 border-b px-6 py-3.5 sticky top-0 ${light ? 'bg-white border-[color:var(--line-warm)]' : 'bg-[#160c33]/55 backdrop-blur-xl border-white/10'}`}>
                 <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-y-2">
                     <Link to="/" className="flex items-center transition-opacity hover:opacity-80">
                         <img src={light ? '/brand/aurora-logo-horizontal.png' : '/brand/aurora-logo-horizontal-white.png'} alt="Aurora" className="h-10 sm:h-11 w-auto" />
@@ -48,7 +48,7 @@ export default function Layout({ children }) {
                         {NAV_LINKS.filter(l => !l.placement || window.__AURORA_PLACEMENT__).map(({ to, label }) => {
                             const active = location.pathname === to || location.pathname.startsWith(`${to}/`);
                             const cls = light
-                                ? (active ? 'bg-[#FDEEE7] text-[#9A3412] font-semibold' : 'text-[#4A5163] hover:text-[#271D62] hover:bg-[#F1F2F5]')
+                                ? (active ? 'bg-[color:var(--tone-soft)] text-[color:var(--tone-ink)] font-semibold' : 'text-[#4A5163] hover:text-[#271D62] hover:bg-[#F1F2F5]')
                                 : (active ? 'bg-white/20 text-white' : 'text-white/60 hover:text-white hover:bg-white/10');
                             return (
                                 <Link key={to} to={to} className={`px-4 py-1.5 rounded-lg font-medium transition-colors ${cls}`}>

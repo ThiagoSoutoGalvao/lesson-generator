@@ -63,9 +63,9 @@ function PartRow({ n, part, items, locked }) {
         <Link to={`/s/lesson/${n}#part-${part}`} className="flex items-center gap-3 px-4 min-h-[52px] border-t border-[#ECEEF2] text-[17px]" data-testid="unit-part">
             {state === 'done'
                 ? <span className="w-7 h-7 rounded-full bg-[#1E7A4C] text-white grid place-items-center shrink-0"><Check /></span>
-                : <span className={`w-7 h-7 rounded-full border-2 shrink-0 ${state === 'todo' ? 'border-[#E0521F]' : 'border-[#C6CCD6]'}`} />}
+                : <span className={`w-7 h-7 rounded-full border-2 shrink-0 ${state === 'todo' ? 'border-[color:var(--tone)]' : 'border-[#C6CCD6]'}`} />}
             <span className={`flex-1 ${state === 'todo' ? 'font-semibold' : ''} ${state === 'empty' ? 'text-[#4A5163]' : ''}`}>Lesson {n}{part}</span>
-            <span className={`text-[14px] font-semibold ${state === 'done' ? 'text-[#1E7A4C]' : state === 'todo' ? 'text-[#9A3412]' : 'text-[#4A5163] font-normal'}`}>
+            <span className={`text-[14px] font-semibold ${state === 'done' ? 'text-[#1E7A4C]' : state === 'todo' ? 'text-[color:var(--tone-ink)]' : 'text-[#4A5163] font-normal'}`}>
                 {state === 'done' ? 'Done' : state === 'todo' ? `${done} / ${items.length}` : 'Coming soon'}
             </span>
         </Link>
@@ -76,13 +76,13 @@ function HomeworkCard({ item }) {
     const meta = activityMeta(item.type);
     return (
         <Link to={`/s/activity/${item.activity_id}`} state={{ from: '/s' }}
-            className={`${card} ${item.done ? '' : 'border-2 border-[#E0521F]'} p-4 flex flex-col gap-2`} data-testid="homework-card">
-            <span className={`self-start rounded-full px-3 py-1 text-[13px] font-semibold ${item.done ? 'bg-[#E5F4EC] text-[#14532D]' : 'bg-[#FDEEE7] text-[#9A3412]'}`}>
+            className={`${card} ${item.done ? '' : 'border-2 border-[color:var(--tone)]'} p-4 flex flex-col gap-2`} data-testid="homework-card">
+            <span className={`self-start rounded-full px-3 py-1 text-[13px] font-semibold ${item.done ? 'bg-[#E5F4EC] text-[#14532D]' : 'bg-[color:var(--tone-soft)] text-[color:var(--tone-ink)]'}`}>
                 {item.done ? 'Homework · done' : 'Homework · to do'}
             </span>
             <span className="text-[19px] font-semibold leading-snug">{focusFromName(item.name)}</span>
             <span className="text-[15px] text-[#4A5163]">{meta.label}{item.note ? ` · ${item.note}` : ''}</span>
-            {!item.done && <span className="mt-1 h-[52px] rounded-xl bg-[#E0521F] text-white text-[17px] font-semibold grid place-items-center">Start</span>}
+            {!item.done && <span className="mt-1 h-[52px] rounded-xl bg-[color:var(--tone)] text-white text-[17px] font-semibold grid place-items-center">Start</span>}
         </Link>
     );
 }
@@ -135,7 +135,7 @@ export function BusinessHomePage({ user }) {
                 <div className="flex flex-col gap-2">
                     <div className="flex justify-between text-[15px]"><span className="font-semibold">Your course</span><span className="text-[#4A5163]">Unit {now} of {total}</span></div>
                     <div className="h-2 rounded bg-[#E6E9EE] overflow-hidden" role="progressbar" aria-label="Activities done" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-                        <div className="h-2 bg-[#E0521F]" style={{ width: `${Math.max(pct, all.length ? 2 : 0)}%` }} />
+                        <div className="h-2 bg-[color:var(--tone)]" style={{ width: `${Math.max(pct, all.length ? 2 : 0)}%` }} />
                     </div>
                 </div>
 
@@ -172,7 +172,7 @@ export function BusinessHomePage({ user }) {
                         return (
                             <li key={n} className="border-t border-[#ECEEF2] first:border-t-0">
                                 <Link to={`/s/lesson/${n}`} className="flex items-center gap-3 px-4 min-h-[56px] py-2">
-                                    <span className={`w-8 h-8 rounded-lg grid place-items-center text-[15px] font-semibold shrink-0 ${n === now ? 'bg-[#FDEEE7] text-[#9A3412]' : 'bg-[#F1F2F5] text-[#4A5163]'}`}>{n}</span>
+                                    <span className={`w-8 h-8 rounded-lg grid place-items-center text-[15px] font-semibold shrink-0 ${n === now ? 'bg-[color:var(--tone-soft)] text-[color:var(--tone-ink)]' : 'bg-[#F1F2F5] text-[#4A5163]'}`}>{n}</span>
                                     <span className="flex-1 min-w-0 text-[16px] truncate">{unitInfo(user.trilha, n).title}</span>
                                     {finished ? <span className="text-[#1E7A4C]" aria-label="Done"><Check /></span>
                                         : items.length > 0 ? <span className="text-[13px] text-[#4A5163]">{d} / {items.length}</span> : null}
@@ -242,7 +242,7 @@ export function BusinessLessonPage({ user }) {
                         <section aria-label="What you’ll learn" className={`${card} p-4 flex flex-col gap-2`}>
                             <p className={eyebrow}>What you’ll learn</p>
                             <ul className="flex flex-col gap-1.5 text-[16px]">
-                                {learn.map(l => <li key={l} className="flex gap-2"><span className="text-[#E0521F]" aria-hidden="true">•</span><span>{l}</span></li>)}
+                                {learn.map(l => <li key={l} className="flex gap-2"><span className="text-[color:var(--tone)]" aria-hidden="true">•</span><span>{l}</span></li>)}
                             </ul>
                         </section>
                     )}
@@ -305,10 +305,10 @@ export function BusinessProgressPage({ user }) {
                     <section aria-label="Activities completed" className={`${card} p-5`}>
                         <div className="flex items-end justify-between">
                             <p className="font-display text-[34px] font-semibold leading-none">{data.activities_done}<span className="text-[#4A5163] text-[20px]"> / {data.activities_total}</span></p>
-                            <p className="font-display text-[22px] font-semibold text-[#9A3412]">{pct}%</p>
+                            <p className="font-display text-[22px] font-semibold text-[color:var(--tone-ink)]">{pct}%</p>
                         </div>
                         <p className="text-[14px] text-[#4A5163] mt-1.5">Activities completed</p>
-                        <div className="h-2 rounded bg-[#E6E9EE] overflow-hidden mt-3"><div className="h-2 bg-[#E0521F]" style={{ width: `${pct}%` }} /></div>
+                        <div className="h-2 rounded bg-[#E6E9EE] overflow-hidden mt-3"><div className="h-2 bg-[color:var(--tone)]" style={{ width: `${pct}%` }} /></div>
                     </section>
 
                     <section aria-label="Recent activity" className="flex flex-col gap-2">

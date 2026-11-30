@@ -10,7 +10,7 @@ import Spinner from '@/components/Spinner';
 // Server side: App\Http\Controllers\MaterialRedoController + App\Jobs\RemakeFromMaterialJob.
 
 const btn = 'text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
-const primary = `${btn} bg-[#e0521f] hover:bg-[#c9461a] text-white`;
+const primary = `${btn} bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] text-white`;
 const quiet = `${btn} border border-ui-line text-ui-ink hover:bg-ui-sel`;
 const field = 'w-full rounded-lg border border-ui-line bg-ui-field text-ui-ink text-sm px-3 py-2';
 const plain = s => String(s ?? '').replace(/\*\*/g, '');

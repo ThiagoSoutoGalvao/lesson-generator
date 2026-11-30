@@ -17,7 +17,7 @@ const L_STATEMENT_SIZES = ['text-[19px]', 'text-[21px] sm:text-[24px]', 'text-[2
 function LightPassage({ passage, evidence }) {
     const at = evidence ? passage.indexOf(evidence) : -1;
     if (at === -1) return passage;
-    return <>{passage.slice(0, at)}<mark data-evidence className="bg-[#FFE3D6] text-inherit rounded px-0.5 ring-1 ring-[#E0521F]/40">{evidence}</mark>{passage.slice(at + evidence.length)}</>;
+    return <>{passage.slice(0, at)}<mark data-evidence className="bg-[#FFE3D6] text-inherit rounded px-0.5 ring-1 ring-[color:var(--tone)]/40">{evidence}</mark>{passage.slice(at + evidence.length)}</>;
 }
 const OPTION_COLORS = {
     True:      { base: 'bg-green-500/20 border-green-400/50 hover:bg-green-500/40 text-green-100',  selected: 'bg-green-500 border-green-400 text-white', correct: 'bg-green-500 border-green-400 text-white' },

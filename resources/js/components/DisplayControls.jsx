@@ -57,7 +57,7 @@ export default function DisplayControls({ variant = 'activity', className = '', 
         ? `flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-ui-muted hover:text-ui-ink transition-colors cursor-pointer bg-ui-field ${
             open ? 'border-ui-sel-line' : 'border-ui-line'}`
         : light
-            ? `flex items-center justify-center gap-1.5 h-11 min-w-11 px-3 rounded-[10px] border border-[#DDE1E8] bg-white text-[#271D62] text-[17px] font-semibold cursor-pointer hover:bg-[#F1F2F5] ${open ? 'ring-2 ring-[#E0521F]' : ''}`
+            ? `flex items-center justify-center gap-1.5 h-11 min-w-11 px-3 rounded-[10px] border border-[#DDE1E8] bg-white text-[#271D62] text-[17px] font-semibold cursor-pointer hover:bg-[#F1F2F5] ${open ? 'ring-2 ring-[color:var(--tone)]' : ''}`
             : `flex items-center gap-1.5 text-sm transition-colors cursor-pointer ${
                 open ? 'text-white' : 'text-white/50 hover:text-white'}`;
 

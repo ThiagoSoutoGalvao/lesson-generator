@@ -231,7 +231,7 @@ export default function UnjumbleActivity({ activity, onClose, onComplete, hideSa
                         {available.map(t => (
                             <button key={t.id} type="button" draggable
                                 onDragStart={() => onDragStart(t, 'available')} onDragEnd={onDragEnd} onClick={() => handlePlace(t)}
-                                className={`${tile} ${L_SIZES[fontSizeIdx]} bg-white border border-[#DDE1E8] hover:border-[#E0521F] hover:bg-[#FFF8F5] cursor-grab`}>{t.word}</button>
+                                className={`${tile} ${L_SIZES[fontSizeIdx]} bg-white border border-[#DDE1E8] hover:border-[color:var(--tone)] hover:bg-[#FFF8F5] cursor-grab`}>{t.word}</button>
                         ))}
                     </div>
                     <div className="flex flex-wrap justify-end gap-3 mt-auto pt-2">

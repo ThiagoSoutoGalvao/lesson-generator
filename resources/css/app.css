@@ -620,6 +620,21 @@ body.tf-active main .text-xs:not(.fixed.inset-0 *) {
     --ui-danger-bg: rgba(239, 68, 68, .1);
     --ui-danger-line: rgba(248, 113, 113, .35);
 }
+/* The light theme's palette (2026-12-01). Defaults = Aurora Business (coral, warm paper, pink glow); a trilha brings
+   its own with <html data-tone="…"> (lib/uiTheme.js, TRILHAS[t].tone). Templates use these through Tailwind classes
+   such as bg-[color:var(--tone)]. Defined for both themes so a dark screen that shares a class keeps its coral. */
+:root {
+    --tone: #E0521F; --tone-hover: #C9461A; --tone-ink: #9A3412; --tone-soft: #FDEEE7; --tone-2: #B8408F;
+    --glow-a: #F6E3F2; --glow-b: #FBE6EC; --glow-c: #FDE9DF; --glow-line: #EBCFE3; --glow-sel: #E7A9C9;
+    --paper: #FAF6F0; --wash: #FBEFF3; --line-warm: #E9E1D6; --well-warm: #F7F2EC;
+}
+/* Radiant (option 2 of the trilhas mockup): rose accent, cool lilac paper, a rose-to-lilac glow. */
+:root[data-ui="light"][data-tone="radiant"] {
+    --tone: #B02E5C; --tone-hover: #96264E; --tone-ink: #8A2148; --tone-soft: #FBE3EA; --tone-2: #7A3FA0;
+    --glow-a: #FBE1E9; --glow-b: #F8E3F0; --glow-c: #EEE6F8; --glow-line: #EFC6D4; --glow-sel: #E4A9BF;
+    --paper: #F7F5FA; --wash: #F6EAF2; --line-warm: #E6E0EE; --well-warm: #F3F0F7;
+}
+
 :root[data-ui="light"] {
     --ui-ink: #271D62;
     --ui-muted: #4A5163;
@@ -631,9 +646,9 @@ body.tf-active main .text-xs:not(.fixed.inset-0 *) {
     --ui-box: #FFFFFF;
     --ui-good-bg: #E5F4EC;
     --ui-good-line: #1E7A4C;
-    --ui-accent: #9A3412;
-    --ui-sel: #FDEEE7;
-    --ui-sel-line: #E0521F;
+    --ui-accent: var(--tone-ink);
+    --ui-sel: var(--tone-soft);
+    --ui-sel-line: var(--tone);
     --ui-good: #1E7A4C;
     --ui-warn: #92400E;
     --ui-warn-bg: #FFF7E6;
@@ -675,18 +690,18 @@ body.tf-active main .text-xs:not(.fixed.inset-0 *) {
    "Soft glow" only on highlights (title band, selected lesson, score, the "Student app" box). Text stays on white.
    These classes do nothing on the dark "Aurora Night" theme, so shared pages (the lesson pack) can carry them. */
 :root[data-ui="light"] {
-    --ui-line: #E9E1D6;
-    --ui-well: #F7F2EC; /* the activity cards inside a stage: warm, not cool grey */
-    --ab-glow: linear-gradient(135deg, #F6E3F2 0%, #FBE6EC 50%, #FDE9DF 100%);
-    --ab-wash: linear-gradient(180deg, #FBEFF3 0px, #FAF6F0 340px);
+    --ui-line: var(--line-warm);
+    --ui-well: var(--well-warm); /* the activity cards inside a stage: warm, not cool grey */
+    --ab-glow: linear-gradient(135deg, var(--glow-a) 0%, var(--glow-b) 50%, var(--glow-c) 100%);
+    --ab-wash: linear-gradient(180deg, var(--wash) 0px, var(--paper) 340px);
 }
-:root[data-ui="light"] body { background: #FAF6F0; }
+:root[data-ui="light"] body { background: var(--paper); }
 :root[data-ui="light"] .ui-card,
-:root[data-ui="light"] .ui-chip { border-color: #E9E1D6; }
-:root[data-ui="light"] .ab-hero { background: var(--ab-glow); border: 1px solid #EBCFE3; border-radius: 20px; padding: 20px 22px; box-shadow: 0 10px 30px -18px rgba(160, 40, 110, .35); }
-:root[data-ui="light"] .ab-glow { background: var(--ab-glow); border-color: #EBCFE3; }
-:root[data-ui="light"] .ab-sel { background: var(--ab-glow); border-color: #E7A9C9; }
+:root[data-ui="light"] .ui-chip { border-color: var(--line-warm); }
+:root[data-ui="light"] .ab-hero { background: var(--ab-glow); border: 1px solid var(--glow-line); border-radius: 20px; padding: 20px 22px; box-shadow: 0 10px 30px -18px rgba(160, 40, 110, .35); }
+:root[data-ui="light"] .ab-glow { background: var(--ab-glow); border-color: var(--glow-line); }
+:root[data-ui="light"] .ab-sel { background: var(--ab-glow); border-color: var(--glow-sel); }
 :root[data-ui="light"] .ab-dot { display: inline-flex; align-items: center; gap: 8px; }
-:root[data-ui="light"] .ab-dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, #C2408F, #E0521F); flex: none; }
+:root[data-ui="light"] .ab-dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--tone-2), var(--tone)); flex: none; }
 /* A card's main small label as a glow chip (speaking cards shared with the dark theme: plain text there). */
-:root[data-ui="light"] .ab-chip { align-self: flex-start; display: inline-block; width: fit-content; background: var(--ab-glow); border: 1px solid #EBCFE3; border-radius: 999px; padding: 4px 12px; color: #9A3412; }
+:root[data-ui="light"] .ab-chip { align-self: flex-start; display: inline-block; width: fit-content; background: var(--ab-glow); border: 1px solid var(--glow-line); border-radius: 999px; padding: 4px 12px; color: var(--tone-ink); }

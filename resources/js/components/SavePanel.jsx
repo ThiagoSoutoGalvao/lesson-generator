@@ -6,7 +6,7 @@ import {
 import { getLessonSession, setLessonSession } from '@/lib/lessonSession';
 import { tidyText, collapse, tidyFocus, focusHints, wordCount, MAX_FOCUS_WORDS } from '@/lib/naming';
 import { STAGES, defaultStage } from '@/lib/stages';
-import { useIsLightUi, isLightCourse } from '@/lib/uiTheme';
+import { useIsLightUi, isBusinessCourse } from '@/lib/uiTheme';
 
 // Aurora Business courses are all built by Thiago (2026-11-13), so Built by starts as him there.
 const BUSINESS_BUILDER = 'Thiago';
@@ -16,7 +16,7 @@ const selectCls = `${fieldCls} appearance-none cursor-pointer`;
 const labelCls = 'text-white/70 text-xs font-medium';
 // Aurora Business light theme (2026-11-12): the same panel in white, indigo text and the coral accent — the dark one
 // looked out of place over the light screens. Dark strings above are unchanged.
-const fieldClsL = 'bg-white border border-[#C6CCD6] text-[#271D62] placeholder:text-[#8A93A3] rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#E0521F]/35 focus:border-[#E0521F] w-full';
+const fieldClsL = 'bg-white border border-[#C6CCD6] text-[#271D62] placeholder:text-[#8A93A3] rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[color:var(--tone)]/35 focus:border-[color:var(--tone)] w-full';
 const selectClsL = `${fieldClsL} appearance-none cursor-pointer`;
 const labelClsL = 'text-[#4A5163] text-xs font-semibold';
 
@@ -47,7 +47,7 @@ export default function SavePanel({ activity, onDone, onSaved }) {
     // Which lesson of the unit (1A / 1B / 1C) — from the lesson pack the teacher came from, else A.
     const [part, setPart]         = useState(() => session?.part ?? 'A');
     const [focus, setFocus]       = useState('');
-    const [builtBy, setBuiltBy]   = useState(() => (isLightCourse(session?.trilha ?? lsGet(LS_TRILHA)) ? BUSINESS_BUILDER : lsGet(LS_BUILT_BY)));
+    const [builtBy, setBuiltBy]   = useState(() => (isBusinessCourse(session?.trilha ?? lsGet(LS_TRILHA)) ? BUSINESS_BUILDER : lsGet(LS_BUILT_BY)));
     // Lesson-pack stage — pre-picked from the type (lib/stages.js); the teacher confirms or changes it.
     const [stage, setStage]       = useState(() => session?.stage ?? defaultStage(activity.type));
 
@@ -149,7 +149,7 @@ export default function SavePanel({ activity, onDone, onSaved }) {
                             type="button"
                             onClick={() => setMode(m)}
                             className={`flex-1 text-xs font-semibold py-1.5 rounded-md transition-colors cursor-pointer ${
-                                mode === m ? k('bg-blue-600 text-white', 'bg-[#E0521F] text-white') : k('text-white/55 hover:text-white', 'text-[#4A5163] hover:text-[#271D62]')
+                                mode === m ? k('bg-blue-600 text-white', 'bg-[color:var(--tone)] text-white') : k('text-white/55 hover:text-white', 'text-[#4A5163] hover:text-[#271D62]')
                             }`}
                         >
                             {label}
@@ -164,7 +164,7 @@ export default function SavePanel({ activity, onDone, onSaved }) {
                                 <label className={labelC}>Trilha</label>
                                 <select
                                     value={trilha}
-                                    onChange={e => { setTrilha(e.target.value); setLesson(''); if (isLightCourse(e.target.value)) setBuiltBy(BUSINESS_BUILDER); }}
+                                    onChange={e => { setTrilha(e.target.value); setLesson(''); if (isBusinessCourse(e.target.value)) setBuiltBy(BUSINESS_BUILDER); }}
                                     required
                                     className={selectC}
                                 >
@@ -202,7 +202,7 @@ export default function SavePanel({ activity, onDone, onSaved }) {
                                             aria-pressed={part === p}
                                             onClick={() => setPart(p)}
                                             className={`text-xs font-semibold py-1.5 rounded-md transition-colors cursor-pointer ${
-                                                part === p ? k('bg-blue-600 text-white', 'bg-[#E0521F] text-white') : k('text-white/55 hover:text-white', 'text-[#4A5163] hover:text-[#271D62]')
+                                                part === p ? k('bg-blue-600 text-white', 'bg-[color:var(--tone)] text-white') : k('text-white/55 hover:text-white', 'text-[#4A5163] hover:text-[#271D62]')
                                             }`}
                                         >
                                             {lesson || '#'}{p}
@@ -223,7 +223,7 @@ export default function SavePanel({ activity, onDone, onSaved }) {
                                         title={s.hint}
                                         onClick={() => setStage(s.key)}
                                         className={`text-xs font-semibold py-1.5 rounded-md transition-colors cursor-pointer ${
-                                            stage === s.key ? k('bg-blue-600 text-white', 'bg-[#E0521F] text-white') : k('text-white/55 hover:text-white', 'text-[#4A5163] hover:text-[#271D62]')
+                                            stage === s.key ? k('bg-blue-600 text-white', 'bg-[color:var(--tone)] text-white') : k('text-white/55 hover:text-white', 'text-[#4A5163] hover:text-[#271D62]')
                                         }`}
                                     >
                                         {s.label}
@@ -337,7 +337,7 @@ export default function SavePanel({ activity, onDone, onSaved }) {
                     <button
                         type="submit"
                         disabled={status === 'saving' || (mode === 'trilha' ? !trilhaValid : !cleanName)}
-                        className={k('bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400/30 disabled:cursor-not-allowed text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors cursor-pointer', 'bg-[#E0521F] hover:bg-[#C9461A] disabled:bg-[#E0521F]/40 disabled:cursor-not-allowed text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors cursor-pointer')}
+                        className={k('bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400/30 disabled:cursor-not-allowed text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors cursor-pointer', 'bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:bg-[color:var(--tone)]/40 disabled:cursor-not-allowed text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors cursor-pointer')}
                     >
                         {status === 'saving' ? 'Saving…' : 'Save'}
                     </button>

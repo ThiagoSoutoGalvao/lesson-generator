@@ -19,7 +19,7 @@ const L_OPT_SIZES  = ['text-[16px]', 'text-[17px] sm:text-[19px]', 'text-[19px] 
 function LightPassage({ passage, evidence }) {
     const at = evidence ? passage.indexOf(evidence) : -1;
     if (at === -1) return passage;
-    return <>{passage.slice(0, at)}<mark data-evidence className="bg-[#FFE3D6] text-inherit rounded px-0.5 ring-1 ring-[#E0521F]/40">{evidence}</mark>{passage.slice(at + evidence.length)}</>;
+    return <>{passage.slice(0, at)}<mark data-evidence className="bg-[#FFE3D6] text-inherit rounded px-0.5 ring-1 ring-[color:var(--tone)]/40">{evidence}</mark>{passage.slice(at + evidence.length)}</>;
 }
 
 // Cambridge-style Multiple Choice Reading: a passage that stays visible while the

@@ -86,7 +86,7 @@ export default function GenreDrill() {
                     {item.model && (showModel ? (
                         <div className="rounded-2xl bg-white/95 text-[#1c1540] px-6 py-5 text-left w-full" data-testid="model-answer">
                             <div className="flex items-center justify-between gap-3 mb-3">
-                                <p className="text-xs font-bold uppercase tracking-wide text-[#9A3412]">Model answer</p>
+                                <p className="text-xs font-bold uppercase tracking-wide text-[color:var(--tone-ink)]">Model answer</p>
                                 <button type="button" onClick={() => setShowModel(false)} className="text-sm font-semibold underline cursor-pointer">Hide</button>
                             </div>
                             {item.model.split(/\n\n/).map((block, i) => {

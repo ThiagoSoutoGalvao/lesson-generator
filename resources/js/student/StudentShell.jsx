@@ -10,7 +10,7 @@ import { logout } from '@/student/lib/logout';
 import DetPracticePage from '@/pages/DetPracticePage';
 import CambridgePracticePage from '@/pages/CambridgePracticePage';
 import { BusinessHomePage, BusinessLessonPage, BusinessProgressPage } from '@/student/business/BusinessPages';
-import { useLightUi, isLightCourse } from '@/lib/uiTheme';
+import { useLightUi, isBusinessCourse } from '@/lib/uiTheme';
 
 const GRADIENT = 'linear-gradient(157deg,#1A0F3D 0%,#2A1560 30%,#5A1B73 62%,#8E2160 86%,#B8433A 118%)';
 
@@ -55,7 +55,7 @@ function useFreshAccount(user) {
 export default function StudentShell({ user }) {
     useFreshAccount(user);
     // Aurora Business students get the clean light app (BusinessShell below): Course + Progress only.
-    const business = user.is_active !== false && isLightCourse(user.trilha);
+    const business = user.is_active !== false && isBusinessCourse(user.trilha);
     useLightUi(business);
 
     if (user.is_active === false) {
@@ -114,7 +114,7 @@ export default function StudentShell({ user }) {
 // no Cambridge / DET routes (Thiago, 2026-11-10: "as clean as possible"); an old practice link lands on Course.
 function BusinessShell({ user }) {
     const tabCls = ({ isActive }) =>
-        `flex-1 flex flex-col items-center justify-center gap-1 text-[13px] font-semibold min-h-11 ${isActive ? 'text-[#9A3412]' : 'text-[#4A5163]'}`;
+        `flex-1 flex flex-col items-center justify-center gap-1 text-[13px] font-semibold min-h-11 ${isActive ? 'text-[color:var(--tone-ink)]' : 'text-[#4A5163]'}`;
     return (
         <div className="min-h-screen flex flex-col bg-[#F6F7F9] text-[#271D62]">
             <div className="flex-1 w-full max-w-[520px] mx-auto pb-28">

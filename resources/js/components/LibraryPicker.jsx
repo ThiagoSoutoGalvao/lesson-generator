@@ -112,7 +112,7 @@ export default function LibraryPicker({ library, trilha, lesson, part, stage, on
                                     <span role="status" className="text-sm font-semibold text-ui-good">Copied to {code} ✓</span>
                                 ) : (
                                     <button type="button" onClick={() => copy(a)} disabled={st === 'busy'}
-                                        className="bg-[#e0521f] hover:bg-[#c9461a] disabled:opacity-60 disabled:cursor-wait text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">
+                                        className="bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:opacity-60 disabled:cursor-wait text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">
                                         {st === 'busy' ? 'Copying…' : 'Copy here'}
                                     </button>
                                 )}

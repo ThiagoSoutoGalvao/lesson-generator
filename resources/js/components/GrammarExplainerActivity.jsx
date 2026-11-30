@@ -129,7 +129,7 @@ export default function GrammarExplainerActivity({ activity, onClose, onComplete
     // Aurora Business light layout: one accent (coral) instead of a colour per slide; the rule on a tinted card,
     // the form on grey, examples on white cards; the photo sits top-left above the rule, never behind the text.
     if (light) {
-        const strong = 'text-[#9A3412]';
+        const strong = 'text-[color:var(--tone-ink)]';
         return (
             <>
                 <div className="print:hidden">
@@ -147,7 +147,7 @@ export default function GrammarExplainerActivity({ activity, onClose, onComplete
                                 {slides.map((s, i) => (
                                     <button key={i} type="button" onClick={() => goTo(i)} aria-label={`Slide ${i + 1}: ${s.title}`} aria-current={i === slideIdx ? 'step' : undefined}
                                         className="h-6 grid place-items-center cursor-pointer px-0.5">
-                                        <span className={`block h-2 rounded-full transition-all duration-300 ${i === slideIdx ? 'w-7 bg-[#E0521F]' : i < slideIdx ? 'w-2.5 bg-[#F4A98C]' : 'w-2.5 bg-[#C6CCD6] hover:bg-[#9AA3B2]'}`} />
+                                        <span className={`block h-2 rounded-full transition-all duration-300 ${i === slideIdx ? 'w-7 bg-[color:var(--tone)]' : i < slideIdx ? 'w-2.5 bg-[#F4A98C]' : 'w-2.5 bg-[#C6CCD6] hover:bg-[#9AA3B2]'}`} />
                                     </button>
                                 ))}
                             </nav>
@@ -166,7 +166,7 @@ export default function GrammarExplainerActivity({ activity, onClose, onComplete
                                 <div className="flex flex-col md:flex-row gap-5 sm:gap-7">
                                     <div className="md:w-[48%] shrink-0 flex flex-col gap-4 sm:gap-5">
                                         <LightPhoto url={bgUrl} className="stagger-block h-[140px] sm:h-[190px] md:h-auto md:flex-1 md:min-h-[190px] shrink-0" />
-                                        <div className="stagger-block rounded-2xl bg-[#FDEEE7] border border-[#F4C3AE] px-5 sm:px-7 py-5">
+                                        <div className="stagger-block rounded-2xl bg-[color:var(--tone-soft)] border border-[#F4C3AE] px-5 sm:px-7 py-5">
                                             <p className={`${RULE_SIZES[fontSizeIdx]} leading-relaxed`}>{parseText(slide.rule, strong)}</p>
                                         </div>
                                         {slide.form && (
@@ -180,7 +180,7 @@ export default function GrammarExplainerActivity({ activity, onClose, onComplete
                                         <p className={`stagger-block ${LIGHT.eyebrow}`}>Examples</p>
                                         {slide.examples.map((ex, i) => (
                                             <div key={i} className="stagger-block rounded-2xl bg-white border border-[#DDE1E8] px-5 sm:px-6 py-4 flex items-baseline gap-3">
-                                                <span className="text-[#9A3412] font-bold text-[15px] shrink-0">{i + 1}.</span>
+                                                <span className="text-[color:var(--tone-ink)] font-bold text-[15px] shrink-0">{i + 1}.</span>
                                                 <p className={`${EXAMPLE_SIZES[fontSizeIdx]} leading-relaxed`}>{parseText(ex, strong)}</p>
                                             </div>
                                         ))}

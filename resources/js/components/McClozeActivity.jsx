@@ -143,7 +143,7 @@ export default function McClozeActivity({ activity, onClose, onComplete, hideSav
                                 return (
                                     <span key={i} data-gap={part.blankIndex + 1} data-current={isCur || undefined}
                                         className={`inline-block min-w-[72px] text-center mx-0.5 px-2 rounded-md text-[0.85em] font-semibold align-baseline
-                                            ${isCur ? 'ring-2 ring-[#E0521F] bg-[#FFF5F0] text-[#E0521F]' : 'border-b-2 border-[#C9CED8] text-[#8A90A0]'}`}>
+                                            ${isCur ? 'ring-2 ring-[color:var(--tone)] bg-[#FFF5F0] text-[color:var(--tone)]' : 'border-b-2 border-[#C9CED8] text-[#8A90A0]'}`}>
                                         {part.blankIndex + 1}
                                     </span>
                                 );

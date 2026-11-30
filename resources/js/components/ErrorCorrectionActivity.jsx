@@ -23,7 +23,7 @@ function LightMark({ error, correction, state, markRef }) {
             <span className="font-bold text-[#1E7A4C] mx-0.5" data-correction>{correction}</span>
         </span>
     );
-    if (state === 'where') return <span ref={markRef} data-where className="underline decoration-[#E0521F] decoration-[3px] underline-offset-4 font-semibold">{error}</span>;
+    if (state === 'where') return <span ref={markRef} data-where className="underline decoration-[color:var(--tone)] decoration-[3px] underline-offset-4 font-semibold">{error}</span>;
     return <span ref={markRef}>{error}</span>;
 }
 
@@ -205,8 +205,8 @@ export default function ErrorCorrectionActivity({ activity, onClose, onComplete,
                                     const active = i === index; const done = i < index;
                                     return (
                                         <li key={i} ref={active ? activeRef : null} data-active={active || undefined}
-                                            className={`flex gap-3 sm:gap-4 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 ${L_LINE_SIZES[fontSizeIdx]} leading-snug ${active ? 'ring-2 ring-[#E0521F] bg-[#FFF5F0]' : ''} ${!active && !done ? 'text-[#4A5163]' : ''}`}>
-                                            <span className={`shrink-0 font-semibold tabular-nums ${active ? 'text-[#E0521F]' : 'text-[#4A5163]'}`}>{i + 1}.</span>
+                                            className={`flex gap-3 sm:gap-4 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 ${L_LINE_SIZES[fontSizeIdx]} leading-snug ${active ? 'ring-2 ring-[color:var(--tone)] bg-[#FFF5F0]' : ''} ${!active && !done ? 'text-[#4A5163]' : ''}`}>
+                                            <span className={`shrink-0 font-semibold tabular-nums ${active ? 'text-[color:var(--tone)]' : 'text-[#4A5163]'}`}>{i + 1}.</span>
                                             <span className="flex-1 min-w-0 break-words">{lightSentence(it.sentence, it.error, it.correction, stateOf(i))}</span>
                                             {done && <span className="shrink-0 text-[#1E7A4C] font-bold" aria-label="corrected">✓</span>}
                                         </li>

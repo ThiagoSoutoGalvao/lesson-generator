@@ -248,7 +248,7 @@ function LightPicturePrompts({ activity, current, index, total, photo, phrases, 
                                 {current.starters?.length > 0 && (
                                     <div className="flex flex-wrap gap-2">
                                         {current.starters.map((s, i) => (
-                                            <span key={i} className={`bg-[#FDEEE7] border border-[#F4C3AE] rounded-full px-4 py-1.5 ${LIGHT_CHIP_SIZES[sizeIdx]}`}>{s}</span>
+                                            <span key={i} className={`bg-[color:var(--tone-soft)] border border-[#F4C3AE] rounded-full px-4 py-1.5 ${LIGHT_CHIP_SIZES[sizeIdx]}`}>{s}</span>
                                         ))}
                                     </div>
                                 )}

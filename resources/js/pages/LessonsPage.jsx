@@ -5,7 +5,7 @@ import Spinner from '@/components/Spinner';
 import { TRILHAS, TRILHA_NAMES, TRILHA_LEVEL, TRILHA_TOC, trilhaParts, partOf } from '@/lib/trilhas';
 import { STAGES } from '@/lib/stages';
 import { getLessonSession } from '@/lib/lessonSession';
-import { useLightUi, isLightCourse } from '@/lib/uiTheme';
+import { useLightUi, isLightCourse, toneOf } from '@/lib/uiTheme';
 
 // Every lesson of a course at a glance (Aurora Lessons Phase 1, step 4): which of the four stages already
 // has an activity, and how many activities still have no stage. Each row opens that lesson's pack.
@@ -26,7 +26,7 @@ export default function LessonsPage() {
 
     const config = TRILHAS[trilha];
     const parts  = trilhaParts(trilha);
-    useLightUi(isLightCourse(trilha)); // Aurora Business courses use the light theme
+    useLightUi(isLightCourse(trilha), toneOf(trilha)); // Aurora Business courses use the light theme
 
     return (
         <div className="flex flex-col gap-6">
@@ -45,7 +45,7 @@ export default function LessonsPage() {
                         aria-pressed={t === trilha}
                         onClick={() => setParams({ trilha: t })}
                         className={`px-4 py-1.5 rounded-lg text-sm font-medium border cursor-pointer ${
-                            t === trilha ? 'bg-[#e0521f] border-[#e0521f] text-white' : 'ui-chip ui-chip-hover text-ui-muted hover:text-ui-ink'
+                            t === trilha ? 'bg-[color:var(--tone)] border-[color:var(--tone)] text-white' : 'ui-chip ui-chip-hover text-ui-muted hover:text-ui-ink'
                         }`}
                     >
                         {TRILHAS[t].label} <span className="opacity-70">· {TRILHA_LEVEL[t]}</span>

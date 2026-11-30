@@ -145,7 +145,7 @@ export default function ImageVocabMatchActivity({ activity, onClose, onComplete,
                                     {wordOrder.map((originalIdx, orderIdx) => (
                                         <button key={originalIdx} type="button" onClick={() => handleWordClick(orderIdx)} aria-pressed={selected === orderIdx}
                                             className={`${L_TILE_SIZES[sizeIdx]} min-h-12 rounded-xl px-4 py-2 font-semibold text-[#271D62] cursor-pointer
-                                                ${selected === orderIdx ? 'ring-2 ring-[#E0521F] border border-[#E0521F] bg-[#FFF5F0]' : 'border border-[#DDE1E8] bg-white hover:bg-[#F6F7F9]'}`}>
+                                                ${selected === orderIdx ? 'ring-2 ring-[color:var(--tone)] border border-[color:var(--tone)] bg-[#FFF5F0]' : 'border border-[#DDE1E8] bg-white hover:bg-[#F6F7F9]'}`}>
                                             {pairs[originalIdx].word}
                                         </button>
                                     ))}
@@ -164,7 +164,7 @@ export default function ImageVocabMatchActivity({ activity, onClose, onComplete,
                                     aria-label={isMatched ? `Picture ${idx + 1}: ${matched[idx]}` : `Picture ${idx + 1}`}
                                     data-matched={isMatched || undefined}
                                     className={`${LIGHT.card} overflow-hidden flex flex-col text-left transition-all
-                                        ${isMatched ? '!border-2 !border-[#1E7A4C] cursor-default' : isWrong ? '!border-2 !border-[#B42318] scale-[0.98]' : canClick ? 'hover:ring-2 hover:ring-[#E0521F] cursor-pointer' : 'cursor-default'}`}>
+                                        ${isMatched ? '!border-2 !border-[#1E7A4C] cursor-default' : isWrong ? '!border-2 !border-[#B42318] scale-[0.98]' : canClick ? 'hover:ring-2 hover:ring-[color:var(--tone)] cursor-pointer' : 'cursor-default'}`}>
                                     <div className="relative aspect-[4/3] bg-[#E9ECF1]">
                                         {imageUrls[idx] && <img src={imageUrls[idx]} alt="" className="absolute inset-0 w-full h-full object-cover" />}
                                     </div>

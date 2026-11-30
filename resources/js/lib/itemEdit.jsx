@@ -140,14 +140,14 @@ export function listInput(type, activity, override = {}) {
     return (activity[spec.listKey] ?? []).map((x, j) => ({ _from: j, ...toInput(spec, override[j] ?? spec.toForm(x, activity)) }));
 }
 
-const field = 'w-full rounded-xl border border-ui-line bg-ui-field text-ui-ink text-[16px] px-3 py-2 mt-1 font-normal focus:outline-none focus:border-[#E0521F]';
+const field = 'w-full rounded-xl border border-ui-line bg-ui-field text-ui-ink text-[16px] px-3 py-2 mt-1 font-normal focus:outline-none focus:border-[color:var(--tone)]';
 const quiet = 'bg-ui-field hover:bg-ui-well border border-ui-line text-ui-ink font-semibold px-5 py-2.5 rounded-xl cursor-pointer disabled:opacity-50';
 
 /** The small "✎ Edit" button for a card header. */
 export function EditButton({ onClick, label = 'Edit' }) {
     return (
         <button type="button" onClick={onClick} title="Edit this item" data-testid="item-edit"
-            className="shrink-0 text-[14px] font-semibold text-ui-ink bg-ui-field border border-ui-line hover:border-[#E0521F] rounded-lg px-3 min-h-9 cursor-pointer">
+            className="shrink-0 text-[14px] font-semibold text-ui-ink bg-ui-field border border-ui-line hover:border-[color:var(--tone)] rounded-lg px-3 min-h-9 cursor-pointer">
             ✎ {label}
         </button>
     );
@@ -213,7 +213,7 @@ export function ItemEditor({ fields, value, onSave, onCancel, onRemove, noun = '
                     {onRemove && <button type="button" disabled={busy} onClick={() => setConfirmRemove(true)} className="text-ui-danger font-semibold underline underline-offset-2 cursor-pointer disabled:opacity-50 mr-auto">Remove this {noun}</button>}
                     <span className="flex-1" />
                     <button type="button" disabled={busy} onClick={onCancel} className={quiet}>Cancel</button>
-                    <button type="button" disabled={busy} onClick={() => run(() => onSave(f))} className="bg-[#e0521f] hover:bg-[#c9461a] text-white font-semibold px-5 py-2.5 rounded-xl cursor-pointer disabled:opacity-50">{busy ? 'Saving…' : 'Save'}</button>
+                    <button type="button" disabled={busy} onClick={() => run(() => onSave(f))} className="bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] text-white font-semibold px-5 py-2.5 rounded-xl cursor-pointer disabled:opacity-50">{busy ? 'Saving…' : 'Save'}</button>
                 </div>
             )}
         </div>
@@ -307,7 +307,7 @@ function ListEditor({ type, activity, canRemove, onSave, onCancel }) {
             {error && <p className="text-ui-danger text-[15px]" role="alert">{error}</p>}
             <div className="flex flex-wrap justify-end gap-3">
                 <button type="button" disabled={busy} onClick={onCancel} className={quiet}>Cancel</button>
-                <button type="button" disabled={busy} onClick={save} className="bg-[#e0521f] hover:bg-[#c9461a] text-white font-semibold px-5 py-2.5 rounded-xl cursor-pointer disabled:opacity-50">{busy ? 'Saving…' : 'Save'}</button>
+                <button type="button" disabled={busy} onClick={save} className="bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] text-white font-semibold px-5 py-2.5 rounded-xl cursor-pointer disabled:opacity-50">{busy ? 'Saving…' : 'Save'}</button>
             </div>
         </section>
     );

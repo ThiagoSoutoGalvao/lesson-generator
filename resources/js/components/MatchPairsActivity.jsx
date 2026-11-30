@@ -144,9 +144,9 @@ export default function MatchPairsActivity({ activity, onClose, onComplete, hide
             const isMatched = !!matched[idx];
             const isSel     = sel && sel.side === side && sel.idx === idx;
             const isWrong   = wrong && wrong[side] === idx;
-            let cls = 'bg-white border border-[#DDE1E8] hover:border-[#E0521F] hover:bg-[#FFF8F5] cursor-pointer';
+            let cls = 'bg-white border border-[#DDE1E8] hover:border-[color:var(--tone)] hover:bg-[#FFF8F5] cursor-pointer';
             if (isMatched)    cls = `${LIGHT.right} cursor-default`;
-            else if (isSel)   cls = 'bg-[#FDEEE7] border-2 border-[#E0521F] ring-2 ring-[#E0521F]/25 font-semibold cursor-pointer';
+            else if (isSel)   cls = 'bg-[color:var(--tone-soft)] border-2 border-[color:var(--tone)] ring-2 ring-[color:var(--tone)]/25 font-semibold cursor-pointer';
             else if (isWrong) cls = `${LIGHT.wrong} cursor-pointer`;
             return (
                 <button

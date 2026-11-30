@@ -62,7 +62,7 @@ export default function TaughtMarker({ trilha, lesson, part }) {
                         : `Students see lessons up to the last one marked as taught — ${code} isn’t open yet.`}
                 </span>
                 {students.length > 0 && !open && (
-                    <button type="button" onClick={start} className="bg-[#e0521f] hover:bg-[#c9461a] text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">
+                    <button type="button" onClick={start} className="bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">
                         Mark {code} as taught
                     </button>
                 )}
@@ -74,7 +74,7 @@ export default function TaughtMarker({ trilha, lesson, part }) {
                         {students.map(s => (
                             <li key={s.id}>
                                 <label className="flex items-center gap-2.5 text-sm text-ui-ink min-h-9 cursor-pointer">
-                                    <input type="checkbox" checked={ticked.has(s.id)} onChange={() => toggle(s.id)} className="w-4 h-4 accent-[#e0521f]" />
+                                    <input type="checkbox" checked={ticked.has(s.id)} onChange={() => toggle(s.id)} className="w-4 h-4 accent-[color:var(--tone)]" />
                                     <span className="font-semibold">{s.name}</span>
                                     <span className="text-ui-muted">· up to {markLabel(s)}{behind(s) ? '' : ' (already here)'}</span>
                                 </label>
@@ -82,7 +82,7 @@ export default function TaughtMarker({ trilha, lesson, part }) {
                         ))}
                     </ul>
                     <div className="flex flex-wrap gap-2">
-                        <button type="button" disabled={busy} onClick={save} className="bg-[#e0521f] hover:bg-[#c9461a] disabled:opacity-50 text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">{busy ? 'Saving…' : `Open ${code} for them`}</button>
+                        <button type="button" disabled={busy} onClick={save} className="bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:opacity-50 text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">{busy ? 'Saving…' : `Open ${code} for them`}</button>
                         <button type="button" disabled={busy} onClick={() => setOpen(false)} className="border border-ui-line text-ui-ink hover:bg-ui-sel text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">Cancel</button>
                     </div>
                 </div>

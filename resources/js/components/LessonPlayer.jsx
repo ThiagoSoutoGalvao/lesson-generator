@@ -89,7 +89,7 @@ export default function LessonPlayer({ title, items, skipped = 0, focusOf, onExi
                         className="w-7 h-7 rounded-full text-white/60 hover:text-white hover:bg-white/10 cursor-pointer">‹</button>
                     <span className="text-white/70">{STAGE_LABEL[current.stage]} · {index + 1} / {items.length}</span>
                     <button type="button" onClick={() => setPhase('intro')} className="px-3 py-1.5 rounded-full text-white/80 hover:text-white hover:bg-white/10 cursor-pointer">Overview</button>
-                    <button type="button" onClick={finishCurrent} className="px-4 py-1.5 rounded-full bg-[#e0521f] hover:bg-[#c9461a] font-semibold cursor-pointer">
+                    <button type="button" onClick={finishCurrent} className="px-4 py-1.5 rounded-full bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] font-semibold cursor-pointer">
                         {index + 1 >= items.length ? 'Finish lesson' : 'Next activity →'}
                     </button>
                 </div>
@@ -114,7 +114,7 @@ export default function LessonPlayer({ title, items, skipped = 0, focusOf, onExi
                             <h2 className="text-5xl font-bold">Lesson complete</h2>
                             <p className="text-ui-muted text-lg">{done.size} of {items.length} activities done{student ? ` with ${student.name}` : ''}.</p>
                             {student && <p className="text-ui-faint text-sm max-w-md">Anything you saved from a “Use it!” checklist is on {student.name}’s Progress & Homework panel.</p>}
-                            <button type="button" onClick={exit} autoFocus className="bg-[#e0521f] hover:bg-[#c9461a] text-white font-semibold px-8 py-3 rounded-xl text-lg cursor-pointer">Back to the lesson pack</button>
+                            <button type="button" onClick={exit} autoFocus className="bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] text-white font-semibold px-8 py-3 rounded-xl text-lg cursor-pointer">Back to the lesson pack</button>
                         </div>
                     ) : current && (
                         <section aria-label="Up next" className="w-full max-w-2xl flex flex-col gap-6 py-6">
@@ -138,7 +138,7 @@ export default function LessonPlayer({ title, items, skipped = 0, focusOf, onExi
                             )}
                             <div className="flex flex-wrap gap-3">
                                 <button type="button" autoFocus onClick={() => setPhase('activity')}
-                                    className="bg-[#e0521f] hover:bg-[#c9461a] text-white font-semibold px-10 py-3.5 rounded-xl text-xl cursor-pointer">
+                                    className="bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] text-white font-semibold px-10 py-3.5 rounded-xl text-xl cursor-pointer">
                                     Start ▶
                                 </button>
                                 <button type="button" onClick={() => advance(false)}

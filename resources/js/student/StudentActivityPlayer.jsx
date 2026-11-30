@@ -96,7 +96,7 @@ function FullscreenMessage({ children, onBack }) {
             <p className={`${light ? 'text-[#271D62] text-base' : 'text-white/80 text-sm'} max-w-xs leading-relaxed`}>{children}</p>
             <button
                 onClick={onBack}
-                className={`${light ? 'text-[#9A3412] hover:text-[#271D62] text-base min-h-11' : 'text-[#fc6840] hover:text-white text-sm'} font-display font-semibold underline cursor-pointer`}
+                className={`${light ? 'text-[color:var(--tone-ink)] hover:text-[#271D62] text-base min-h-11' : 'text-[#fc6840] hover:text-white text-sm'} font-display font-semibold underline cursor-pointer`}
             >
                 {light ? 'Back to my course' : 'Back to my trilha'}
             </button>

@@ -53,7 +53,7 @@ function StepEditor({ step, onSave, onCancel }) {
     const [word, setWord] = useState(step.word ?? '');
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
-    const field = 'w-full rounded-xl border border-ui-line bg-ui-field text-ui-ink text-[17px] px-3 py-2.5 mt-1 font-normal focus:outline-none focus:border-[#E0521F]';
+    const field = 'w-full rounded-xl border border-ui-line bg-ui-field text-ui-ink text-[17px] px-3 py-2.5 mt-1 font-normal focus:outline-none focus:border-[color:var(--tone)]';
     async function save() {
         if (!ask.trim()) { setError('The question needs some text.'); return; }
         setBusy(true); setError('');
@@ -74,7 +74,7 @@ function StepEditor({ step, onSave, onCancel }) {
             {error && <p className="text-ui-danger text-[15px]" role="alert">{error}</p>}
             <div className="flex flex-wrap justify-end gap-3">
                 <button type="button" disabled={busy} onClick={onCancel} className="bg-ui-field hover:bg-ui-well border border-ui-line text-ui-ink font-semibold px-5 py-2.5 rounded-xl cursor-pointer disabled:opacity-50">Cancel</button>
-                <button type="button" disabled={busy} onClick={save} className="bg-[#e0521f] hover:bg-[#c9461a] text-white font-semibold px-5 py-2.5 rounded-xl cursor-pointer disabled:opacity-50">{busy ? 'Saving…' : 'Save'}</button>
+                <button type="button" disabled={busy} onClick={save} className="bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] text-white font-semibold px-5 py-2.5 rounded-xl cursor-pointer disabled:opacity-50">{busy ? 'Saving…' : 'Save'}</button>
             </div>
         </div>
     );
@@ -113,7 +113,7 @@ function QuestionStory({ story, onSaveStep }) {
                         <p className="text-ui-faint text-xs font-bold tracking-[0.12em] ab-chip">QUESTION {at + 1} OF {steps.length}</p>
                         {onSaveStep && !editing && (
                             <button type="button" onClick={() => setEditing(true)} title="Edit this question"
-                                className="shrink-0 text-[14px] font-semibold text-ui-ink border border-ui-line hover:border-[#E0521F] rounded-lg px-3 min-h-9 cursor-pointer">✎ Edit</button>
+                                className="shrink-0 text-[14px] font-semibold text-ui-ink border border-ui-line hover:border-[color:var(--tone)] rounded-lg px-3 min-h-9 cursor-pointer">✎ Edit</button>
                         )}
                     </div>
                     {editing ? (

@@ -5,11 +5,11 @@ import axios from 'axios';
 // PATCH /api/activities/{id}/text (ActivityTextController). Activities made from the material are NOT remade here —
 // the lesson card's "Write a new version" does that.
 
-const field = 'w-full rounded-xl border border-[#E9E1D6] bg-white text-[#271D62] text-[16px] px-3 py-2 mt-1 font-normal focus:outline-none focus:border-[#E0521F]';
+const field = 'w-full rounded-xl border border-[color:var(--line-warm)] bg-white text-[#271D62] text-[16px] px-3 py-2 mt-1 font-normal focus:outline-none focus:border-[color:var(--tone)]';
 const label = 'block text-[14px] font-semibold text-[#4A5163]';
-const primary = 'bg-[#E0521F] hover:bg-[#C9461A] text-white font-semibold px-5 py-2.5 rounded-xl cursor-pointer disabled:opacity-50';
-const quiet = 'bg-white border border-[#E9E1D6] hover:bg-[#F7F2EC] text-[#271D62] font-semibold px-5 py-2.5 rounded-xl cursor-pointer disabled:opacity-50';
-const card = 'bg-white border border-[#E9E1D6] rounded-2xl';
+const primary = 'bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] text-white font-semibold px-5 py-2.5 rounded-xl cursor-pointer disabled:opacity-50';
+const quiet = 'bg-white border border-[color:var(--line-warm)] hover:bg-[color:var(--well-warm)] text-[#271D62] font-semibold px-5 py-2.5 rounded-xl cursor-pointer disabled:opacity-50';
+const card = 'bg-white border border-[color:var(--line-warm)] rounded-2xl';
 
 /** Saves the material's text and returns the saved content (throws an Error with the server's message). */
 export async function saveMaterial(id, content) {
@@ -70,7 +70,7 @@ export function ReadingEditor({ activity, onSave, onCancel }) {
         return (
             <section className={`${card} p-5 sm:p-8 flex flex-col gap-4`} aria-label="Words no longer in the text" data-testid="glossary-check">
                 <h2 className="font-display text-[22px] font-semibold">{missing.length === 1 ? 'One word is' : `${missing.length} words are`} no longer in the text</h2>
-                <ul className="flex flex-wrap gap-2">{missing.map(w => <li key={w} className="rounded-full bg-[#FDEEE7] text-[#9A3412] font-semibold px-3 py-1">{w}</li>)}</ul>
+                <ul className="flex flex-wrap gap-2">{missing.map(w => <li key={w} className="rounded-full bg-[color:var(--tone-soft)] text-[color:var(--tone-ink)] font-semibold px-3 py-1">{w}</li>)}</ul>
                 <p className="text-[#4A5163]">“Words in this text” lists {missing.length === 1 ? 'it' : 'them'}, but the reading doesn’t use {missing.length === 1 ? 'it' : 'them'} any more, so {missing.length === 1 ? 'it' : 'they'} can’t be underlined.</p>
                 {error && <p className="text-[#B42318]" role="alert">{error}</p>}
                 <div className="flex flex-wrap gap-3">
@@ -122,7 +122,7 @@ export function ReadingEditor({ activity, onSave, onCancel }) {
                         <button type="button" onClick={() => set({ vocabulary: f.vocabulary.filter((_, j) => j !== i) })} className="text-[#B42318] font-semibold underline px-2 py-2 cursor-pointer">Remove</button>
                     </div>
                 ))}
-                {f.vocabulary.length < 20 && <button type="button" onClick={() => set({ vocabulary: [...f.vocabulary, { word: '', definition: '' }] })} className="self-start text-[#9A3412] font-semibold underline cursor-pointer">+ Add a word</button>}
+                {f.vocabulary.length < 20 && <button type="button" onClick={() => set({ vocabulary: [...f.vocabulary, { word: '', definition: '' }] })} className="self-start text-[color:var(--tone-ink)] font-semibold underline cursor-pointer">+ Add a word</button>}
             </fieldset>
             {error && <p className="text-[#B42318]" role="alert">{error}</p>}
             <div className="flex flex-wrap justify-end gap-3">

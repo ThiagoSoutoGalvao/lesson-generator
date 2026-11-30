@@ -65,7 +65,7 @@ function RolePlayCard({ card }) {
                     {[['all', 'Everyone'], ...roles.map(r => [r.key, `I'm ${r.key.toUpperCase()}`])].map(([k, lbl]) => (
                         <button key={k} type="button" onClick={() => setMe(k)} aria-pressed={effectiveMe === k}
                             className={`h-10 px-4 rounded-xl border text-[15px] font-semibold cursor-pointer transition-colors ${
-                                effectiveMe === k ? 'bg-[#E0521F] border-[#E0521F] text-white' : 'bg-white border-[#DDE1E8] text-[#271D62] hover:bg-[#F1F2F5]'
+                                effectiveMe === k ? 'bg-[color:var(--tone)] border-[color:var(--tone)] text-white' : 'bg-white border-[#DDE1E8] text-[#271D62] hover:bg-[#F1F2F5]'
                             }`}>{lbl}</button>
                     ))}
                 </div>

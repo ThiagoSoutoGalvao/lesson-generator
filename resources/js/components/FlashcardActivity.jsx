@@ -118,7 +118,7 @@ export default function FlashcardActivity({ activity, onClose, onComplete, hideS
                 extra={finished ? null : (<>
                     {ed.button}
                     <button type="button" onClick={toggleMode} aria-pressed={questionMode} title="Show the definition first"
-                        className={`${LIGHT.iconBtn} ${questionMode ? 'bg-[#FDEEE7] border-[#E0521F] text-[#9A3412] hover:bg-[#FDEEE7]' : ''}`}>
+                        className={`${LIGHT.iconBtn} ${questionMode ? 'bg-[color:var(--tone-soft)] border-[color:var(--tone)] text-[color:var(--tone-ink)] hover:bg-[color:var(--tone-soft)]' : ''}`}>
                         {questionMode ? 'Definition → Word' : 'Word → Definition'}
                     </button>
                 </>)}

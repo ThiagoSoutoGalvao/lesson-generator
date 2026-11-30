@@ -34,7 +34,7 @@ import { LEVELS, DEFAULT_LEVEL, LEVEL_RANK } from '@/lib/levels';
 import { EXAMS, EXAM_ORDER, TEMPLATE_META, isDirect } from '@/lib/examStyles';
 import { getLessonSession, clearLessonSession } from '@/lib/lessonSession';
 import { STAGE_LABELS } from '@/lib/stages';
-import { useLightUi, useIsLightUi, isLightCourse, LIGHT_TYPES } from '@/lib/uiTheme';
+import { useLightUi, useIsLightUi, isLightCourse, isBusinessCourse, toneOf, LIGHT_TYPES } from '@/lib/uiTheme';
 import { LF } from '@/lib/lightForm';
 
 // What a teacher is trying to get students to practise. This is the first choice
@@ -243,7 +243,7 @@ function TemplateMeta({ templateId, selected, level }) {
     const similar = meta.exams.filter(x => x.kind === 'similar');
     const tooLow  = LEVEL_RANK[level] < LEVEL_RANK[meta.from];
     const L = useIsLightUi();
-    const em = L ? 'font-semibold text-[#9A3412]' : 'font-semibold text-[#fdb08a]';
+    const em = L ? 'font-semibold text-[color:var(--tone-ink)]' : 'font-semibold text-[#fdb08a]';
 
     return (
         <>
@@ -254,7 +254,7 @@ function TemplateMeta({ templateId, selected, level }) {
                     </span>
                 ))}
                 <span
-                    className={L ? 'ml-auto text-[11px] font-semibold tabular-nums text-[#9A3412] border border-[#F5C4AE] rounded-md px-1.5 py-px' : 'ml-auto text-[11px] font-semibold tabular-nums text-[#fdb08a] border border-[#fdb08a]/45 rounded-md px-1.5 py-px'}
+                    className={L ? 'ml-auto text-[11px] font-semibold tabular-nums text-[color:var(--tone-ink)] border border-[#F5C4AE] rounded-md px-1.5 py-px' : 'ml-auto text-[11px] font-semibold tabular-nums text-[#fdb08a] border border-[#fdb08a]/45 rounded-md px-1.5 py-px'}
                     title="Lowest level this format suits"
                 >
                     {meta.from}+
@@ -306,13 +306,14 @@ export default function GeneratePage() {
     const [level, setLevel] = useState(() => TRILHA_LEVEL[getLessonSession()?.trilha] ?? DEFAULT_LEVEL);
     // Working on an Aurora Business lesson → the form and the activity it makes are drawn in the light theme.
     const L = isLightCourse(lessonSession?.trilha);
-    useLightUi(L);
+    const B = isBusinessCourse(lessonSession?.trilha);   // group wording + light-only formats
+    useLightUi(L, toneOf(lessonSession?.trilha));
     const lab  = L ? LF.label : 'text-sm font-medium text-white/80';
     const hint = L ? LF.hint : 'text-white/40 font-normal ml-1';
     const ringPick = on => on
         ? (L ? LF.chipOn : 'bg-[#fc6840]/15 border-[#fc6840] text-white ring-2 ring-[#fc6840]/40')
         : (L ? LF.chip : 'bg-white/5 border-white/12 text-white/70 hover:bg-white/10 hover:text-white');
-    const fillPick = (on, off) => (on ? (L ? LF.fillOn : 'bg-[#e0521f] border-[#e0521f] text-white') : (L ? LF.chip : off));
+    const fillPick = (on, off) => (on ? (L ? LF.fillOn : 'bg-[color:var(--tone)] border-[color:var(--tone)] text-white') : (L ? LF.chip : off));
 
     useEffect(() => {
         axios.get('/api/documents')
@@ -353,7 +354,7 @@ export default function GeneratePage() {
     }, [location.key]);
 
     // A business course only offers the formats that have a light screen (the rest arrive as they are converted).
-    const catalogue    = L ? TEMPLATES.filter(t => LIGHT_TYPES.has(t.type ?? t.id)) : TEMPLATES;
+    const catalogue    = B ? TEMPLATES.filter(t => LIGHT_TYPES.has(t.type ?? t.id)) : TEMPLATES;
     const template     = catalogue.find(t => t.id === templateId) ?? null;
     const goalTemplates = goal ? catalogue.filter(t => t.goals.includes(goal)) : [];
     // With an exam picked, the goal step is skipped and every format that mirrors that exam is listed.
@@ -402,7 +403,7 @@ export default function GeneratePage() {
         setErrorMsg('');
 
         const body = { type: template.type ?? template.id, prompt, level };
-        if (L) body.group = true; // Aurora Business: always a group of 2–4
+        if (B) body.group = true; // Aurora Business: always a group of 2–4
         if (sourceMode === 'topic') {
             body.topic = topic.trim();
         } else if (sourceMode === 'lesson') {
@@ -623,10 +624,10 @@ export default function GeneratePage() {
                                         {pageCount && (
                                             <div className="flex items-center gap-3">
                                                 <input type="number" value={pageFrom} onChange={e => setPageFrom(e.target.value)} placeholder="From"
-                                                    className={L ? 'w-24 bg-white border border-ui-line rounded-xl px-3 py-2 text-sm text-ui-ink placeholder-[#8A93A3] focus:outline-none focus:ring-2 focus:ring-[#E0521F]/35' : 'w-24 bg-white/8 border border-white/15 rounded-xl px-3 py-2 text-sm text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-[#fc6840]'} />
+                                                    className={L ? 'w-24 bg-white border border-ui-line rounded-xl px-3 py-2 text-sm text-ui-ink placeholder-[#8A93A3] focus:outline-none focus:ring-2 focus:ring-[color:var(--tone)]/35' : 'w-24 bg-white/8 border border-white/15 rounded-xl px-3 py-2 text-sm text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-[#fc6840]'} />
                                                 <span className={L ? 'text-ui-faint text-sm' : 'text-white/40 text-sm'}>to</span>
                                                 <input type="number" value={pageTo} onChange={e => setPageTo(e.target.value)} placeholder="To"
-                                                    className={L ? 'w-24 bg-white border border-ui-line rounded-xl px-3 py-2 text-sm text-ui-ink placeholder-[#8A93A3] focus:outline-none focus:ring-2 focus:ring-[#E0521F]/35' : 'w-24 bg-white/8 border border-white/15 rounded-xl px-3 py-2 text-sm text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-[#fc6840]'} />
+                                                    className={L ? 'w-24 bg-white border border-ui-line rounded-xl px-3 py-2 text-sm text-ui-ink placeholder-[#8A93A3] focus:outline-none focus:ring-2 focus:ring-[color:var(--tone)]/35' : 'w-24 bg-white/8 border border-white/15 rounded-xl px-3 py-2 text-sm text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-[#fc6840]'} />
                                                 <span className={L ? 'text-ui-faint text-sm' : 'text-white/40 text-sm'}>of {pageCount} — blank = whole document</span>
                                             </div>
                                         )}
@@ -655,7 +656,7 @@ export default function GeneratePage() {
                                     ))}
                                 </div>
                                 {trilhaLevel && (
-                                    <p className={L ? 'text-xs text-[#9A3412]' : 'text-xs text-[#fdb08a]'}>
+                                    <p className={L ? 'text-xs text-[color:var(--tone-ink)]' : 'text-xs text-[#fdb08a]'}>
                                         {level === trilhaLevel
                                             ? `Set from ${TRILHAS[lessonSession.trilha]?.label ?? lessonSession.trilha}. Change it if this lesson needs more.`
                                             : `${TRILHAS[lessonSession.trilha]?.label ?? lessonSession.trilha} suggests ${trilhaLevel}. You changed it for this activity.`}
@@ -679,7 +680,7 @@ export default function GeneratePage() {
                             <button
                                 type="submit"
                                 disabled={!canSubmit}
-                                className={`self-start ${L ? LF.primary : 'bg-[#e0521f] hover:bg-[#c9461a] disabled:bg-[#e0521f]/30 disabled:cursor-default text-white'} text-sm font-semibold px-6 py-2.5 rounded-xl transition-colors cursor-pointer`}
+                                className={`self-start ${L ? LF.primary : 'bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:bg-[color:var(--tone)]/30 disabled:cursor-default text-white'} text-sm font-semibold px-6 py-2.5 rounded-xl transition-colors cursor-pointer`}
                             >
                                 Generate
                             </button>

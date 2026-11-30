@@ -7,7 +7,7 @@ import Spinner from '@/components/Spinner';
 import { TRILHAS, TRILHA_NAMES, TRILHA_TOC, LESSON_SLOTS, TEACHERS, TYPE_LABELS as NAME_TYPE_LABELS, composeActivityName } from '@/lib/trilhas';
 import { tidyText, tidyFocus, focusHints, suggestName, wordCount, MAX_FOCUS_WORDS } from '@/lib/naming';
 import { STAGES } from '@/lib/stages';
-import { useLightUi, isLightCourse } from '@/lib/uiTheme';
+import { useLightUi, isLightCourse, toneOf } from '@/lib/uiTheme';
 
 const TYPE_LABELS = {
     quiz:                     'Quiz',
@@ -82,7 +82,7 @@ const TYPE_FILTERS = [
 
 const filterBtnCls = (active) =>
     `px-4 py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer border ${
-        active ? 'bg-[#e0521f] border-[#e0521f] text-white shadow-lg shadow-[#fc6840]/30' : 'lg-chip lg-chip-hover text-white/70 hover:text-white'
+        active ? 'bg-[color:var(--tone)] border-[color:var(--tone)] text-white shadow-lg shadow-[#fc6840]/30' : 'lg-chip lg-chip-hover text-white/70 hover:text-white'
     }`;
 
 const briefFieldCls = 'bg-white/8 border border-white/12 text-white placeholder:text-white/35 rounded-lg px-3 py-2 text-xs w-full resize-y focus:outline-none focus:ring-2 focus:ring-[#fc6840]';
@@ -167,7 +167,7 @@ function LessonBriefEditor({ trilhaName, lessonNum, brief, onSave, onCancel }) {
                 <button
                     onClick={handleSave}
                     disabled={saving}
-                    className="bg-[#e0521f] hover:bg-[#c9461a] disabled:bg-[#e0521f]/30 text-white text-xs font-semibold px-4 py-1.5 rounded-lg transition-colors cursor-pointer"
+                    className="bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:bg-[color:var(--tone)]/30 text-white text-xs font-semibold px-4 py-1.5 rounded-lg transition-colors cursor-pointer"
                 >
                     {saving ? 'Saving…' : 'Save brief'}
                 </button>
@@ -225,7 +225,7 @@ function TrilhaCoverageGrid({ trilhaName, activities, lessonFilter, onSelectLess
                                         <button
                                             onClick={() => onSelectLesson(active ? 'all' : String(n))}
                                             className={`text-left font-semibold px-2 py-1 rounded-lg cursor-pointer transition-colors whitespace-nowrap ${
-                                                active ? 'bg-[#e0521f] text-white' : 'text-white/80 hover:bg-white/8'
+                                                active ? 'bg-[color:var(--tone)] text-white' : 'text-white/80 hover:bg-white/8'
                                             }`}
                                         >
                                             L{String(n).padStart(2, '0')}
@@ -251,7 +251,7 @@ function TrilhaCoverageGrid({ trilhaName, activities, lessonFilter, onSelectLess
                                             onClick={() => setExpandedLesson(expanded ? null : n)}
                                             title={hasBriefContent(brief) ? 'Brief started' : 'No brief yet'}
                                             className={`relative inline-flex items-center justify-center w-7 h-7 rounded-md text-sm cursor-pointer transition-colors ${
-                                                expanded ? 'bg-[#e0521f] text-white' : 'bg-white/5 text-white/70 hover:bg-white/10 border border-white/10'
+                                                expanded ? 'bg-[color:var(--tone)] text-white' : 'bg-white/5 text-white/70 hover:bg-white/10 border border-white/10'
                                             }`}
                                         >
                                             📝
@@ -357,7 +357,7 @@ function RenameActivity({ activity: a, onSaved, onCancel }) {
             )}
             {err && <p className="text-red-300 text-xs">{err}</p>}
             <div className="flex gap-2">
-                <button type="submit" disabled={busy || !changed} className="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[#e0521f] hover:bg-[#c9461a] disabled:opacity-40 text-white transition-colors cursor-pointer">
+                <button type="submit" disabled={busy || !changed} className="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:opacity-40 text-white transition-colors cursor-pointer">
                     {busy ? 'Saving…' : 'Save name'}
                 </button>
                 <button type="button" onClick={onCancel} disabled={busy} className="text-xs font-semibold px-3.5 py-1.5 rounded-lg border border-white/20 text-white/75 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
@@ -430,7 +430,7 @@ export default function LibraryPage() {
     const [launchedId, setLaunchedId] = useState(null);
     const [launchedTrilha, setLaunchedTrilha] = useState(null);
     // An Aurora Business activity opens in the light theme, as it does from its lesson pack.
-    useLightUi(Boolean(launched) && isLightCourse(launchedTrilha));
+    useLightUi(Boolean(launched) && isLightCourse(launchedTrilha), toneOf(launchedTrilha));
     const [renamingId, setRenamingId] = useState(null);
     const [stageFilter, setStageFilter] = useState('all'); // a stage key, '__none__' (not tagged yet) or 'all'
     const [loading, setLoading]       = useState(true);
@@ -700,7 +700,7 @@ export default function LibraryPage() {
                         <div className="flex gap-2 pt-1">
                             <button
                                 onClick={() => { setLaunched(a.content); setLaunchedId(a.id); setLaunchedTrilha(a.trilha); }}
-                                className="flex-1 bg-[#e0521f] hover:bg-[#c9461a] text-white text-sm font-semibold py-2.5 rounded-xl transition-colors cursor-pointer border border-[#e0521f]"
+                                className="flex-1 bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] text-white text-sm font-semibold py-2.5 rounded-xl transition-colors cursor-pointer border border-[color:var(--tone)]"
                             >
                                 Launch
                             </button>

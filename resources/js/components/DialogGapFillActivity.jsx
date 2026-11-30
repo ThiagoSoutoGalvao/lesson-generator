@@ -178,7 +178,7 @@ export default function DialogGapFillActivity({ activity, onClose, onComplete, h
                     <span className="text-[13px] font-semibold text-[#4A5163] px-1">{line.speaker}</span>
                     <div className={`max-w-[85%] rounded-2xl px-4 py-3 ${L_BUBBLE_SIZES[fontSizeIdx]} leading-snug text-[#271D62] ${
                         second ? 'bg-[#EEEDF8] border border-[#D9D6EE] rounded-tr-md' : 'bg-white border border-[#DDE1E8] rounded-tl-md'
-                    } ${isActive ? 'ring-[3px] ring-[#E0521F] border-transparent' : ''}`}>{body}</div>
+                    } ${isActive ? 'ring-[3px] ring-[color:var(--tone)] border-transparent' : ''}`}>{body}</div>
                 </div>
             );
         };
@@ -193,7 +193,7 @@ export default function DialogGapFillActivity({ activity, onClose, onComplete, h
                     <p className={`${LIGHT.eyebrow} !normal-case !tracking-normal`}>What does {activeLine?.speaker} say?</p>
                     <div className="flex flex-col gap-3" role="group" aria-label="Options">
                         {activeLine?.options.map((opt, i) => {
-                            let cls = 'bg-white border border-[#DDE1E8] hover:border-[#E0521F] hover:bg-[#FFF8F5] cursor-pointer';
+                            let cls = 'bg-white border border-[#DDE1E8] hover:border-[color:var(--tone)] hover:bg-[#FFF8F5] cursor-pointer';
                             let chip = 'border border-[#C6CCD6] text-[#4A5163]';
                             if (answered) {
                                 if (opt.correct)         { cls = `${LIGHT.right} cursor-default`; chip = LIGHT.rightChip; }

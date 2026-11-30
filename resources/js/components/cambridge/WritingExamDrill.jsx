@@ -48,7 +48,7 @@ const store = v => { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : lo
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 const btn = 'px-6 py-3 rounded-xl font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default';
-const primary = `${btn} bg-[#e0521f] hover:bg-[#c9461a] text-white`;
+const primary = `${btn} bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] text-white`;
 const quiet = `${btn} bg-white/10 border border-white/20 hover:bg-white/20 text-white`;
 
 function WordCount({ n }) {
@@ -64,7 +64,7 @@ function TaskText({ text }) {
 function ModelAnswer({ text }) {
     return (
         <div className="rounded-2xl bg-white/95 text-[#1c1540] px-6 py-5 text-left" data-testid="model-answer">
-            <p className="text-xs font-bold uppercase tracking-wide text-[#9A3412] mb-3">Model answer — compare after you hand in</p>
+            <p className="text-xs font-bold uppercase tracking-wide text-[color:var(--tone-ink)] mb-3">Model answer — compare after you hand in</p>
             {text.split('\n\n').map((block, i) => {
                 const [head, ...rest] = block.split('\n');
                 return i === 0 && rest.length === 0

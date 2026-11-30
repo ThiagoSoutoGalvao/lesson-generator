@@ -9,7 +9,7 @@ import { LIGHT } from '@/components/light/LightFrame';
 export const TEXT_EDIT_TYPES = ['picture_prompts', 'discussion_questions'];
 
 const btn = 'text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
-const primary = `${btn} bg-[#e0521f] hover:bg-[#c9461a] text-white`;
+const primary = `${btn} bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] text-white`;
 const quiet = `${btn} border border-ui-line text-ui-ink hover:bg-ui-sel`;
 const field = 'w-full rounded-lg border border-ui-line bg-ui-field text-ui-ink text-sm px-3 py-2 font-normal';
 const lines = s => s.split('\n');
@@ -120,7 +120,7 @@ export function InlineItemEditor({ question, lines: initial = [], linesLabel, on
     const [ls, setLs] = useState((initial ?? []).join('\n'));
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
-    const input = 'w-full rounded-xl border border-[#DDE1E8] bg-white text-[#271D62] text-[17px] px-3 py-2.5 focus:outline-none focus:border-[#E0521F]';
+    const input = 'w-full rounded-xl border border-[#DDE1E8] bg-white text-[#271D62] text-[17px] px-3 py-2.5 focus:outline-none focus:border-[color:var(--tone)]';
     async function save() {
         if (!q.trim()) { setError('The question needs some text.'); return; }
         setBusy(true); setError('');
@@ -148,7 +148,7 @@ export function InlineItemEditor({ question, lines: initial = [], linesLabel, on
 export function EditItemButton({ onClick }) {
     return (
         <button type="button" onClick={onClick} title="Edit this question"
-            className="shrink-0 text-[14px] font-semibold text-[#271D62] border border-[#DDE1E8] hover:border-[#E0521F] hover:bg-[#FDEEE7] rounded-lg px-3 min-h-9 cursor-pointer">
+            className="shrink-0 text-[14px] font-semibold text-[#271D62] border border-[#DDE1E8] hover:border-[color:var(--tone)] hover:bg-[color:var(--tone-soft)] rounded-lg px-3 min-h-9 cursor-pointer">
             ✎ Edit
         </button>
     );

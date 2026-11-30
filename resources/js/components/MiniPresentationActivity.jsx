@@ -49,7 +49,7 @@ function PresentationCard({ topic, minutes, notes, setNote, order, setOrder, top
     const textColor = useInkColor(chosen);
     const steps = order.map(s => ({ ...topic.steps[s], key: s }));
     const last = steps.length - 1;
-    const seg = on => `px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer ${on ? 'bg-[#e0521f] text-white' : 'text-ui-muted hover:text-ui-ink'}`;
+    const seg = on => `px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer ${on ? 'bg-[color:var(--tone)] text-white' : 'text-ui-muted hover:text-ui-ink'}`;
 
     // While presenting, arrows / Space move between steps. Capture phase on window, so the shell's arrow keys
     // (next / previous topic) don't also fire.
@@ -102,7 +102,7 @@ function PresentationCard({ topic, minutes, notes, setNote, order, setOrder, top
                                     type="button"
                                     onClick={() => setSlide(i)}
                                     aria-current={i === slide ? 'step' : undefined}
-                                    className={`px-3 py-1.5 rounded-full text-sm font-semibold cursor-pointer border ${i === slide ? 'bg-[#e0521f] text-white border-[#e0521f]' : i < slide ? 'bg-ui-sel text-ui-ink border-ui-line' : 'text-ui-muted border-ui-line hover:text-ui-ink'}`}
+                                    className={`px-3 py-1.5 rounded-full text-sm font-semibold cursor-pointer border ${i === slide ? 'bg-[color:var(--tone)] text-white border-[color:var(--tone)]' : i < slide ? 'bg-ui-sel text-ui-ink border-ui-line' : 'text-ui-muted border-ui-line hover:text-ui-ink'}`}
                                 >
                                     {i + 1} · {st.name}
                                 </button>
@@ -128,7 +128,7 @@ function PresentationCard({ topic, minutes, notes, setNote, order, setOrder, top
                     <div className="flex justify-center gap-3">
                         <button type="button" onClick={() => setSlide(s => Math.max(0, s - 1))} disabled={slide === 0} className="bg-ui-field border border-ui-line hover:bg-ui-well disabled:opacity-30 disabled:cursor-default text-ui-ink font-semibold px-6 py-2.5 rounded-xl text-base transition-colors cursor-pointer">← Previous step</button>
                         {slide < last ? (
-                            <button type="button" onClick={() => setSlide(s => s + 1)} className="bg-[#e0521f] hover:bg-[#c94716] text-white font-semibold px-6 py-2.5 rounded-xl text-base transition-colors cursor-pointer">Next step →</button>
+                            <button type="button" onClick={() => setSlide(s => s + 1)} className="bg-[color:var(--tone)] hover:bg-[#c94716] text-white font-semibold px-6 py-2.5 rounded-xl text-base transition-colors cursor-pointer">Next step →</button>
                         ) : (
                             <button type="button" onClick={() => setPresenting(false)} className="bg-ui-field border border-ui-line hover:bg-ui-well text-ui-ink font-semibold px-6 py-2.5 rounded-xl text-base transition-colors cursor-pointer">Back to notes</button>
                         )}

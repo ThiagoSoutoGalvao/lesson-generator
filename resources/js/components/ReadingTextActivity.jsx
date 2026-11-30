@@ -187,7 +187,7 @@ function EmailCard({ email, words }) {
 
 /** A light-layout paragraph: an email card, a story with emails quoted in it, a dialogue, or plain text. */
 // dropCap: the magazine layout's coral initial on paragraph 1 — plain prose only, never on an email or a dialogue.
-const DROP_CAP = 'first-letter:float-left first-letter:font-display first-letter:font-bold first-letter:text-[#E0521F] first-letter:text-[52px] min-[900px]:first-letter:text-[64px] first-letter:leading-[0.9] first-letter:mt-1.5 first-letter:mr-2.5';
+const DROP_CAP = 'first-letter:float-left first-letter:font-display first-letter:font-bold first-letter:text-[color:var(--tone)] first-letter:text-[52px] min-[900px]:first-letter:text-[64px] first-letter:leading-[0.9] first-letter:mt-1.5 first-letter:mr-2.5';
 function LightParagraph({ p, words, speakers, size, dropCap = false }) {
     const email = parseEmail(p);
     if (email) return <div className={`${size} leading-[1.65]`}><EmailCard email={email} words={words} /></div>;
@@ -205,7 +205,7 @@ function LightParagraph({ p, words, speakers, size, dropCap = false }) {
         <div className={`${size} leading-[1.6] grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2`} data-dialogue>
             {lines.map((l, j) => (
                 <p key={j} className="contents">
-                    <span className="font-bold text-[#E0521F] whitespace-nowrap" data-speaker>{l.speaker}:</span>
+                    <span className="font-bold text-[color:var(--tone)] whitespace-nowrap" data-speaker>{l.speaker}:</span>
                     <span>{renderRich(l.line, words)}</span>
                 </p>
             ))}
@@ -308,7 +308,7 @@ export default function ReadingTextActivity({ activity, onClose, onDerive, hideS
         return (
             <>
                 <div className="print:hidden">
-                    <LightFrame ground="#FAF6F0"
+                    <LightFrame ground="var(--paper)"
                         eyebrow={`Reading text · ${paragraphs.length} paragraph${paragraphs.length === 1 ? '' : 's'}`} title={activity.topic}
                         extra={<>
                             {onSaveMaterial && !editing && <button type="button" onClick={() => setEditing(true)} className={LIGHT.iconBtn} title="Edit the reading" data-testid="reading-edit">✎ Edit</button>}
@@ -320,7 +320,7 @@ export default function ReadingTextActivity({ activity, onClose, onDerive, hideS
                             {!hideSave && showSave && <SavePanel activity={activity} onDone={() => setShowSave(false)} />}
                             {deriving && (
                                 <div className="absolute inset-0 z-30 bg-white/85 flex items-center justify-center">
-                                    <Spinner message={`Building your ${deriving}… this can take up to 20 seconds`} color="text-[#E0521F]" textColor="text-[#4A5163]" />
+                                    <Spinner message={`Building your ${deriving}… this can take up to 20 seconds`} color="text-[color:var(--tone)]" textColor="text-[#4A5163]" />
                                 </div>
                             )}
                         </>}
@@ -331,7 +331,7 @@ export default function ReadingTextActivity({ activity, onClose, onDerive, hideS
                                     <span className="text-[14px] font-semibold text-[#4A5163] mr-1">Make an exercise from this text:</span>
                                     {DERIVE_OPTIONS.map(opt => (
                                         <button key={opt.type + opt.label} type="button" onClick={() => handleDerive(opt)} disabled={deriving !== null}
-                                            className="min-h-11 text-[15px] font-semibold bg-white hover:bg-[#FDEEE7] border border-[#DDE1E8] hover:border-[#E0521F] disabled:opacity-50 rounded-xl px-4 cursor-pointer">
+                                            className="min-h-11 text-[15px] font-semibold bg-white hover:bg-[color:var(--tone-soft)] border border-[#DDE1E8] hover:border-[color:var(--tone)] disabled:opacity-50 rounded-xl px-4 cursor-pointer">
                                             {opt.label}
                                         </button>
                                     ))}
@@ -349,8 +349,8 @@ export default function ReadingTextActivity({ activity, onClose, onDerive, hideS
                                     </div>
                                     {caption && <p className="order-2 min-[900px]:order-none -mt-1 text-[13px] text-[#4A5163]">{caption}</p>}
                                     {showVocab && vocabulary.length > 0 && (
-                                        <section className="order-4 min-[900px]:order-none bg-white border border-[#E9E1D6] rounded-[14px] px-5 py-[18px]" aria-label="Words in this text" data-reading-words>
-                                            <h2 className="text-[12px] font-semibold tracking-[0.12em] uppercase text-[#9A3412] mb-3">Words in this text</h2>
+                                        <section className="order-4 min-[900px]:order-none bg-white border border-[color:var(--line-warm)] rounded-[14px] px-5 py-[18px]" aria-label="Words in this text" data-reading-words>
+                                            <h2 className="text-[12px] font-semibold tracking-[0.12em] uppercase text-[color:var(--tone-ink)] mb-3">Words in this text</h2>
                                             <dl className="grid gap-3">
                                                 {vocabulary.map((v, i) => (
                                                     <div key={i}>
@@ -363,14 +363,14 @@ export default function ReadingTextActivity({ activity, onClose, onDerive, hideS
                                     )}
                                 </div>
                                 <article className="order-3 min-[900px]:order-none min-w-0 min-[900px]:pl-10" aria-label="Reading text" data-reading-article>
-                                    <p className="text-[11px] sm:text-[12px] font-semibold tracking-[0.14em] uppercase text-[#9A3412]" data-reading-kicker>{kicker}</p>
+                                    <p className="text-[11px] sm:text-[12px] font-semibold tracking-[0.14em] uppercase text-[color:var(--tone-ink)]" data-reading-kicker>{kicker}</p>
                                     <h1 className="font-display font-bold text-[34px] min-[900px]:text-[clamp(40px,3.6vw,54px)] leading-[1.05] tracking-[-0.02em] mt-2 mb-3 [text-wrap:balance] [overflow-wrap:anywhere]">{activity.topic}</h1>
                                     {dek && <p className="font-serif-text italic text-[18px] min-[900px]:text-[20px] leading-[1.45] text-[#4A5163] max-w-[46ch] mb-[18px]" data-reading-dek>{dek}</p>}
                                     {byline && (
-                                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-[#4A5163] py-3 border-y border-[#E9E1D6] mb-6" data-reading-byline>
+                                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-[#4A5163] py-3 border-y border-[color:var(--line-warm)] mb-6" data-reading-byline>
                                             {byline.map((b, i) => (
                                                 <span key={i} className="contents">
-                                                    {i > 0 && <span className="w-1 h-1 rounded-full bg-[#E0521F]" aria-hidden="true" />}
+                                                    {i > 0 && <span className="w-1 h-1 rounded-full bg-[color:var(--tone)]" aria-hidden="true" />}
                                                     {i === 0 ? <b className="text-[#271D62]">{b}</b> : <span>{b}</span>}
                                                 </span>
                                             ))}
@@ -384,11 +384,11 @@ export default function ReadingTextActivity({ activity, onClose, onDerive, hideS
                                                 {paragraphs.map((p, i) => (
                                                     <Fragment key={i}>
                                                         <div className="relative" data-para>
-                                                            <span className="block mb-0.5 min-[900px]:mb-0 min-[900px]:absolute min-[900px]:-left-10 min-[900px]:top-1 min-[900px]:w-7 min-[900px]:text-right font-display font-semibold text-[13px] text-[#E0521F]" aria-hidden="true" data-para-number>{i + 1}</span>
+                                                            <span className="block mb-0.5 min-[900px]:mb-0 min-[900px]:absolute min-[900px]:-left-10 min-[900px]:top-1 min-[900px]:w-7 min-[900px]:text-right font-display font-semibold text-[13px] text-[color:var(--tone)]" aria-hidden="true" data-para-number>{i + 1}</span>
                                                             <LightParagraph p={p} words={vocabWords} speakers={speakers} size={LIGHT_PARA_SIZES[fontSizeIdx]} dropCap={i === 0} />
                                                         </div>
                                                         {pull && pull.after === i && (
-                                                            <blockquote className="my-2 pl-[22px] py-1 border-l-4 border-[#E0521F] font-serif-text italic text-[22px] min-[900px]:text-[26px] leading-[1.35] max-w-[30ch]" data-reading-pull>“{pull.text}”</blockquote>
+                                                            <blockquote className="my-2 pl-[22px] py-1 border-l-4 border-[color:var(--tone)] font-serif-text italic text-[22px] min-[900px]:text-[26px] leading-[1.35] max-w-[30ch]" data-reading-pull>“{pull.text}”</blockquote>
                                                         )}
                                                     </Fragment>
                                                 ))}

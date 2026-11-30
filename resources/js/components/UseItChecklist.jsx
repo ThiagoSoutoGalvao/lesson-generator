@@ -184,7 +184,7 @@ function TeacherChecklist({ targets, savedId, onTargetsChange }) {
                     {editErr && <p className="text-ui-danger text-xs">{editErr}</p>}
                     <div className="flex gap-2 justify-end">
                         <button type="button" onClick={() => setEditing(false)} className="text-ui-muted hover:text-ui-ink text-sm px-3 py-2 cursor-pointer">Cancel</button>
-                        <button type="submit" className="bg-[#e0521f] hover:bg-[#c9461a] text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">Save list</button>
+                        <button type="submit" className="bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">Save list</button>
                     </div>
                 </form>
             ) : targets.length === 0 ? (
@@ -216,7 +216,7 @@ function TeacherChecklist({ targets, savedId, onTargetsChange }) {
                         type="button"
                         onClick={save}
                         disabled={!canSave}
-                        className="bg-[#e0521f] hover:bg-[#c9461a] disabled:bg-ui-well disabled:text-ui-faint disabled:cursor-not-allowed text-white text-sm font-semibold px-4 py-2.5 rounded-xl cursor-pointer"
+                        className="bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:bg-ui-well disabled:text-ui-faint disabled:cursor-not-allowed text-white text-sm font-semibold px-4 py-2.5 rounded-xl cursor-pointer"
                     >
                         {status === 'saving' ? 'Saving…' : name ? `${attemptId ? 'Update' : 'Save to'} ${name}’s progress` : 'Save to progress'}
                     </button>

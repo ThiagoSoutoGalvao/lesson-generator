@@ -7,7 +7,7 @@ import { LEVELS, DEFAULT_LEVEL } from '@/lib/levels';
 import { TRILHAS, TRILHA_LEVEL } from '@/lib/trilhas';
 import { STAGE_LABELS } from '@/lib/stages';
 import { getLessonSession, clearLessonSession } from '@/lib/lessonSession';
-import { useLightUi, useIsLightUi, isLightCourse } from '@/lib/uiTheme';
+import { useLightUi, useIsLightUi, isLightCourse, isBusinessCourse, toneOf } from '@/lib/uiTheme';
 import { LF } from '@/lib/lightForm';
 
 // ─── Presentation Tab ─────────────────────────────────────────────────────────
@@ -144,7 +144,7 @@ function ReadingTextGenerator() {
                 extra:      extra.trim() || undefined,
                 paragraphs,
                 level,
-                group: L || undefined, // Aurora Business lesson: the magazine extras (dek, byline, pull)
+                group: L || undefined, // a light-theme lesson (Business, Radiant…): the magazine extras (dek, byline, pull)
             });
             navigate('/generate', { state: { activity: data } });
         } catch (err) {
@@ -670,7 +670,7 @@ function AudioUploader() {
 
                 <button
                     onClick={() => navigate(`/generate?doc=${documentId}`)}
-                    className="w-full py-3 rounded-xl bg-[#e0521f] hover:bg-[#c9461a] border border-[#e0521f] text-white font-semibold text-sm transition-colors cursor-pointer"
+                    className="w-full py-3 rounded-xl bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] border border-[color:var(--tone)] text-white font-semibold text-sm transition-colors cursor-pointer"
                 >
                     Generate Activity →
                 </button>
@@ -740,7 +740,7 @@ export default function UploadPage() {
     // Working on a lesson (a pack's "+ Add", or the last save): say which, and turn light for an Aurora Business course.
     const [session, setSession] = useState(() => getLessonSession());
     const L = isLightCourse(session?.trilha);
-    useLightUi(L);
+    useLightUi(L, toneOf(session?.trilha));
 
     if (practiceTab) return <Navigate to="/practice" state={{ tab: practiceTab }} replace />;
 

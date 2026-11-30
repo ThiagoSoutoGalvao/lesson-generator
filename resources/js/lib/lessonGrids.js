@@ -7,7 +7,7 @@
 // 6 slots per grid (1 warmer, 3 practice, 2 production); the teacher unticks any they don't want before building.
 // `courses`: 'business' (Aurora Business, light formats only, group wording) or 'general' (Lights / Glow / Radiant).
 
-import { LIGHT_TYPES, isLightCourse } from '@/lib/uiTheme';
+import { LIGHT_TYPES, isBusinessCourse } from '@/lib/uiTheme';
 
 const GROUP = ' The class is a small group of 2–4 adults: items are short enough to take in turns, and speaking tasks are for pairs or the whole group (Ask your partner…, Find someone who…).';
 
@@ -18,7 +18,7 @@ export const GRIDS = GRIDS_DATA;
 
 /** The grids a course can use, with slots it can't make (a business course: light formats only) left out. */
 export function gridsFor(trilha) {
-    const business = isLightCourse(trilha);
+    const business = isBusinessCourse(trilha);
     return GRIDS
         .filter(g => g.courses.includes(business ? 'business' : 'general'))
         .map(g => ({ ...g, slots: business ? g.slots.filter(s => LIGHT_TYPES.has(s.type)) : g.slots }))
@@ -27,7 +27,7 @@ export function gridsFor(trilha) {
 
 /** The Instructions for a slot, with group wording on a business course. */
 export function slotPrompt(slot, trilha) {
-    return isLightCourse(trilha) ? (slot.prompt + GROUP).slice(0, 1000) : slot.prompt;
+    return isBusinessCourse(trilha) ? (slot.prompt + GROUP).slice(0, 1000) : slot.prompt;
 }
 
 /**
