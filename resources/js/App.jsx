@@ -19,9 +19,13 @@ import DetPracticePage from '@/pages/DetPracticePage';
 import CambridgePracticePage from '@/pages/CambridgePracticePage';
 import StudentsPage from '@/pages/StudentsPage';
 import StudentShell from '@/student/StudentShell';
+import PlacementTestPage from '@/pages/PlacementTestPage';
+import PlacementResultsPage from '@/pages/PlacementResultsPage';
 
 // Injected by welcome.blade.php: { id, name, role, trilha, is_active } | null
 const USER = typeof window !== 'undefined' ? window.__AURORA_USER__ : null;
+// The public placement test (2026-12-01): no login, no app shell, whoever opens it (routes/web.php).
+const PUBLIC_PLACEMENT = typeof window !== 'undefined' && window.location.pathname.replace(/\/+$/, '') === '/placement';
 
 function Home() {
     return (
@@ -44,6 +48,7 @@ function TeacherApp() {
                 <Route path="/lessons/:trilha/:lesson" element={<LessonPackPage />} />
                 <Route path="/library" element={<LibraryPage />} />
                 <Route path="/students" element={<StudentsPage />} />
+                <Route path="/placement-results" element={<PlacementResultsPage />} />
                 <Route path="/pronunciation" element={<PronunciationChartPage />} />
                 <Route path="/pronunciation/drill/:type" element={<PronunciationDrillPage />} />
                 <Route path="/det/practice/:type" element={<DetPracticePage />} />
@@ -61,7 +66,7 @@ function App() {
           <DisplayProvider>
             <EnvBadge />
             <ErrorBoundary>
-                {isStudent ? <StudentShell user={USER} /> : <TeacherApp />}
+                {PUBLIC_PLACEMENT ? <PlacementTestPage /> : isStudent ? <StudentShell user={USER} /> : <TeacherApp />}
             </ErrorBoundary>
           </DisplayProvider>
         </BrowserRouter>

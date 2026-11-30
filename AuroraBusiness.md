@@ -162,6 +162,7 @@ times, who writes the placement test, what happens when a group falls to 2, cert
 ---
 
 ## 7. Done so far (newest first)
+- **2026-12-01** Placement test built (local, not pushed): public page `/placement` (no login; 4 levels × 16 questions — grammar · vocabulary · what to say · reading; 11/16 opens the next level; writing sized to the level; "we'll be in touch", no level shown), results on a **Placement** tab for the Aurora shared login (`AURORA_SHARED_LOGINS`): scores per level and kind, borderline flag, email, chat checklist + notes, Confirm course, Create student account (prefills New student). Questions in `resources/data/placement.json` (server-only); `PlacementController`, `App\Support\Placement`, `placement_results` table, `PlacementTest` 6/6, `qa_placement.mjs` 15/15.
 - **2026-11-29** — **Edit Reading and Presentation inside the activity** (a teacher asked; the card's "Edit text" / "Write a
   new version" stay). Reading: **✎ Edit** in the header opens the whole reading (title, intro line, name line, every
   paragraph, pulled quote, "Words in this text" — fix, remove or add words). On Save a **glossary check** lists any word no

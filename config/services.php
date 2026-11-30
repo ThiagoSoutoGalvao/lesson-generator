@@ -49,4 +49,9 @@ return [
         'key' => env('OPENAI_API_KEY'),
     ],
 
+    // The Aurora shared login(s): only these see the placement test results (2026-12-01).
+    'aurora' => [
+        'shared_logins' => env('AURORA_SHARED_LOGINS', 'aurora@lessongenerator.app,aurora@aurora.test'),
+    ],
+
 ];

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import { useSearchParams } from 'react-router-dom';
 import { TRILHA_NAMES, TRILHAS } from '@/lib/trilhas';
 import { relativeTime } from '@/lib/time';
 import { activityMeta } from '@/student/lib/activityMeta';
@@ -129,9 +130,12 @@ function Handover({ info, onClose }) {
 }
 
 function NewStudentForm({ onCreated }) {
-    const [name, setName]         = useState('');
+    // From the Placement tab's "Create student account" (2026-12-01): ?new=1&name=…&trilha=…&placement=<result id>
+    const [params, setParams]     = useSearchParams();
+    const placementId             = params.get('new') === '1' ? params.get('placement') : null;
+    const [name, setName]         = useState(placementId ? (params.get('name') ?? '') : '');
     const [email, setEmail]       = useState('');
-    const [trilha, setTrilha]     = useState('Lights');
+    const [trilha, setTrilha]     = useState(placementId && TRILHAS[params.get('trilha')] ? params.get('trilha') : 'Lights');
     const [password, setPassword] = useState('');
     const [busy, setBusy]         = useState(false);
     const [err, setErr]           = useState('');
@@ -143,6 +147,10 @@ function NewStudentForm({ onCreated }) {
         try {
             const { data } = await axios.post('/api/students', { name, email, trilha, password });
             onCreated(data);
+            if (placementId) {
+                axios.patch(`/api/placement-results/${placementId}`, { student_id: data.id }).catch(() => {});
+                setParams({}, { replace: true });
+            }
             setHandover({ heading: `${data.name} is ready to log in`, email: data.email, password: cleanSecret(password) });
             setName(''); setEmail(''); setPassword(''); setTrilha('Lights');
         } catch (e2) {
@@ -156,6 +164,7 @@ function NewStudentForm({ onCreated }) {
         <div className="flex flex-col gap-3">
             <form onSubmit={submit} className="lg-surface border rounded-2xl p-5 flex flex-col gap-3">
                 <h3 className="font-display text-white font-bold text-sm">New student</h3>
+                {placementId && <p className="text-[#ffb59a] text-xs" data-testid="from-placement">From the placement test: check the name, add their email and a password.</p>}
                 <div className="grid sm:grid-cols-2 gap-3">
                     <input className={inputCls} placeholder="Full name" value={name} onChange={e => setName(e.target.value)} required />
                     <input className={inputCls} type="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} required {...plainText} />

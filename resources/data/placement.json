@@ -1,0 +1,114 @@
+{
+  "_note": "Aurora Business placement test (docs/aurora-business/placement-questions.md). Server-side only: the FIRST option of every item is the right one; the app shuffles them and never sends which is right. 11 of 16 opens the next level.",
+  "pass": 11,
+  "levels": [
+    {
+      "level": "A1",
+      "text": { "title": "Chat message from Paula (Marketing)", "paragraphs": [
+        "Hi Bruno! Welcome to the team. Our meeting is today at 2 pm in Room 4. Please bring your laptop.",
+        "Lunch is at 12:30 in the kitchen on the first floor. See you later!"
+      ] },
+      "items": [
+        { "kind": "g", "q": "Hello, I ___ Carla. I’m the new receptionist.", "o": ["am", "is", "are", "be"] },
+        { "kind": "g", "q": "This is Pedro. ___ is from Recife.", "o": ["He", "His", "She", "Him"] },
+        { "kind": "g", "q": "Lucas is a designer. ___ desk is next to the window.", "o": ["His", "He", "Her", "Him"] },
+        { "kind": "g", "q": "I’m ___ engineer.", "o": ["an", "a", "the", "(nothing)"] },
+        { "kind": "g", "q": "___ you work on Saturdays?", "o": ["Do", "Are", "Is", "Does"] },
+        { "kind": "g", "q": "There ___ two printers in our office.", "o": ["are", "is", "be", "am"] },
+        { "kind": "v", "q": "You answer calls on the ___.", "o": ["phone", "desk", "window", "printer"] },
+        { "kind": "v", "q": "An ___ works with money and numbers.", "o": ["accountant", "receptionist", "driver", "designer"] },
+        { "kind": "v", "q": "We have a meeting on ___ at 9 o’clock.", "o": ["Monday", "March", "morning", "May"] },
+        { "kind": "v", "q": "The meeting is at 3:30. You say: “It’s at ___.”", "o": ["three thirty", "thirty three", "three thirteen", "thirteen thirty"] },
+        { "kind": "s", "q": "A new colleague says: “Nice to meet you.” You say:", "o": ["“Nice to meet you too.”", "“I’m fine, thanks.”", "“Yes, please.”"] },
+        { "kind": "s", "q": "You don’t understand your colleague. You say:", "o": ["“Sorry, can you repeat that, please?”", "“Sorry, I’m late.”", "“See you tomorrow.”"] },
+        { "kind": "s", "q": "Someone asks: “How do you spell your name?” You say:", "o": ["“B-R-U-N-O.”", "“My name is Bruno.”", "“I’m twenty-five.”"] },
+        { "kind": "r", "q": "When is the meeting?", "o": ["at 2 pm", "at 12:30", "tomorrow"] },
+        { "kind": "r", "q": "What does Bruno need for the meeting?", "o": ["his laptop", "his phone", "his lunch"] },
+        { "kind": "r", "q": "Where is the kitchen?", "o": ["on the first floor", "in Room 4", "in Marketing"] }
+      ]
+    },
+    {
+      "level": "A2",
+      "text": { "title": "Email from Renata Alves (Training) · New date for the app training", "paragraphs": [
+        "Hi everyone,",
+        "The training on the new expenses app is moving from Tuesday to Thursday at 10 am, in Room 3. Before Thursday, please install the app on your phone. You can find it in the company store.",
+        "If you can’t install it, don’t write to me: please call the IT team on extension 240.",
+        "Thanks, Renata"
+      ] },
+      "items": [
+        { "kind": "g", "q": "I ___ to the office yesterday because I was sick.", "o": ["didn’t go", "don’t go", "not went", "didn’t went"] },
+        { "kind": "g", "q": "Our new office is ___ than the old one.", "o": ["bigger", "more big", "biggest", "more bigger"] },
+        { "kind": "g", "q": "We ___ a meeting with the client next Tuesday.", "o": ["are having", "have had", "had", "are have"] },
+        { "kind": "g", "q": "How ___ coffee do you drink at work?", "o": ["much", "many", "lot", "more"] },
+        { "kind": "g", "q": "You ___ wear a badge in the building. It’s a rule.", "o": ["have to", "has to", "must to", "don’t have"] },
+        { "kind": "g", "q": "What ___ when I called you this morning?", "o": ["were you doing", "did you doing", "you were doing", "are you doing"] },
+        { "kind": "v", "q": "I can’t talk now. I’m in a ___ with a client.", "o": ["meeting", "break", "deadline", "schedule"] },
+        { "kind": "v", "q": "Please ___ the form and send it back to me.", "o": ["fill in", "fill up", "make", "write on"] },
+        { "kind": "v", "q": "I need to ___ a meeting room for Thursday.", "o": ["book", "reserve to", "take", "do"] },
+        { "kind": "v", "q": "Our team leader is on ___ this week. She’s at the beach with her family.", "o": ["holiday", "break", "leave off", "rest"] },
+        { "kind": "s", "q": "You call a colleague, but she isn’t there. You say:", "o": ["“Can you ask her to call me back?”", "“Can you call me her back?”", "“Can she calls me back?”"] },
+        { "kind": "s", "q": "Your colleague is going on holiday tomorrow. You say:", "o": ["“Have a good time!”", "“Good luck with that!”", "“Congratulations!”"] },
+        { "kind": "s", "q": "You join a video call five minutes late. You say:", "o": ["“Sorry I’m late, my internet was down.”", "“Sorry for the late.”", "“Sorry, I’m in late.”"] },
+        { "kind": "r", "q": "Why is Renata writing?", "o": ["to move the training to another day", "to cancel the training", "to ask for a new laptop"] },
+        { "kind": "r", "q": "What must people do before Thursday?", "o": ["install the app", "reply to Renata", "book a room"] },
+        { "kind": "r", "q": "Who should people contact if they have a problem?", "o": ["the IT team", "Renata", "their manager"] }
+      ]
+    },
+    {
+      "level": "B1",
+      "text": { "title": "Notice to all staff", "paragraphs": [
+        "From 1 March, the third floor will be closed for about six weeks for building work. Teams on that floor will work from home on Mondays and Fridays, and share desks on the second floor from Tuesday to Thursday.",
+        "Please book a desk in the app at least one day before you come in. Meeting rooms on the second floor will also be busier than usual, so keep meetings short and use video calls where possible."
+      ] },
+      "items": [
+        { "kind": "g", "q": "I’ve worked here ___ 2021.", "o": ["since", "for", "from", "in"] },
+        { "kind": "g", "q": "If the client ___ tomorrow, I’ll show her the new prices.", "o": ["calls", "will call", "called", "would call"] },
+        { "kind": "g", "q": "Could you tell me where ___?", "o": ["the meeting room is", "is the meeting room", "is it the meeting room", "the meeting room it is"] },
+        { "kind": "g", "q": "All invoices ___ by the finance team every Friday.", "o": ["are checked", "check", "are checking", "have check"] },
+        { "kind": "g", "q": "That’s the supplier ___ sent us the wrong order.", "o": ["who", "which", "whose", "what"] },
+        { "kind": "g", "q": "I ___ work in a bank, but now I work in insurance.", "o": ["used to", "use to", "was used to", "am used to"] },
+        { "kind": "v", "q": "We need to ___ a decision before the end of the week.", "o": ["make", "do", "take on", "get on"] },
+        { "kind": "v", "q": "Sales went ___ by 10% last month, so everyone was happy.", "o": ["up", "on", "over", "out"] },
+        { "kind": "v", "q": "Can we ___ the meeting to next week? I’m too busy today.", "o": ["postpone", "cancel out", "delay off", "move away"] },
+        { "kind": "v", "q": "The project is behind ___. We need two more weeks.", "o": ["schedule", "time", "plan", "calendar"] },
+        { "kind": "s", "q": "In a meeting, you want to give your opinion politely. You say:", "o": ["“In my opinion, we should wait.”", "“You are wrong.”", "“My opinion is wait.”"] },
+        { "kind": "s", "q": "You want a colleague to explain their idea better. You say:", "o": ["“Could you give us an example?”", "“Explain me better.”", "“Say more, please, now.”"] },
+        { "kind": "s", "q": "A customer complains that a delivery is late. You say:", "o": ["“I’m sorry about that. Let me check what happened.”", "“It’s not my problem.”", "“Sorry, but delays always happen.”"] },
+        { "kind": "r", "q": "What do third-floor teams do on Wednesdays?", "o": ["share desks on the second floor", "work from home", "stay on the third floor"] },
+        { "kind": "r", "q": "When should people book a desk?", "o": ["at least one day before", "on the same morning", "once a week"] },
+        { "kind": "r", "q": "What does the notice ask about meetings?", "o": ["keep them short or use video calls", "cancel them for six weeks", "hold them on the third floor"] }
+      ]
+    },
+    {
+      "level": "B2",
+      "text": { "title": "From a quarterly report", "paragraphs": [
+        "Although sales rose by 8% in the third quarter, profit margins narrowed, largely because delivery costs climbed faster than expected. Two of our three transport partners raised their prices in July, and the third has warned of a further increase in the new year.",
+        "Raising prices for customers was considered, but the team believes this would put recent sales growth at risk. Instead, it recommends renegotiating the main transport contract before it is renewed in January, and testing a shared delivery service with two other companies in the same area."
+      ] },
+      "items": [
+        { "kind": "g", "q": "By the time the new manager arrived, the project ___.", "o": ["had already been finished", "has finished", "was finishing", "already finished"] },
+        { "kind": "g", "q": "I’d rather you ___ the figures before the meeting.", "o": ["checked", "check", "to check", "will check"] },
+        { "kind": "g", "q": "If we had hired more staff last year, we ___ so stressed now.", "o": ["wouldn’t be", "won’t be", "wouldn’t have been", "aren’t"] },
+        { "kind": "g", "q": "The report ___ have been sent to the wrong client; nobody here has seen it.", "o": ["must", "should", "can", "ought"] },
+        { "kind": "g", "q": "I’m not used to ___ presentations in English.", "o": ["giving", "give", "gave", "have given"] },
+        { "kind": "g", "q": "___ the delays, we still delivered the project on budget.", "o": ["Despite", "Although", "Even though", "However"] },
+        { "kind": "v", "q": "The supplier agreed to ___ the price if we order more.", "o": ["lower", "decrease down", "reduce off", "fall"] },
+        { "kind": "v", "q": "We need to ___ costs by 15% next year.", "o": ["cut", "break", "drop down", "short"] },
+        { "kind": "v", "q": "The meeting ran ___, so I missed my train.", "o": ["over", "out", "off", "late"] },
+        { "kind": "v", "q": "Let’s ___ the main points before we finish.", "o": ["recap", "resume", "remind", "retake"] },
+        { "kind": "s", "q": "You need to disagree with your manager tactfully. You say:", "o": ["“I see your point, but I’m not sure it’ll work.”", "“That’s a bad idea.”", "“No, I don’t agree with you at all.”"] },
+        { "kind": "s", "q": "You’re chairing a meeting and someone goes off topic. You say:", "o": ["“Good point, but let’s come back to the budget.”", "“Stop talking, please.”", "“This is not important now, OK?”"] },
+        { "kind": "s", "q": "In a negotiation, you need more time to decide. You say:", "o": ["“Could we get back to you on that by Friday?”", "“We want to think, so wait.”", "“We don’t decide now, sorry.”"] },
+        { "kind": "r", "q": "Why did profit margins narrow?", "o": ["delivery costs rose faster than expected", "sales fell", "the team raised prices"] },
+        { "kind": "r", "q": "Why doesn’t the team want to raise prices?", "o": ["it could hurt sales growth", "customers have complained", "the contract doesn’t allow it"] },
+        { "kind": "r", "q": "What does the team want to test?", "o": ["a shared delivery service", "a new transport partner", "lower prices in January"] }
+      ]
+    }
+  ],
+  "writing": {
+    "A1": { "task": "Write a message to your new team. Say your name and your job, and say hello.", "range": "2–3 sentences" },
+    "A2": { "task": "You are starting a new job. Write an email to your new team. Say who you are, what you do, and one thing you want to learn.", "range": "50–80 words" },
+    "B1": { "task": "You are starting a new job. Write an email to your new team. Say who you are, what you do, and one thing you want to learn.", "range": "50–80 words" },
+    "B2": { "task": "Your team wants to move the weekly meeting to Friday at 5 pm. Write an email to your manager: give your opinion and suggest another option.", "range": "100–120 words" }
+  }
+}

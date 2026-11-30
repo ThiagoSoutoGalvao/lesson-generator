@@ -9,6 +9,7 @@ const NAV_LINKS = [
     { to: '/library',  label: 'Library' },
     { to: '/students', label: 'Students' },
     { to: '/practice', label: 'Practice' },
+    { to: '/placement-results', label: 'Placement', placement: true },   // Aurora shared login only (2026-12-01)
 ];
 
 // "Aurora Night" — the deep half of the brand gradient as the ground for every
@@ -44,7 +45,7 @@ export default function Layout({ children }) {
                         <img src={light ? '/brand/aurora-logo-horizontal.png' : '/brand/aurora-logo-horizontal-white.png'} alt="Aurora" className="h-10 sm:h-11 w-auto" />
                     </Link>
                     <nav className="flex flex-wrap items-center justify-end gap-1 text-sm">
-                        {NAV_LINKS.map(({ to, label }) => {
+                        {NAV_LINKS.filter(l => !l.placement || window.__AURORA_PLACEMENT__).map(({ to, label }) => {
                             const active = location.pathname === to || location.pathname.startsWith(`${to}/`);
                             const cls = light
                                 ? (active ? 'bg-[#FDEEE7] text-[#9A3412] font-semibold' : 'text-[#4A5163] hover:text-[#271D62] hover:bg-[#F1F2F5]')

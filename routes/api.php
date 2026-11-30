@@ -14,6 +14,11 @@ use App\Http\Middleware\EnsureStudent;
 use App\Http\Middleware\EnsureTeacher;
 use Illuminate\Support\Facades\Route;
 
+// Placement test (2026-12-01): a public page, no login. Questions without answers, a per-level check, and the hand-in.
+Route::get('/placement', [\App\Http\Controllers\PlacementController::class, 'questions'])->middleware('throttle:placement-read');
+Route::post('/placement/check', [\App\Http\Controllers\PlacementController::class, 'check'])->middleware('throttle:placement-read');
+Route::post('/placement', [\App\Http\Controllers\PlacementController::class, 'submit'])->middleware('throttle:placement-submit');
+
 Route::middleware('auth:web')->group(function () {
     // Current user — the SPA branches on `role` at the top of App.jsx. Open to
     // both roles.
@@ -45,6 +50,9 @@ Route::middleware('auth:web')->group(function () {
         Route::delete('/students/{student}', [StudentController::class, 'destroy']);
         Route::get('/students/{student}/progress', [StudentController::class, 'progress']);
         Route::get('/students/{student}/writing', [\App\Http\Controllers\WritingSubmissionController::class, 'index']);
+        Route::get('/placement-results', [\App\Http\Controllers\PlacementController::class, 'index']);   // Aurora shared login only
+        Route::patch('/placement-results/{result}', [\App\Http\Controllers\PlacementController::class, 'update']);
+        Route::delete('/placement-results/{result}', [\App\Http\Controllers\PlacementController::class, 'destroy']);
         Route::post('/students/{student}/speaking-checks', [StudentController::class, 'recordSpeaking']);
         Route::patch('/students/{student}/speaking-checks/{attempt}', [StudentController::class, 'updateSpeaking']);
         Route::get('/students/{student}/assignments', [StudentController::class, 'assignments']);
