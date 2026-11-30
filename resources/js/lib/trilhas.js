@@ -8,9 +8,9 @@ import BUSINESS_TOC from '../data/businessToc.json';
 const PARTS = ['A', 'B', 'C'];
 
 export const TRILHAS = {
-    Lights:  { label: 'LIGHTS',  lessons: 8,  parts: PARTS, accent: 'bg-sky-500/80'  },
-    Glow:    { label: 'GLOW',    lessons: 8,  parts: PARTS, accent: 'bg-amber-500/80' },
-    // Radiant moved to the light theme (2026-12-01) with its own rose palette (app.css, data-tone="radiant").
+    Lights:  { label: 'LIGHTS',  lessons: 8,  parts: PARTS, accent: 'bg-sky-500/80', theme: 'light', tone: 'lights' },
+    Glow:    { label: 'GLOW',    lessons: 8,  parts: PARTS, accent: 'bg-amber-500/80', theme: 'light', tone: 'glow' },
+    // All three trilhas use the light theme (2026-12-01), each with its own palette (app.css, data-tone): Lights blue, Glow amber, Radiant rose.
     Radiant: { label: 'RADIANT', lessons: 12, parts: PARTS, accent: 'bg-rose-500/80', theme: 'light', tone: 'radiant' },
     // Aurora Business (AuroraBusiness.md, 2026-11-10): three 6-month modules for small groups, 16 units each.
     // The four flex days per module (review days, final day) are not lessons here yet. Keep the keys in step

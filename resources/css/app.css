@@ -634,6 +634,18 @@ body.tf-active main .text-xs:not(.fixed.inset-0 *) {
     --glow-a: #FBE1E9; --glow-b: #F8E3F0; --glow-c: #EEE6F8; --glow-line: #EFC6D4; --glow-sel: #E4A9BF;
     --paper: #F7F5FA; --wash: #F6EAF2; --line-warm: #E6E0EE; --well-warm: #F3F0F7;
 }
+/* Lights (2026-12-01): blue accent, a cool blue-lilac glow. */
+:root[data-ui="light"][data-tone="lights"] {
+    --tone: #1D6AA8; --tone-hover: #175A8F; --tone-ink: #15507F; --tone-soft: #E2EEF8; --tone-2: #5B4BB0;
+    --glow-a: #E4EEFA; --glow-b: #ECE8F8; --glow-c: #F6E9F3; --glow-line: #CFDDF0; --glow-sel: #A9C4E6;
+    --paper: #F5F7FB; --wash: #EAF1FA; --line-warm: #DEE5EF; --well-warm: #F0F3F8;
+}
+/* Glow (2026-12-01): amber accent, a warm peach glow. */
+:root[data-ui="light"][data-tone="glow"] {
+    --tone: #A85A0C; --tone-hover: #8F4C0A; --tone-ink: #7E4309; --tone-soft: #FBEBD6; --tone-2: #B8408F;
+    --glow-a: #FCEBD3; --glow-b: #FBE7DF; --glow-c: #F6E3EE; --glow-line: #F0D4B4; --glow-sel: #E8BD8C;
+    --paper: #FAF7F3; --wash: #FBEFE2; --line-warm: #ECE3D8; --well-warm: #F6F1EA;
+}
 
 :root[data-ui="light"] {
     --ui-ink: #271D62;
