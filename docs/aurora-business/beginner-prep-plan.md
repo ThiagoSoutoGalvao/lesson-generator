@@ -93,8 +93,10 @@ Overlap: First Steps Units 1–4 cover similar topics at A2. That's fine as revi
 2. **Name and length:** "Business Starter", 8 units, about 3 months?
 3. **How to sell it:** on its own, or as a package with First Steps ("9 months from zero")?
 4. **Enough beginners for a group?** If not, Starter could run one-to-one or in pairs at another price.
-5. **Placement test:** what do we ask at the start (name, WhatsApp or email, job)? Who sees results
-   (the Aurora shared login only)? Decided: no level shown to the person; the video chat is always part of it.
+5. **Placement test:** what do we ask at the start (name, WhatsApp or email, job)?
+   Decided: no level shown to the person; the video chat is always part of it (2026-11-30). **Public link, no
+   login**; the person gets an account only after the chat, from the result. Results go to a **Placement** tab on
+   the **Aurora shared login** (2026-12-01). Guard against junk: one test per WhatsApp/email + a hidden anti-bot field.
 
 ## 5. Order of work (Business first)
 
