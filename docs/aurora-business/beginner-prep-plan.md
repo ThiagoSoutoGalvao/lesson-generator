@@ -23,15 +23,33 @@ Placement test ─┬─ beginner / A1 → Business Starter (new, ~3 months) ─
 - **A public page in the app** (`/placement`), with no login. It's the Aurora app, so the test also shows
   people what the course looks like. Better than a Google Form: scored instantly, results land in the app,
   and the teacher can turn a result into a student account in one click.
-- **Part 1, grammar and vocabulary:** four groups of about 10 questions (A1, A2, B1, B2), all in work
-  situations. Each group must be passed (about 6 of 10) to reach the next one, so it stops when the
-  questions get too hard. A beginner is done in a few minutes.
-- **Part 2, reading:** a short work email and 3 questions (skipped for beginners).
-- **Part 3, writing:** a short email (50–80 words), handed in for a teacher to read, using the same box as the
-  Cambridge writing exam mode. **No AI correction** (Aurora rule).
-- **Part 4, a 10-minute video chat** with a teacher, with a 4-point checklist on the teacher's page.
-- **Teacher page "Placement":** the share link, the list of results, the scores per part, the email, the
-  checklist and notes, then **Confirm course** and **Create student account**.
+**Structure (agreed 2026-11-30).** The online part covers grammar, vocabulary, "what do you say?" and reading.
+Listening and speaking happen in the video chat.
+
+| Each level: A1, A2, B1, B2 | Questions |
+|---|---|
+| Grammar | 6 |
+| Work vocabulary | 4 |
+| What do you say? (short work situations) | 3 |
+| Reading: one short text at that level (A1 chat message · A2 email · B1 notice · B2 short report) | 3 |
+| **Total** | **16**, about 7–8 minutes |
+
+- **11 of 16 (about 70%)** opens the next level; below that, the questions stop and the writing starts.
+  A real beginner stops after A1 (about 8 minutes) and skips the writing. A B2 person answers all 64 (about 35 minutes).
+- Every question has **"I don't know"**, so people don't guess.
+- **Writing**, sized to the highest level passed: A1 a 2–3 sentence message · A2/B1 a 50–80 word email ·
+  B2 a 100–120 word email with a request or an opinion. Typed in the same box as the Cambridge writing
+  exam mode, read only by the teacher. **No AI correction** (Aurora rule).
+- **The person never sees a level.** The last page says "Thanks, we'll be in touch soon".
+- **The video chat is always part of it** (about 15 minutes): speaking and listening, plus the teacher
+  presents the course and answers questions. A 4-point checklist and notes on the teacher's page.
+- **Teacher page "Placement":** the share link and the list of results. Each result shows, per level,
+  grammar · vocabulary · situations · reading, a **"check in the chat"** flag on a borderline level
+  (9–10 of 16), and the email. Then **Confirm course** and **Create student account**. The teacher
+  always makes the final call.
+- **Content:** 64 questions, 4 texts, 4 writing tasks. Claude drafts them in a Claude Code session (no API credit),
+  Thiago reviews. Draft: `docs/aurora-business/placement-questions.md`. Later: a second version per level
+  so answers can't be passed around.
 - **Costs nothing to run:** questions are written once and stored with the app, like the Cambridge practice.
 - Original questions only (no Cambridge or other exam material), and the result never claims to be an exam score.
 
@@ -75,8 +93,8 @@ Overlap: First Steps Units 1–4 cover similar topics at A2. That's fine as revi
 2. **Name and length:** "Business Starter", 8 units, about 3 months?
 3. **How to sell it:** on its own, or as a package with First Steps ("9 months from zero")?
 4. **Enough beginners for a group?** If not, Starter could run one-to-one or in pairs at another price.
-5. **Placement test questions** (mockup): show the level to the person? What do we ask at the start?
-   Is the speaking chat always needed? Who sees results?
+5. **Placement test:** what do we ask at the start (name, WhatsApp or email, job)? Who sees results
+   (the Aurora shared login only)? Decided: no level shown to the person; the video chat is always part of it.
 
 ## 5. Order of work (Business first)
 
