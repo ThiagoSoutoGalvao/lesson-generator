@@ -4,11 +4,17 @@ import SavePanel from '@/components/SavePanel';
 import DisplayControls from '@/components/DisplayControls';
 import { useDisplay } from '@/hooks/useDisplay';
 import { useFullscreen } from '@/hooks/useFullscreen';
+import { useIsLightUi } from '@/lib/uiTheme';
+import { LIGHT } from '@/components/light/LightFrame';
+import { LightItemFrame } from '@/components/SentenceTransformationActivity';
 
 const ROOT_SIZES     = ['text-3xl', 'text-4xl', 'text-5xl', 'text-6xl', 'text-7xl'];
 const SENTENCE_SIZES = ['text-lg',  'text-xl',   'text-2xl', 'text-3xl', 'text-4xl'];
 const FORM_SIZES     = ['text-sm',  'text-base', 'text-lg',  'text-xl',  'text-2xl'];
 const LABEL_SIZES    = ['text-[10px]', 'text-xs', 'text-sm', 'text-base', 'text-lg'];
+// Light theme (2026-12-01)
+const L_TEXT = ['text-[18px] sm:text-[20px]', 'text-[20px] sm:text-[23px]', 'text-[23px] sm:text-[27px]', 'text-[26px] sm:text-[31px]', 'text-[29px] sm:text-[35px]'];
+const L_ROOT = ['text-[28px] sm:text-[32px]', 'text-[32px] sm:text-[38px]', 'text-[38px] sm:text-[46px]', 'text-[44px] sm:text-[54px]', 'text-[50px] sm:text-[62px]'];
 
 export default function WordFormationActivity({ activity, onClose, onComplete, hideSave }) {
     const [index, setIndex]         = useState(0);
@@ -17,12 +23,14 @@ export default function WordFormationActivity({ activity, onClose, onComplete, h
     const [showSave, setShowSave]   = useState(false);
     const { sizeIdx: fontSizeIdx, textColor } = useDisplay();
     const { isFullscreen, toggle: toggleFullscreen } = useFullscreen();
+    const light = useIsLightUi();
 
     const items = activity.items;
     const item  = items[index];
     const total = items.length;
 
     useEffect(() => {
+        if (light) return;
         axios.get('/api/background', { params: { topic: activity.keyword || activity.topic } })
             .then(({ data }) => setBgUrl(data.url))
             .catch(() => null);
@@ -64,6 +72,37 @@ export default function WordFormationActivity({ activity, onClose, onComplete, h
                 }
                 {parts.slice(1).join('___')}
             </>
+        );
+    }
+
+    if (light) {
+        const parts = item.sentence.split('___');
+        return (
+            <LightItemFrame eyebrow="Word formation" activity={activity} index={index} total={total} revealed={revealed}
+                onReveal={() => setRevealed(true)} onNext={handleNext} onPrev={handlePrev}
+                hideSave={hideSave} showSave={showSave} setShowSave={setShowSave} isFullscreen={isFullscreen} onFullscreen={toggleFullscreen} onClose={onClose}>
+                <div className="flex justify-center">
+                    <span className={`${L_ROOT[fontSizeIdx]} font-display font-bold tracking-[0.08em] uppercase px-6 py-2 ${LIGHT.glowCard}`} data-testid="root-word">{item.root}</span>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                    <span className={LIGHT.eyebrow}>Complete the sentence</span>
+                    <p className={`${L_TEXT[fontSizeIdx]} leading-relaxed`}>
+                        {parts.length < 2 ? item.sentence : <>
+                            {parts[0]}
+                            {revealed
+                                ? <span className="font-bold mx-1 px-1.5 rounded text-[#1E7A4C] bg-[#E5F4EC]" data-testid="answer">{item.answer}</span>
+                                : <span className="inline-block min-w-[110px] mx-1 border-b-2 border-[#C9CED8] align-baseline">&nbsp;</span>}
+                            {parts.slice(1).join('___')}
+                        </>}
+                    </p>
+                </div>
+                {revealed && item.form && (
+                    <div className="flex items-center gap-3 border-t border-[color:var(--line-warm)] pt-4">
+                        <span className={LIGHT.eyebrow}>Word class</span>
+                        <span className="font-semibold text-[17px] sm:text-[19px]">{item.form}</span>
+                    </div>
+                )}
+            </LightItemFrame>
         );
     }
 

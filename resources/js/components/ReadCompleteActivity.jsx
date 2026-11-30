@@ -4,8 +4,13 @@ import SavePanel from '@/components/SavePanel';
 import DisplayControls from '@/components/DisplayControls';
 import { useDisplay } from '@/hooks/useDisplay';
 import { useFullscreen } from '@/hooks/useFullscreen';
+import { useIsLightUi } from '@/lib/uiTheme';
+import { LightPassage } from '@/components/OpenClozeActivity';
 
 const FONT_SIZES = ['text-base', 'text-lg', 'text-xl', 'text-2xl', 'text-3xl'];
+
+// Light theme (2026-12-01): passage / sentence sizes, indexed by the Display panel's size.
+const L_TEXT = ['text-[17px]', 'text-[19px] sm:text-[21px]', 'text-[21px] sm:text-[24px]', 'text-[24px] sm:text-[28px]', 'text-[27px] sm:text-[32px]'];
 
 // DET-style Read and Complete: a passage where each gapped word shows its first
 // letters, the rest as underscores. Teacher clicks a gap to reveal the whole
@@ -21,6 +26,7 @@ export default function ReadCompleteActivity({ activity, onClose, onComplete, hi
     const [showSave, setShowSave]      = useState(false);
     const { sizeIdx: fontSizeIdx, textColor } = useDisplay();
     const { isFullscreen, toggle: toggleFullscreen } = useFullscreen();
+    const light = useIsLightUi();
 
     const processedParts = useMemo(() => {
         let counter = 0;
@@ -32,6 +38,7 @@ export default function ReadCompleteActivity({ activity, onClose, onComplete, hi
     const totalBlanks = processedParts.filter(p => p.answer !== undefined).length;
 
     useEffect(() => {
+        if (light) return;
         axios.get('/api/background', { params: { topic: activity.keyword || activity.topic } })
             .then(({ data }) => setBgUrl(data.url))
             .catch(() => null);
@@ -52,6 +59,13 @@ export default function ReadCompleteActivity({ activity, onClose, onComplete, hi
 
     function revealBlank(idx) { setRevealed(r => new Set([...r, idx])); }
     function revealAll() { setRevealed(new Set(Array.from({ length: totalBlanks }, (_, i) => i))); }
+
+    if (light) return (
+        <LightPassage eyebrow="Read and complete" activity={activity} parts={processedParts} total={totalBlanks} revealed={revealed}
+            onReveal={revealBlank} onRevealAll={revealAll} size={L_TEXT[fontSizeIdx]} hideSave={hideSave} showSave={showSave} setShowSave={setShowSave}
+            isFullscreen={isFullscreen} onFullscreen={toggleFullscreen} onClose={onClose}
+            gap={(part, isRev) => isRev ? part.answer : <>{part.given}<span className="text-[#8A90A0] tracking-widest">{'_'.repeat(Math.max(1, part.answer.length - part.given.length))}</span></>} />
+    );
 
     const bgStyle = bgUrl
         ? { backgroundImage: `url(${bgUrl})`, backgroundSize: 'cover', backgroundPosition: 'center' }

@@ -4,8 +4,12 @@ import SavePanel from '@/components/SavePanel';
 import DisplayControls from '@/components/DisplayControls';
 import { useDisplay } from '@/hooks/useDisplay';
 import { useFullscreen } from '@/hooks/useFullscreen';
+import { useIsLightUi } from '@/lib/uiTheme';
+import { LightFrame, LightProgress, LIGHT } from '@/components/light/LightFrame';
 
 const FONT_SIZES = ['text-lg', 'text-xl', 'text-2xl', 'text-3xl', 'text-4xl'];
+// Light theme (2026-12-01): sentence sizes, indexed by the Display panel's size.
+const L_TEXT = ['text-[18px] sm:text-[20px]', 'text-[20px] sm:text-[23px]', 'text-[23px] sm:text-[27px]', 'text-[26px] sm:text-[31px]', 'text-[29px] sm:text-[35px]'];
 
 export default function SentenceTransformationActivity({ activity, onClose, onComplete, hideSave }) {
     const [index, setIndex]             = useState(0);
@@ -14,12 +18,14 @@ export default function SentenceTransformationActivity({ activity, onClose, onCo
     const [showSave, setShowSave]       = useState(false);
     const { sizeIdx: fontSizeIdx, textColor } = useDisplay();
     const { isFullscreen, toggle: toggleFullscreen } = useFullscreen();
+    const light = useIsLightUi();
 
     const items = activity.items;
     const item  = items[index];
     const total = items.length;
 
     useEffect(() => {
+        if (light) return;
         axios.get('/api/background', { params: { topic: activity.keyword || activity.topic } })
             .then(({ data }) => setBgUrl(data.url))
             .catch(() => null);
@@ -48,6 +54,30 @@ export default function SentenceTransformationActivity({ activity, onClose, onCo
         if (index === total - 1 && revealed) onComplete?.({});
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [index, revealed]);
+
+    if (light) {
+        const t = L_TEXT[fontSizeIdx];
+        return (
+            <LightItemFrame eyebrow="Key word transformation" activity={activity} index={index} total={total} revealed={revealed}
+                onReveal={() => setRevealed(true)} onNext={handleNext} onPrev={handlePrev}
+                hideSave={hideSave} showSave={showSave} setShowSave={setShowSave} isFullscreen={isFullscreen} onFullscreen={toggleFullscreen} onClose={onClose}>
+                <div className="flex flex-col gap-1.5">
+                    <span className={LIGHT.eyebrow}>Original</span>
+                    <p className={`${t} leading-snug`}>{item.original}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                    <span className={LIGHT.eyebrow}>Key word</span>
+                    <span className="rounded-lg px-3 py-1 font-bold tracking-[0.12em] text-white bg-[color:var(--tone)] text-[18px] sm:text-[20px]" data-testid="key-word">{item.key_word}</span>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                    <span className={LIGHT.eyebrow}>Complete</span>
+                    {revealed
+                        ? <p className={`${t} leading-snug font-semibold text-[#1E7A4C] bg-[#E5F4EC] rounded-xl px-4 py-3`} data-testid="answer">{item.answer}</p>
+                        : <p className={`${t} leading-snug`}>{item.stem} <span className="inline-block min-w-[140px] border-b-2 border-[#C9CED8] align-baseline">&nbsp;</span></p>}
+                </div>
+            </LightItemFrame>
+        );
+    }
 
     const bgStyle = bgUrl
         ? { backgroundImage: `url(${bgUrl})`, backgroundSize: 'cover', backgroundPosition: 'center' }
@@ -129,5 +159,43 @@ export default function SentenceTransformationActivity({ activity, onClose, onCo
                 </div>
             </div>
         </div>
+    );
+}
+
+/**
+ * The light-theme screen for one item at a time with Reveal → Next (2026-12-01), shared by Key Word Transformation and
+ * Word Formation: frame, progress, the item card (the template draws its rows inside) and the buttons.
+ */
+export function LightItemFrame({ eyebrow, activity, index, total, revealed, onReveal, onNext, onPrev, children, hideSave, showSave, setShowSave, isFullscreen, onFullscreen, onClose }) {
+    const last = index === total - 1;
+    return (
+        <LightFrame eyebrow={eyebrow} title={activity.topic || eyebrow}
+            extra={<span className="hidden sm:flex"><LightProgress index={index} total={total} label="Item" /></span>}
+            onSave={hideSave ? undefined : () => setShowSave(true)}
+            isFullscreen={isFullscreen} onFullscreen={onFullscreen} onClose={onClose}
+            overlay={!hideSave && showSave ? <SavePanel activity={activity} onDone={() => setShowSave(false)} /> : null}>
+            <div className="max-w-3xl mx-auto px-4 sm:px-8 py-4 sm:py-8 flex flex-col gap-4 sm:gap-5">
+                <section aria-label="Item" className={`${LIGHT.card} p-5 sm:p-8 flex flex-col gap-5`} data-testid="light-item">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className={LIGHT.chip}>{activity.instruction || eyebrow}</p>
+                        <span className="sm:hidden text-[14px] text-[#4A5163] font-medium">Item {index + 1} of {total}</span>
+                    </div>
+                    {children}
+                </section>
+                {revealed && last && (
+                    <section aria-label="Done" className={`${LIGHT.glowCard} p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4`}>
+                        <div className="flex-1"><p className={LIGHT.chip}>Last item</p>
+                            <h2 className="font-display text-[22px] sm:text-[26px] font-semibold leading-tight mt-1">All {total} items done</h2></div>
+                        {onClose && <button type="button" onClick={onClose} className={LIGHT.primary}>Close</button>}
+                    </section>
+                )}
+                <div className="flex flex-wrap justify-between gap-3">
+                    <button type="button" onClick={onPrev} disabled={index === 0} className={`${LIGHT.secondary} disabled:opacity-40 disabled:cursor-default`}>← Previous</button>
+                    {!revealed
+                        ? <button type="button" onClick={onReveal} className={LIGHT.primary}>Reveal</button>
+                        : !last && <button type="button" onClick={onNext} className={LIGHT.primary}>Next →</button>}
+                </div>
+            </div>
+        </LightFrame>
     );
 }

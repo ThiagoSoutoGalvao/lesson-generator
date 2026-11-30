@@ -4,8 +4,13 @@ import SavePanel from '@/components/SavePanel';
 import DisplayControls from '@/components/DisplayControls';
 import { useDisplay } from '@/hooks/useDisplay';
 import { useFullscreen } from '@/hooks/useFullscreen';
+import { useIsLightUi } from '@/lib/uiTheme';
+import { LightFrame, LightProgress, LIGHT } from '@/components/light/LightFrame';
 
 const FONT_SIZES = ['text-base', 'text-lg', 'text-xl', 'text-2xl', 'text-3xl'];
+
+// Light theme (2026-12-01): passage / sentence sizes, indexed by the Display panel's size.
+const L_TEXT = ['text-[17px]', 'text-[19px] sm:text-[21px]', 'text-[21px] sm:text-[24px]', 'text-[24px] sm:text-[28px]', 'text-[27px] sm:text-[32px]'];
 
 // Cambridge-style Open Cloze: a connected passage with single-word gaps and no
 // word bank. Teacher clicks a gap to reveal the answer. Same presentation model
@@ -16,6 +21,7 @@ export default function OpenClozeActivity({ activity, onClose, onComplete, hideS
     const [showSave, setShowSave]      = useState(false);
     const { sizeIdx: fontSizeIdx, textColor } = useDisplay();
     const { isFullscreen, toggle: toggleFullscreen } = useFullscreen();
+    const light = useIsLightUi();
 
     const processedParts = useMemo(() => {
         let counter = 0;
@@ -27,6 +33,7 @@ export default function OpenClozeActivity({ activity, onClose, onComplete, hideS
     const totalBlanks = processedParts.filter(p => p.blank !== undefined).length;
 
     useEffect(() => {
+        if (light) return;
         axios.get('/api/background', { params: { topic: activity.keyword || activity.topic } })
             .then(({ data }) => setBgUrl(data.url))
             .catch(() => null);
@@ -47,6 +54,13 @@ export default function OpenClozeActivity({ activity, onClose, onComplete, hideS
 
     function revealBlank(idx) { setRevealed(r => new Set([...r, idx])); }
     function revealAll() { setRevealed(new Set(Array.from({ length: totalBlanks }, (_, i) => i))); }
+
+    if (light) return (
+        <LightPassage eyebrow="Open cloze" activity={activity} parts={processedParts} total={totalBlanks} revealed={revealed}
+            onReveal={revealBlank} onRevealAll={revealAll} size={L_TEXT[fontSizeIdx]} hideSave={hideSave} showSave={showSave} setShowSave={setShowSave}
+            isFullscreen={isFullscreen} onFullscreen={toggleFullscreen} onClose={onClose}
+            gap={(part, isRev) => isRev ? part.blank : <span className="text-[#8A90A0]">{part.blankIndex + 1}</span>} />
+    );
 
     const bgStyle = bgUrl
         ? { backgroundImage: `url(${bgUrl})`, backgroundSize: 'cover', backgroundPosition: 'center' }
@@ -105,5 +119,49 @@ export default function OpenClozeActivity({ activity, onClose, onComplete, hideS
                 )}
             </div>
         </div>
+    );
+}
+
+/**
+ * The light-theme passage with gaps the teacher reveals one by one (2026-12-01), shared by Open Cloze and Read &
+ * Complete. `gap(part, revealed)` draws a gap's face; the rest — frame, counter, Reveal all, the done card — is here.
+ */
+export function LightPassage({ eyebrow, activity, parts, total, revealed, onReveal, onRevealAll, size, gap, hideSave, showSave, setShowSave, isFullscreen, onFullscreen, onClose }) {
+    const done = total > 0 && revealed.size === total;
+    return (
+        <LightFrame eyebrow={eyebrow} title={activity.topic || eyebrow}
+            extra={<span className="text-[14px] sm:text-[16px] text-[#4A5163] font-medium whitespace-nowrap" data-testid="revealed-count">{revealed.size} of {total} revealed</span>}
+            onSave={hideSave ? undefined : () => setShowSave(true)}
+            isFullscreen={isFullscreen} onFullscreen={onFullscreen} onClose={onClose}
+            overlay={!hideSave && showSave ? <SavePanel activity={activity} onDone={() => setShowSave(false)} /> : null}>
+            <div className="max-w-4xl mx-auto px-4 sm:px-8 py-4 sm:py-8 flex flex-col gap-4 sm:gap-5">
+                <section aria-label="Text" className={`${LIGHT.card} p-5 sm:p-8 flex flex-col gap-4`}>
+                    <p className={LIGHT.chip}>{activity.instruction || 'Tap a gap to show the word'}</p>
+                    <p className={`${size} leading-loose`}>
+                        {parts.map((part, i) => {
+                            if (part.text !== undefined) return <span key={i}>{part.text}</span>;
+                            const isRev = revealed.has(part.blankIndex);
+                            return isRev
+                                ? <span key={i} data-gap-revealed className="font-bold mx-1 px-1.5 rounded text-[#1E7A4C] bg-[#E5F4EC]">{gap(part, true)}</span>
+                                : (
+                                    <button key={i} type="button" onClick={() => onReveal(part.blankIndex)} data-gap={part.blankIndex + 1} title="Show the word"
+                                        className="inline-block min-w-[72px] text-center mx-1 px-2 rounded-md font-semibold align-baseline border-b-2 border-[#C9CED8] hover:border-[color:var(--tone)] hover:bg-[color:var(--tone-soft)] cursor-pointer">
+                                        {gap(part, false)}
+                                    </button>
+                                );
+                        })}
+                    </p>
+                </section>
+                {done ? (
+                    <section aria-label="Done" className={`${LIGHT.glowCard} p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4`}>
+                        <div className="flex-1"><p className={LIGHT.chip}>All gaps shown</p>
+                            <h2 className="font-display text-[22px] sm:text-[26px] font-semibold leading-tight mt-1">{total} gaps, all revealed</h2></div>
+                        {onClose && <button type="button" onClick={onClose} className={LIGHT.primary}>Close</button>}
+                    </section>
+                ) : (
+                    <div className="flex justify-end"><button type="button" onClick={onRevealAll} className={LIGHT.secondary}>Reveal all</button></div>
+                )}
+            </div>
+        </LightFrame>
     );
 }
