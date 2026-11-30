@@ -152,7 +152,8 @@ Homework is hidden inside the Progress tab.
 - [ ] Plan First Steps Unit 1 (1A/1B/1C) with `/plan-business-unit`, build it — plan written, 1A reading made
 - [ ] Group-ready templates: role-play Student A / B (+ optional C) with cards on phones, "whose turn" on practice screens, group wording in Claude's prompts for business courses
 - [ ] "Use it!" per student, Writing goal (now needed for the writing thread)
-- [ ] Placement test
+- [ ] Placement test + a beginner course before First Steps — plan and mockup in
+      `docs/aurora-business/beginner-prep-plan.md` (draft, 2026-11-30)
 - [ ] Teach the pilot with a real group, adjust, then build units at teaching pace
 
 Open questions for the partners: price (and a B2B company price), who teaches which module, class
