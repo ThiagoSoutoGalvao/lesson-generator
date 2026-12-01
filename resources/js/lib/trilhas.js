@@ -18,9 +18,21 @@ export const TRILHAS = {
     FirstSteps:       { label: 'FIRST STEPS',       lessons: 16, parts: PARTS, accent: 'bg-orange-600/80', badge: 'bg-orange-100 text-orange-800', program: 'business' },
     EverydayBusiness: { label: 'EVERYDAY BUSINESS', lessons: 16, parts: PARTS, accent: 'bg-orange-700/80', badge: 'bg-orange-100 text-orange-800', program: 'business' },
     TakeTheLead:      { label: 'TAKE THE LEAD',     lessons: 16, parts: PARTS, accent: 'bg-red-700/80', badge: 'bg-red-100 text-red-800',    program: 'business' },
+    // Personal courses (2026-12-02): a course built for one student on one teacher's own login. `owner` hides it
+    // from every other login's menus (TRILHA_NAMES); its activities are that login's anyway. Layrane: B1, using
+    // Speakout B1 (3rd ed.) as a reference only, 8 units, the book's D lessons (video) left out.
+    LayraneB1: { label: 'LAYRANE B1', lessons: 8, parts: PARTS, accent: 'bg-teal-600/80', badge: 'bg-teal-100 text-teal-800', theme: 'light', tone: 'teal', owner: 't.soutogalvao@gmail.com' },
 };
 
-export const TRILHA_NAMES = Object.keys(TRILHAS);
+const signedInEmail = (typeof window !== 'undefined' ? window.__AURORA_USER__?.email : '') ?? '';
+
+/** Whether this login sees the course in its menus: shared courses for everyone, a personal one for its owner. */
+export function courseVisible(trilha) {
+    const owner = TRILHAS[trilha]?.owner;
+    return !owner || owner.toLowerCase() === String(signedInEmail).toLowerCase();
+}
+
+export const TRILHA_NAMES = Object.keys(TRILHAS).filter(courseVisible);
 
 /** The lessons of one unit for a course: ['A', 'B', 'C'], or [] when it has one lesson per unit. */
 export function trilhaParts(trilha) {
@@ -39,6 +51,7 @@ export function partOf(activity) {
 export const TRILHA_LEVEL = {
     Lights: 'A1', Glow: 'B1', Radiant: 'B2',
     FirstSteps: 'A2', EverydayBusiness: 'B1', TakeTheLead: 'B2',
+    LayraneB1: 'B1',
 };
 
 // Verbatim table-of-contents per lesson, taken from the PDFs in `trilhas/`.
@@ -181,6 +194,27 @@ export const TRILHA_TOC = {
         ],
         12: [
             'Project management: how to analyze material, gather information, make and deliver a presentation',
+        ],
+    },
+    // Speakout B1 3rd ed. contents, as a reference only (the lessons are our own). A/B/C = the book's A/B/C lessons.
+    LayraneB1: {
+        1: [
+            'People: "How would your friends describe you?"',
+            'A Who are you? Present simple and present continuous; state verbs; adverbs of frequency. People and relationships; personality adjectives. Connected speech: do you',
+            'B Good people: verb patterns. Jobs; work. Syllable stress. Reading: people making a difference',
+            'C Let’s talk! How to start and end a conversation and keep it going. Conversation topics. Rhythm and intonation',
+        ],
+        2: [
+            'Tale tellers: "Tell me about a happy memory."',
+            'A What happened? Narrative tenses. Adjectives for feelings; -ed/-ing adjectives. Weak forms of was, were and had',
+            'B Storytelling: past simple and present perfect. Story words; types of film. Contracted have in the present perfect',
+            'C A likely story: how to apologise and give reasons. Collocations with get and make. Intonation for apologising',
+        ],
+        3: [
+            'Questions: "What things are you curious about and why?"',
+            'A Facts and figures: question forms. Knowledge; verbs and nouns. Stressed words in questions',
+            'B Decisions: future plans and intentions. Decisions. Weak forms of are you and going to',
+            'C Can I ask you…? How to make polite inquiries. Facilities; places in a city. Polite intonation',
         ],
     },
 };
