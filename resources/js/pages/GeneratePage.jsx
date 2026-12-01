@@ -651,7 +651,7 @@ export default function GeneratePage() {
                                             }`}
                                         >
                                             <span className="text-sm font-semibold">{l.label}</span>
-                                            <span className={`text-[10px] ${level === l.id ? 'text-white/90' : (L ? 'text-ui-faint' : 'text-white/45')}`}>{l.name}</span>
+                                            <span className={`text-[10px] ${level === l.id ? 'text-[color:var(--tone-ink)]' : (L ? 'text-ui-faint' : 'text-white/45')}`}>{l.name}</span>
                                         </button>
                                     ))}
                                 </div>

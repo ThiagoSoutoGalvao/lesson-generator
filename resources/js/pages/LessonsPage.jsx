@@ -45,7 +45,7 @@ export default function LessonsPage() {
                         aria-pressed={t === trilha}
                         onClick={() => setParams({ trilha: t })}
                         className={`px-4 py-1.5 rounded-lg text-sm font-medium border cursor-pointer ${
-                            t === trilha ? 'bg-[color:var(--tone)] border-[color:var(--tone)] text-white' : 'ui-chip ui-chip-hover text-ui-muted hover:text-ui-ink'
+                            t === trilha ? 'bg-[color:var(--tone-soft)] border-[color:var(--tone)] text-[color:var(--tone-ink)] font-semibold' : 'ui-chip ui-chip-hover text-ui-muted hover:text-ui-ink'
                         }`}
                     >
                         {TRILHAS[t].label} <span className="opacity-70">· {TRILHA_LEVEL[t]}</span>

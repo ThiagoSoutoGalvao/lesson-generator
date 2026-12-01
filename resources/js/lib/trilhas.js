@@ -8,16 +8,16 @@ import BUSINESS_TOC from '../data/businessToc.json';
 const PARTS = ['A', 'B', 'C'];
 
 export const TRILHAS = {
-    Lights:  { label: 'LIGHTS',  lessons: 8,  parts: PARTS, accent: 'bg-sky-500/80', theme: 'light', tone: 'lights' },
-    Glow:    { label: 'GLOW',    lessons: 8,  parts: PARTS, accent: 'bg-amber-500/80', theme: 'light', tone: 'glow' },
+    Lights:  { label: 'LIGHTS',  lessons: 8,  parts: PARTS, accent: 'bg-sky-500/80', badge: 'bg-sky-100 text-sky-800', theme: 'light', tone: 'lights' },
+    Glow:    { label: 'GLOW',    lessons: 8,  parts: PARTS, accent: 'bg-amber-500/80', badge: 'bg-amber-100 text-amber-800', theme: 'light', tone: 'glow' },
     // All three trilhas use the light theme (2026-12-01), each with its own palette (app.css, data-tone): Lights blue, Glow amber, Radiant rose.
-    Radiant: { label: 'RADIANT', lessons: 12, parts: PARTS, accent: 'bg-rose-500/80', theme: 'light', tone: 'radiant' },
+    Radiant: { label: 'RADIANT', lessons: 12, parts: PARTS, accent: 'bg-rose-500/80', badge: 'bg-rose-100 text-rose-800', theme: 'light', tone: 'radiant' },
     // Aurora Business (AuroraBusiness.md, 2026-11-10): three 6-month modules for small groups, 16 units each.
     // The four flex days per module (review days, final day) are not lessons here yet. Keep the keys in step
     // with App\Support\Trilhas::NAMES on the server.
-    FirstSteps:       { label: 'FIRST STEPS',       lessons: 16, parts: PARTS, accent: 'bg-orange-600/80', program: 'business' },
-    EverydayBusiness: { label: 'EVERYDAY BUSINESS', lessons: 16, parts: PARTS, accent: 'bg-orange-700/80', program: 'business' },
-    TakeTheLead:      { label: 'TAKE THE LEAD',     lessons: 16, parts: PARTS, accent: 'bg-red-700/80',    program: 'business' },
+    FirstSteps:       { label: 'FIRST STEPS',       lessons: 16, parts: PARTS, accent: 'bg-orange-600/80', badge: 'bg-orange-100 text-orange-800', program: 'business' },
+    EverydayBusiness: { label: 'EVERYDAY BUSINESS', lessons: 16, parts: PARTS, accent: 'bg-orange-700/80', badge: 'bg-orange-100 text-orange-800', program: 'business' },
+    TakeTheLead:      { label: 'TAKE THE LEAD',     lessons: 16, parts: PARTS, accent: 'bg-red-700/80', badge: 'bg-red-100 text-red-800',    program: 'business' },
 };
 
 export const TRILHA_NAMES = Object.keys(TRILHAS);

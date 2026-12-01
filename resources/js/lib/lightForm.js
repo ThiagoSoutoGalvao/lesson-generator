@@ -11,7 +11,7 @@ export const LF = {
     card:    'ui-card border rounded-2xl p-6',
     chip:    'bg-white border-ui-line text-ui-ink hover:bg-[#F1F2F5]',
     chipOn:  'bg-[color:var(--tone-soft)] border-[color:var(--tone)] text-[color:var(--tone-ink)] ring-2 ring-[color:var(--tone)]/25',
-    fillOn:  'bg-[color:var(--tone)] border-[color:var(--tone)] text-white',
+    fillOn:  'bg-[color:var(--tone-soft)] border-[color:var(--tone)] text-[color:var(--tone-ink)] font-semibold',
     primary: 'bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:bg-[color:var(--tone)]/40 disabled:cursor-not-allowed text-white',
     error:   'rounded-xl bg-ui-danger-bg border border-ui-danger-line px-4 py-3 text-sm text-ui-danger',
     banner:  'bg-[color:var(--tone-soft)] border border-[#F5C4AE] text-[color:var(--tone-ink)]',

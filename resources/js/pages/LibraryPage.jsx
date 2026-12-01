@@ -41,35 +41,35 @@ const TYPE_LABELS = {
     essay_feedback:           'Essay Feedback',
 };
 const TYPE_COLORS = {
-    quiz:                    'bg-blue-500/80 text-white',
-    flashcards:              'bg-purple-500/80 text-white',
-    unjumble:                'bg-orange-500/80 text-white',
-    dialog_gap_fill:         'bg-teal-500/80 text-white',
-    word_categorisation:     'bg-pink-500/80 text-white',
-    true_false:              'bg-indigo-500/80 text-white',
-    listening:               'bg-orange-500/80 text-white',
-    mc_reading:              'bg-indigo-600/80 text-white',
-    read_complete:           'bg-teal-600/80 text-white',
-    image_vocab_match:       'bg-cyan-500/80 text-white',
-    word_formation:          'bg-lime-500/80 text-white',
-    odd_one_out:             'bg-rose-500/80 text-white',
-    cloze:                   'bg-amber-500/80 text-white',
-    open_cloze:              'bg-amber-600/80 text-white',
-    mc_cloze:                'bg-yellow-600/80 text-white',
-    discussion_questions:    'bg-sky-500/80 text-white',
-    sentence_transformation: 'bg-violet-500/80 text-white',
-    error_correction:        'bg-red-500/80 text-white',
-    match_pairs:             'bg-cyan-600/80 text-white',
-    signs_notices:           'bg-orange-600/80 text-white',
-    picture_prompts:         'bg-sky-600/80 text-white',
-    role_play:               'bg-emerald-600/80 text-white',
-    story_builder:           'bg-emerald-700/80 text-white',
-    debate:                  'bg-teal-700/80 text-white',
-    mini_presentation:       'bg-green-700/80 text-white',
-    grammar_explainer:       'bg-emerald-500/80 text-white',
-    presentation:            'bg-indigo-500/80 text-white',
-    reading_text:            'bg-green-600/80 text-white',
-    essay_feedback:          'bg-fuchsia-500/80 text-white',
+    quiz:                    'bg-blue-100 text-blue-800',
+    flashcards:              'bg-purple-100 text-purple-800',
+    unjumble:                'bg-orange-100 text-orange-800',
+    dialog_gap_fill:         'bg-teal-100 text-teal-800',
+    word_categorisation:     'bg-pink-100 text-pink-800',
+    true_false:              'bg-indigo-100 text-indigo-800',
+    listening:               'bg-orange-100 text-orange-800',
+    mc_reading:              'bg-indigo-100 text-indigo-800',
+    read_complete:           'bg-teal-100 text-teal-800',
+    image_vocab_match:       'bg-cyan-100 text-cyan-800',
+    word_formation:          'bg-lime-100 text-lime-800',
+    odd_one_out:             'bg-rose-100 text-rose-800',
+    cloze:                   'bg-amber-100 text-amber-800',
+    open_cloze:              'bg-amber-100 text-amber-800',
+    mc_cloze:                'bg-yellow-100 text-yellow-800',
+    discussion_questions:    'bg-sky-100 text-sky-800',
+    sentence_transformation: 'bg-violet-100 text-violet-800',
+    error_correction:        'bg-red-100 text-red-800',
+    match_pairs:             'bg-cyan-100 text-cyan-800',
+    signs_notices:           'bg-orange-100 text-orange-800',
+    picture_prompts:         'bg-sky-100 text-sky-800',
+    role_play:               'bg-emerald-100 text-emerald-800',
+    story_builder:           'bg-emerald-100 text-emerald-800',
+    debate:                  'bg-teal-100 text-teal-800',
+    mini_presentation:       'bg-green-100 text-green-800',
+    grammar_explainer:       'bg-emerald-100 text-emerald-800',
+    presentation:            'bg-indigo-100 text-indigo-800',
+    reading_text:            'bg-green-100 text-green-800',
+    essay_feedback:          'bg-fuchsia-100 text-fuchsia-800',
 };
 const TYPE_FILTERS = [
     'all', 'quiz', 'flashcards', 'unjumble', 'dialog_gap_fill',
@@ -82,7 +82,7 @@ const TYPE_FILTERS = [
 
 const filterBtnCls = (active) =>
     `px-4 py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer border ${
-        active ? 'bg-[color:var(--tone)] border-[color:var(--tone)] text-white shadow-lg shadow-[#fc6840]/30' : 'ui-chip ui-chip-hover text-ui-muted hover:text-ui-ink'
+        active ? 'bg-[color:var(--tone-soft)] border-[color:var(--tone)] text-[color:var(--tone-ink)] font-semibold' : 'ui-chip ui-chip-hover text-ui-muted hover:text-ui-ink'
     }`;
 
 const briefFieldCls = 'bg-ui-well border border-ui-line text-ui-ink placeholder:text-ui-faint rounded-lg px-3 py-2 text-xs w-full resize-y focus:outline-none focus:ring-2 focus:ring-[color:var(--tone)]';
@@ -225,7 +225,7 @@ function TrilhaCoverageGrid({ trilhaName, activities, lessonFilter, onSelectLess
                                         <button
                                             onClick={() => onSelectLesson(active ? 'all' : String(n))}
                                             className={`text-left font-semibold px-2 py-1 rounded-lg cursor-pointer transition-colors whitespace-nowrap ${
-                                                active ? 'bg-[color:var(--tone)] text-white' : 'text-ui-muted hover:bg-ui-well'
+                                                active ? 'bg-[color:var(--tone-soft)] text-[color:var(--tone-ink)] font-semibold' : 'text-ui-muted hover:bg-ui-well'
                                             }`}
                                         >
                                             L{String(n).padStart(2, '0')}
@@ -251,7 +251,7 @@ function TrilhaCoverageGrid({ trilhaName, activities, lessonFilter, onSelectLess
                                             onClick={() => setExpandedLesson(expanded ? null : n)}
                                             title={hasBriefContent(brief) ? 'Brief started' : 'No brief yet'}
                                             className={`relative inline-flex items-center justify-center w-7 h-7 rounded-md text-sm cursor-pointer transition-colors ${
-                                                expanded ? 'bg-[color:var(--tone)] text-white' : 'bg-ui-well text-ui-muted hover:bg-ui-well border border-ui-line'
+                                                expanded ? 'bg-[color:var(--tone-soft)] text-[color:var(--tone-ink)] border border-[color:var(--tone)]' : 'bg-ui-well text-ui-muted hover:bg-ui-well border border-ui-line'
                                             }`}
                                         >
                                             📝
@@ -655,7 +655,7 @@ export default function LibraryPage() {
                         {(a.trilha || a.book || a.lesson) && (
                             <div className="flex gap-2 flex-wrap">
                                 {a.trilha && (
-                                    <span className={`text-xs font-semibold text-ui-ink px-2.5 py-1 rounded-full ${TRILHAS[a.trilha]?.accent ?? 'bg-ui-well'}`}>
+                                    <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${TRILHAS[a.trilha]?.badge ?? 'bg-ui-well'}`}>
                                         {TRILHAS[a.trilha]?.label ?? a.trilha}{a.trilha_lesson ? ` · L${String(a.trilha_lesson).padStart(2, '0')}${a.trilha_part ?? ''}` : ''}
                                     </span>
                                 )}
@@ -700,7 +700,7 @@ export default function LibraryPage() {
                         <div className="flex gap-2 pt-1">
                             <button
                                 onClick={() => { setLaunched(a.content); setLaunchedId(a.id); setLaunchedTrilha(a.trilha); }}
-                                className="flex-1 bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] text-white text-sm font-semibold py-2.5 rounded-xl transition-colors cursor-pointer border border-[color:var(--tone)]"
+                                className="flex-1 bg-[color:var(--tone-soft)] hover:bg-[color:var(--tone)] text-[color:var(--tone-ink)] hover:text-white border border-[color:var(--glow-line)] text-sm font-semibold py-2.5 rounded-xl transition-colors cursor-pointer border border-[color:var(--tone)]"
                             >
                                 Launch
                             </button>

@@ -40,9 +40,9 @@ function PresentationGenerator() {
     }
 
     const L = useIsLightUi();
-    const inputCls = L ? LF.input : 'w-full lg-chip border rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition-colors';
-    const labelCls = L ? LF.label : 'text-sm font-medium text-white/80';
-    const hintCls  = L ? LF.hint : 'text-white/40 font-normal ml-1';
+    const inputCls = L ? LF.input : 'w-full ui-chip border rounded-xl px-4 py-2.5 text-sm text-ui-ink placeholder-ui-faint focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition-colors';
+    const labelCls = L ? LF.label : 'text-sm font-medium text-ui-muted';
+    const hintCls  = L ? LF.hint : 'text-ui-faint font-normal ml-1';
 
     return (
         <div className="flex flex-col gap-4">
@@ -86,7 +86,7 @@ function PresentationGenerator() {
                             className={`px-4 py-1.5 rounded-lg text-sm font-semibold border transition-colors cursor-pointer disabled:opacity-40 ${
                                 slides === n
                                     ? (L ? LF.fillOn : 'bg-indigo-500 border-indigo-400 text-white')
-                                    : (L ? LF.chip : 'lg-chip lg-chip-hover border text-white/70 hover:text-white')
+                                    : (L ? LF.chip : 'ui-chip ui-chip-hover border text-ui-muted hover:text-ui-ink')
                             }`}
                         >
                             {n}
@@ -105,12 +105,12 @@ function PresentationGenerator() {
 
             {status === 'loading' && (
                 <div className="flex justify-center py-6">
-                    <Spinner message="Building your presentation… this takes about 20 seconds" color={L ? LF.spin : 'text-indigo-400'} textColor={L ? LF.spinText : 'text-white/60'} />
+                    <Spinner message="Building your presentation… this takes about 20 seconds" color={L ? LF.spin : 'text-indigo-400'} textColor={L ? LF.spinText : 'text-ui-muted'} />
                 </div>
             )}
 
             {status === 'error' && (
-                <div className={L ? LF.error : 'rounded-xl bg-red-500/15 border border-red-400/30 backdrop-blur-md px-4 py-3 text-sm text-red-300'}>
+                <div className={L ? LF.error : 'rounded-xl bg-ui-danger-bg border border-ui-danger-line backdrop-blur-md px-4 py-3 text-sm text-ui-danger'}>
                     {errorMsg}
                 </div>
             )}
@@ -154,13 +154,13 @@ function ReadingTextGenerator() {
     }
 
     const L = useIsLightUi();
-    const inputCls = L ? LF.input : 'w-full lg-chip border rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-transparent transition-colors';
-    const labelCls = L ? LF.label : 'text-sm font-medium text-white/80';
-    const hintCls  = L ? LF.hint : 'text-white/40 font-normal ml-1';
-    const noteCls  = L ? LF.note : 'text-white/40 text-xs';
+    const inputCls = L ? LF.input : 'w-full ui-chip border rounded-xl px-4 py-2.5 text-sm text-ui-ink placeholder-ui-faint focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-transparent transition-colors';
+    const labelCls = L ? LF.label : 'text-sm font-medium text-ui-muted';
+    const hintCls  = L ? LF.hint : 'text-ui-faint font-normal ml-1';
+    const noteCls  = L ? LF.note : 'text-ui-faint text-xs';
     const pickCls  = on => on
         ? (L ? LF.fillOn : 'bg-emerald-500 border-emerald-400 text-white')
-        : (L ? LF.chip : 'lg-chip lg-chip-hover border text-white/70 hover:text-white');
+        : (L ? LF.chip : 'ui-chip ui-chip-hover border text-ui-muted hover:text-ui-ink');
 
     return (
         <div className="flex flex-col gap-4">
@@ -208,7 +208,7 @@ function ReadingTextGenerator() {
                             className={`flex flex-col items-center gap-0.5 py-2 rounded-xl border transition-colors cursor-pointer disabled:opacity-40 ${pickCls(level === l.id)}`}
                         >
                             <span className="text-sm font-semibold">{l.label}</span>
-                            <span className={`text-[10px] ${level === l.id ? 'text-white/90' : (L ? 'text-ui-faint' : 'text-white/45')}`}>{l.name}</span>
+                            <span className={`text-[10px] ${level === l.id ? 'text-ui-ink' : (L ? 'text-ui-faint' : 'text-ui-faint')}`}>{l.name}</span>
                         </button>
                     ))}
                 </div>
@@ -257,12 +257,12 @@ function ReadingTextGenerator() {
 
             {status === 'loading' && (
                 <div className="flex justify-center py-6">
-                    <Spinner message="Writing your reading text… this takes about 20 seconds" color={L ? LF.spin : 'text-emerald-400'} textColor={L ? LF.spinText : 'text-white/60'} />
+                    <Spinner message="Writing your reading text… this takes about 20 seconds" color={L ? LF.spin : 'text-emerald-400'} textColor={L ? LF.spinText : 'text-ui-muted'} />
                 </div>
             )}
 
             {status === 'error' && (
-                <div className={L ? LF.error : 'rounded-xl bg-red-500/15 border border-red-400/30 backdrop-blur-md px-4 py-3 text-sm text-red-300'}>
+                <div className={L ? LF.error : 'rounded-xl bg-ui-danger-bg border border-ui-danger-line backdrop-blur-md px-4 py-3 text-sm text-ui-danger'}>
                     {errorMsg}
                 </div>
             )}
@@ -297,14 +297,14 @@ function EssayFeedbackGenerator() {
         }
     }
 
-    const inputCls = 'w-full lg-chip border rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-fuchsia-400 focus:border-transparent transition-colors';
+    const inputCls = 'w-full ui-chip border rounded-xl px-4 py-2.5 text-sm text-ui-ink placeholder-ui-faint focus:outline-none focus:ring-2 focus:ring-fuchsia-400 focus:border-transparent transition-colors';
 
     return (
         <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-white/80">
+                <label className="text-sm font-medium text-ui-muted">
                     Student's essay
-                    <span className="text-white/40 font-normal ml-1">— paste the full text</span>
+                    <span className="text-ui-faint font-normal ml-1">— paste the full text</span>
                 </label>
                 <textarea
                     value={essayText}
@@ -317,9 +317,9 @@ function EssayFeedbackGenerator() {
             </div>
 
             <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-white/80">
+                <label className="text-sm font-medium text-ui-muted">
                     Student's name
-                    <span className="text-white/40 font-normal ml-1">— optional</span>
+                    <span className="text-ui-faint font-normal ml-1">— optional</span>
                 </label>
                 <input
                     type="text"
@@ -332,9 +332,9 @@ function EssayFeedbackGenerator() {
             </div>
 
             <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-white/80">
+                <label className="text-sm font-medium text-ui-muted">
                     Extra instructions
-                    <span className="text-white/40 font-normal ml-1">— optional</span>
+                    <span className="text-ui-faint font-normal ml-1">— optional</span>
                 </label>
                 <textarea
                     value={extra}
@@ -356,12 +356,12 @@ function EssayFeedbackGenerator() {
 
             {status === 'loading' && (
                 <div className="flex justify-center py-6">
-                    <Spinner message="Reading the essay and preparing feedback… this takes about 20 seconds" color="text-fuchsia-400" textColor="text-white/60" />
+                    <Spinner message="Reading the essay and preparing feedback… this takes about 20 seconds" color="text-fuchsia-400" textColor="text-ui-muted" />
                 </div>
             )}
 
             {status === 'error' && (
-                <div className="rounded-xl bg-red-500/15 border border-red-400/30 backdrop-blur-md px-4 py-3 text-sm text-red-300">
+                <div className="rounded-xl bg-ui-danger-bg border border-ui-danger-line backdrop-blur-md px-4 py-3 text-sm text-ui-danger">
                     {errorMsg}
                 </div>
             )}
@@ -443,19 +443,19 @@ function PdfUploader() {
                         'border-2 border-dashed rounded-2xl p-14 flex flex-col items-center gap-3 cursor-pointer transition-all duration-200',
                         dragging
                             ? 'border-[#fc6840] bg-[#fc6840]/15 backdrop-blur-md'
-                            : 'lg-surface lg-surface-hover border',
+                            : 'ui-card ui-chip-hover border',
                     ].join(' ')}
                 >
-                    <svg className={`w-12 h-12 transition-colors ${dragging ? 'text-[#fc6840]' : 'text-white/40'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg className={`w-12 h-12 transition-colors ${dragging ? 'text-ui-accent' : 'text-ui-faint'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
                             d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                     {status === 'uploading' ? (
-                        <Spinner message="Uploading and extracting text…" color="text-[#fc6840]" textColor="text-white/60" />
+                        <Spinner message="Uploading and extracting text…" color="text-ui-accent" textColor="text-ui-muted" />
                     ) : (
                         <>
-                            <p className="text-sm text-white/80 font-medium">Drop your PDF here or click to browse</p>
-                            <p className="text-xs text-white/40">PDF only · max 500 MB</p>
+                            <p className="text-sm text-ui-muted font-medium">Drop your PDF here or click to browse</p>
+                            <p className="text-xs text-ui-faint">PDF only · max 500 MB</p>
                         </>
                     )}
                     <input ref={inputRef} type="file" accept="application/pdf" className="hidden" onChange={onFileChange} />
@@ -468,11 +468,11 @@ function PdfUploader() {
                     <p className="text-xs text-amber-300">Split your PDF into smaller parts first, then upload each part separately:</p>
                     <div className="flex gap-3 mt-1">
                         <a href="https://www.ilovepdf.com/split_pdf" target="_blank" rel="noreferrer"
-                            className="text-xs font-semibold text-white bg-amber-500/40 hover:bg-amber-500/60 border border-amber-400/40 px-3 py-1.5 rounded-lg transition-colors">
+                            className="text-xs font-semibold text-amber-900 bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 px-3 py-1.5 rounded-lg transition-colors">
                             ilovepdf.com →
                         </a>
                         <a href="https://smallpdf.com/split-pdf" target="_blank" rel="noreferrer"
-                            className="text-xs font-semibold text-white bg-amber-500/40 hover:bg-amber-500/60 border border-amber-400/40 px-3 py-1.5 rounded-lg transition-colors">
+                            className="text-xs font-semibold text-amber-900 bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 px-3 py-1.5 rounded-lg transition-colors">
                             smallpdf.com →
                         </a>
                     </div>
@@ -480,7 +480,7 @@ function PdfUploader() {
             )}
 
             {status === 'error' && !tooLarge && (
-                <div className="rounded-xl bg-red-500/15 border border-red-400/30 backdrop-blur-md px-4 py-3 text-sm text-red-300">
+                <div className="rounded-xl bg-ui-danger-bg border border-ui-danger-line backdrop-blur-md px-4 py-3 text-sm text-ui-danger">
                     {errorMsg}
                 </div>
             )}
@@ -498,7 +498,7 @@ function PdfUploader() {
                     </div>
                     <div>
                         <p className="text-xs font-medium text-green-400 mb-2">Text preview</p>
-                        <pre className="text-xs text-white/70 bg-white/5 border border-white/10 rounded-xl p-3 whitespace-pre-wrap max-h-48 overflow-y-auto font-sans">
+                        <pre className="text-xs text-ui-muted bg-ui-well border border-ui-line rounded-xl p-3 whitespace-pre-wrap max-h-48 overflow-y-auto font-sans">
                             {result.preview}…
                         </pre>
                     </div>
@@ -640,7 +640,7 @@ function AudioUploader() {
                         <p className="text-xs font-medium text-green-400">Transcription</p>
                         <button
                             onClick={() => { setEditing(e => !e); setEditText(transcription); }}
-                            className="text-xs text-white/40 hover:text-white/70 transition-colors cursor-pointer"
+                            className="text-xs text-ui-faint hover:text-ui-muted transition-colors cursor-pointer"
                         >
                             {editing ? 'Cancel' : 'Edit'}
                         </button>
@@ -651,7 +651,7 @@ function AudioUploader() {
                                 value={editText}
                                 onChange={e => setEditText(e.target.value)}
                                 rows={8}
-                                className="w-full text-xs text-white/80 bg-white/8 border border-white/15 rounded-xl p-3 font-sans resize-y focus:outline-none focus:ring-2 focus:ring-green-400"
+                                className="w-full text-xs text-ui-muted bg-ui-well border border-ui-line rounded-xl p-3 font-sans resize-y focus:outline-none focus:ring-2 focus:ring-green-400"
                             />
                             <button
                                 onClick={saveEdit}
@@ -662,7 +662,7 @@ function AudioUploader() {
                             </button>
                         </div>
                     ) : (
-                        <pre className="text-xs text-white/70 bg-white/5 border border-white/10 rounded-xl p-3 whitespace-pre-wrap max-h-48 overflow-y-auto font-sans">
+                        <pre className="text-xs text-ui-muted bg-ui-well border border-ui-line rounded-xl p-3 whitespace-pre-wrap max-h-48 overflow-y-auto font-sans">
                             {transcription}
                         </pre>
                     )}
@@ -691,26 +691,26 @@ function AudioUploader() {
                         status === 'idle'
                             ? dragging
                                 ? 'border-purple-400 bg-purple-500/20 backdrop-blur-md cursor-pointer'
-                                : 'lg-surface lg-surface-hover border cursor-pointer'
-                            : 'lg-surface border cursor-default',
+                                : 'ui-card ui-chip-hover border cursor-pointer'
+                            : 'ui-card border cursor-default',
                     ].join(' ')}
                 >
                     {status === 'processing' ? (
                         <>
                             <Spinner message="" color="text-purple-400" />
-                            <p className="text-sm text-white/80 font-medium">Transcribing audio…</p>
-                            <p className="text-xs text-white/40">This takes about 20–30 seconds · {fileName}</p>
+                            <p className="text-sm text-ui-muted font-medium">Transcribing audio…</p>
+                            <p className="text-xs text-ui-faint">This takes about 20–30 seconds · {fileName}</p>
                         </>
                     ) : status === 'uploading' ? (
-                        <Spinner message="Uploading…" color="text-purple-400" textColor="text-white/60" />
+                        <Spinner message="Uploading…" color="text-purple-400" textColor="text-ui-muted" />
                     ) : (
                         <>
-                            <svg className={`w-12 h-12 transition-colors ${dragging ? 'text-purple-300' : 'text-white/40'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg className={`w-12 h-12 transition-colors ${dragging ? 'text-purple-300' : 'text-ui-faint'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
                                     d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
                             </svg>
-                            <p className="text-sm text-white/80 font-medium">Drop your audio file here or click to browse</p>
-                            <p className="text-xs text-white/40">mp3, mp4, m4a, wav · max 25 MB</p>
+                            <p className="text-sm text-ui-muted font-medium">Drop your audio file here or click to browse</p>
+                            <p className="text-xs text-ui-faint">mp3, mp4, m4a, wav · max 25 MB</p>
                         </>
                     )}
                     <input ref={inputRef} type="file" accept="audio/*" className="hidden" onChange={onFileChange} />
@@ -718,9 +718,9 @@ function AudioUploader() {
             )}
 
             {status === 'failed' && (
-                <div className="rounded-xl bg-red-500/15 border border-red-400/30 backdrop-blur-md px-4 py-4 flex flex-col gap-3">
-                    <p className="text-sm text-red-300">{errorMsg}</p>
-                    <button onClick={reset} className="self-start text-xs font-semibold text-white bg-red-500/30 hover:bg-red-500/50 border border-red-400/40 px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+                <div className="rounded-xl bg-ui-danger-bg border border-ui-danger-line backdrop-blur-md px-4 py-4 flex flex-col gap-3">
+                    <p className="text-sm text-ui-danger">{errorMsg}</p>
+                    <button onClick={reset} className="self-start text-xs font-semibold text-ui-danger bg-ui-danger-bg hover:bg-red-500/20 border border-red-400/40 px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
                         Try again
                     </button>
                 </div>
@@ -757,20 +757,20 @@ export default function UploadPage() {
     return (
         <div className="max-w-2xl mx-auto mt-4 flex flex-col gap-6">
             <div>
-                <h2 className={L ? LF.title : 'font-display lg-shell-text text-3xl font-bold text-white'}>Materials</h2>
-                <p className={L ? LF.sub : 'lg-shell-text text-white/70 mt-1 text-sm'}>Make a lesson’s presentation or reading text, upload a course book, or get feedback on a student’s essay.</p>
+                <h2 className={L ? LF.title : 'font-display ui-shell-text text-3xl font-bold text-ui-ink'}>Materials</h2>
+                <p className={L ? LF.sub : 'ui-shell-text text-ui-muted mt-1 text-sm'}>Make a lesson’s presentation or reading text, upload a course book, or get feedback on a student’s essay.</p>
             </div>
 
             {session && (
                 <div className={`flex items-center gap-2 text-sm rounded-xl px-4 py-2.5 ${L ? LF.banner : 'bg-[#fc6840]/15 border border-[#fc6840]/35 text-[#fdb08a]'}`}>
                     <span>
-                        Making it for: <span className={`font-semibold ${L ? 'text-ui-ink' : 'text-white'}`}>
+                        Making it for: <span className={`font-semibold ${L ? 'text-ui-ink' : 'text-ui-ink'}`}>
                             {TRILHAS[session.trilha]?.label ?? session.trilha} · Lesson {session.lesson}{session.part ?? ''}
                             {session.stage && ` · ${STAGE_LABELS[session.stage]}`}
                         </span>
                     </span>
                     <button type="button" onClick={() => { clearLessonSession(); setSession(null); }}
-                        className={`ml-auto text-xs underline cursor-pointer ${L ? 'hover:text-ui-ink' : 'text-[#fdb08a]/80 hover:text-white'}`}>
+                        className={`ml-auto text-xs underline cursor-pointer ${L ? 'hover:text-ui-ink' : 'text-[#fdb08a]/80 hover:text-ui-ink'}`}>
                         Change
                     </button>
                 </div>
@@ -785,7 +785,7 @@ export default function UploadPage() {
                         className={`px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all cursor-pointer whitespace-nowrap ${
                             tab === t.id
                                 ? (L ? LF.chipOn : t.active)
-                                : (L ? LF.chip : 'lg-chip lg-chip-hover text-white/60 hover:text-white/90')
+                                : (L ? LF.chip : 'ui-chip ui-chip-hover text-ui-muted hover:text-ui-ink')
                         }`}
                     >
                         {t.label}
