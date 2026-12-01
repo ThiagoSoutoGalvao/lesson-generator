@@ -71,7 +71,7 @@ export default function Layout({ children }) {
                 </div>
             </header>
 
-            <main className="relative z-10 max-w-5xl mx-auto px-6 py-10">
+            <main className="shell-zoom relative z-10 max-w-5xl mx-auto px-6 py-10">
                 {children}
             </main>
         </div>
