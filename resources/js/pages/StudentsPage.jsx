@@ -174,7 +174,7 @@ function NewStudentForm({ onCreated }) {
                     <PasswordField placeholder="Password (min 8 chars)" value={password} onChange={e => setPassword(e.target.value)} />
                 </div>
                 {err && <p className="text-ui-danger text-xs">{err}</p>}
-                <button disabled={busy} className="self-start bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:opacity-40 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors cursor-pointer">
+                <button disabled={busy} className="self-start bg-[color:var(--tone)]/80 hover:bg-[color:var(--tone)] disabled:opacity-40 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors cursor-pointer">
                     {busy ? 'Creating…' : 'Create student'}
                 </button>
                 <p className="text-ui-faint text-xs">You set the password and hand it over. The student logs in at the same page you do.</p>
