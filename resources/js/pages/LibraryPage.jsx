@@ -82,10 +82,10 @@ const TYPE_FILTERS = [
 
 const filterBtnCls = (active) =>
     `px-4 py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer border ${
-        active ? 'bg-[color:var(--tone)] border-[color:var(--tone)] text-white shadow-lg shadow-[#fc6840]/30' : 'lg-chip lg-chip-hover text-white/70 hover:text-white'
+        active ? 'bg-[color:var(--tone)] border-[color:var(--tone)] text-white shadow-lg shadow-[#fc6840]/30' : 'ui-chip ui-chip-hover text-ui-muted hover:text-ui-ink'
     }`;
 
-const briefFieldCls = 'bg-white/8 border border-white/12 text-white placeholder:text-white/35 rounded-lg px-3 py-2 text-xs w-full resize-y focus:outline-none focus:ring-2 focus:ring-[#fc6840]';
+const briefFieldCls = 'bg-ui-well border border-ui-line text-ui-ink placeholder:text-ui-faint rounded-lg px-3 py-2 text-xs w-full resize-y focus:outline-none focus:ring-2 focus:ring-[color:var(--tone)]';
 
 const BRIEF_FIELDS = [
     ['target_language', 'Target language', 'e.g. Present continuous — form + one model sentence'],
@@ -117,16 +117,16 @@ function LessonBriefEditor({ trilhaName, lessonNum, brief, onSave, onCancel }) {
     }
 
     return (
-        <div className="flex flex-col gap-3 bg-white/5 rounded-xl p-3 mt-1">
+        <div className="flex flex-col gap-3 bg-ui-well rounded-xl p-3 mt-1">
             {toc.length > 0 && (
-                <div className="bg-white/5 border border-white/10 rounded-lg p-3">
-                    <div className="text-white/40 text-[11px] font-semibold uppercase tracking-wide mb-1.5">
+                <div className="bg-ui-well border border-ui-line rounded-lg p-3">
+                    <div className="text-ui-faint text-[11px] font-semibold uppercase tracking-wide mb-1.5">
                         From the trilha ToC — {trilhaName} · Lesson {lessonNum}
                     </div>
-                    <ul className="list-disc list-inside space-y-1 text-white/80 text-xs leading-snug">
+                    <ul className="list-disc list-inside space-y-1 text-ui-muted text-xs leading-snug">
                         {toc.map((item, i) => <li key={i}>{item}</li>)}
                     </ul>
-                    <p className="text-white/35 text-[10px] mt-2">
+                    <p className="text-ui-faint text-[10px] mt-2">
                         Reference only — fill in the target language and vocabulary below.
                     </p>
                 </div>
@@ -134,7 +134,7 @@ function LessonBriefEditor({ trilhaName, lessonNum, brief, onSave, onCancel }) {
             <div className="grid sm:grid-cols-2 gap-3">
                 {BRIEF_FIELDS.map(([key, label, placeholder]) => (
                     <div key={key} className="flex flex-col gap-1">
-                        <label className="text-white/55 text-[11px] font-medium">{label}</label>
+                        <label className="text-ui-faint text-[11px] font-medium">{label}</label>
                         <textarea
                             value={fields[key]}
                             onChange={e => setFields(f => ({ ...f, [key]: e.target.value }))}
@@ -146,11 +146,11 @@ function LessonBriefEditor({ trilhaName, lessonNum, brief, onSave, onCancel }) {
                 ))}
             </div>
             <div className="flex items-center gap-2 flex-wrap">
-                <label className="text-white/55 text-[11px] font-medium">Updated by</label>
+                <label className="text-ui-faint text-[11px] font-medium">Updated by</label>
                 <select
                     value={updatedBy}
                     onChange={e => setUpdatedBy(e.target.value)}
-                    className="bg-white/8 border border-white/12 text-white text-xs rounded-lg px-2 py-1.5 cursor-pointer"
+                    className="bg-ui-well border border-ui-line text-ui-ink text-xs rounded-lg px-2 py-1.5 cursor-pointer"
                 >
                     <option value="" className="bg-gray-900">—</option>
                     {TEACHERS.map(t => (
@@ -160,7 +160,7 @@ function LessonBriefEditor({ trilhaName, lessonNum, brief, onSave, onCancel }) {
                 <div className="flex-1" />
                 <button
                     onClick={onCancel}
-                    className="text-white/60 hover:text-white text-xs px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+                    className="text-ui-muted hover:text-ui-ink text-xs px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
                 >
                     Close
                 </button>
@@ -197,20 +197,20 @@ function TrilhaCoverageGrid({ trilhaName, activities, lessonFilter, onSelectLess
     );
 
     return (
-        <div className="lg-surface border rounded-2xl p-4 overflow-x-auto">
+        <div className="ui-card border rounded-2xl p-4 overflow-x-auto">
             <div className="flex items-center justify-between mb-3 gap-3">
-                <h3 className="font-display text-white font-bold text-sm">{meta.label} coverage</h3>
-                <span className="text-white/60 text-xs shrink-0">{filledSlots} / {totalSlots} slots filled</span>
+                <h3 className="font-display text-ui-ink font-bold text-sm">{meta.label} coverage</h3>
+                <span className="text-ui-muted text-xs shrink-0">{filledSlots} / {totalSlots} slots filled</span>
             </div>
             <table className="w-full text-xs border-separate border-spacing-1 min-w-[480px]">
                 <thead>
                     <tr>
-                        <th className="text-left text-white/55 font-medium pr-2">Lesson</th>
+                        <th className="text-left text-ui-faint font-medium pr-2">Lesson</th>
                         {LESSON_SLOTS.map(s => (
-                            <th key={s.key} className="text-white/55 font-medium px-1 py-1">{s.label}</th>
+                            <th key={s.key} className="text-ui-faint font-medium px-1 py-1">{s.label}</th>
                         ))}
-                        <th className="text-white/55 font-medium px-1 py-1">Brief</th>
-                        <th className="text-white/55 font-medium px-1 py-1">Pack</th>
+                        <th className="text-ui-faint font-medium px-1 py-1">Brief</th>
+                        <th className="text-ui-faint font-medium px-1 py-1">Pack</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -225,7 +225,7 @@ function TrilhaCoverageGrid({ trilhaName, activities, lessonFilter, onSelectLess
                                         <button
                                             onClick={() => onSelectLesson(active ? 'all' : String(n))}
                                             className={`text-left font-semibold px-2 py-1 rounded-lg cursor-pointer transition-colors whitespace-nowrap ${
-                                                active ? 'bg-[color:var(--tone)] text-white' : 'text-white/80 hover:bg-white/8'
+                                                active ? 'bg-[color:var(--tone)] text-white' : 'text-ui-muted hover:bg-ui-well'
                                             }`}
                                         >
                                             L{String(n).padStart(2, '0')}
@@ -238,7 +238,7 @@ function TrilhaCoverageGrid({ trilhaName, activities, lessonFilter, onSelectLess
                                                 <span
                                                     title={s.label}
                                                     className={`inline-flex items-center justify-center w-7 h-7 rounded-md text-sm ${
-                                                        filled ? `${meta.accent} text-white` : 'bg-white/5 text-white/30 border border-white/10'
+                                                        filled ? `${meta.accent} text-white` : 'bg-ui-well text-ui-faint border border-ui-line'
                                                     }`}
                                                 >
                                                     {filled ? '✓' : '·'}
@@ -251,7 +251,7 @@ function TrilhaCoverageGrid({ trilhaName, activities, lessonFilter, onSelectLess
                                             onClick={() => setExpandedLesson(expanded ? null : n)}
                                             title={hasBriefContent(brief) ? 'Brief started' : 'No brief yet'}
                                             className={`relative inline-flex items-center justify-center w-7 h-7 rounded-md text-sm cursor-pointer transition-colors ${
-                                                expanded ? 'bg-[color:var(--tone)] text-white' : 'bg-white/5 text-white/70 hover:bg-white/10 border border-white/10'
+                                                expanded ? 'bg-[color:var(--tone)] text-white' : 'bg-ui-well text-ui-muted hover:bg-ui-well border border-ui-line'
                                             }`}
                                         >
                                             📝
@@ -264,7 +264,7 @@ function TrilhaCoverageGrid({ trilhaName, activities, lessonFilter, onSelectLess
                                         <Link
                                             to={`/lessons/${trilhaName.toLowerCase()}/${n}`}
                                             aria-label={`Open the lesson pack for lesson ${n}`}
-                                            className="inline-flex items-center justify-center h-7 px-2 rounded-md bg-white/5 text-white/80 hover:bg-white/10 border border-white/10 whitespace-nowrap"
+                                            className="inline-flex items-center justify-center h-7 px-2 rounded-md bg-ui-well text-ui-muted hover:bg-ui-well border border-ui-line whitespace-nowrap"
                                         >
                                             Open →
                                         </Link>
@@ -326,7 +326,7 @@ function RenameActivity({ activity: a, onSaved, onCancel }) {
 
     return (
         <form onSubmit={submit} className="flex flex-col gap-2 min-w-0 flex-1" aria-label={`Rename ${a.name}`}>
-            {structured && <p className="text-white/50 text-xs font-mono break-words">{prefix} ·</p>}
+            {structured && <p className="text-ui-faint text-xs font-mono break-words">{prefix} ·</p>}
             <input
                 value={value}
                 onChange={e => setValue(e.target.value)}
@@ -337,10 +337,10 @@ function RenameActivity({ activity: a, onSaved, onCancel }) {
                 maxLength={structured ? 60 : 255}
                 aria-label={structured ? 'Focus' : 'Activity name'}
                 placeholder={structured ? 'Focus — the specific language point' : 'Activity name'}
-                className="w-full bg-white/10 border border-white/25 text-white placeholder:text-white/35 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#fc6840]"
+                className="w-full bg-ui-well border border-ui-line text-ui-ink placeholder:text-ui-faint rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[color:var(--tone)]"
             />
             {structured && (
-                <p className={`text-[11px] tabular-nums ${wordCount(clean) > MAX_FOCUS_WORDS ? 'text-amber-300' : 'text-white/40'}`}>
+                <p className={`text-[11px] tabular-nums ${wordCount(clean) > MAX_FOCUS_WORDS ? 'text-amber-300' : 'text-ui-faint'}`}>
                     {wordCount(clean)} / {MAX_FOCUS_WORDS} words
                 </p>
             )}
@@ -350,17 +350,17 @@ function RenameActivity({ activity: a, onSaved, onCancel }) {
                 </ul>
             )}
             {suggested !== original && value === suggested && (
-                <p className="text-white/50 text-[11px]">Suggested from the old name — read it through and fix anything I couldn’t split.</p>
+                <p className="text-ui-faint text-[11px]">Suggested from the old name — read it through and fix anything I couldn’t split.</p>
             )}
             {clean && (
-                <p className="text-white/45 text-[11px] break-words">Saves as: <span data-testid="rename-preview" className="font-mono text-white/75">{finalName}</span></p>
+                <p className="text-ui-faint text-[11px] break-words">Saves as: <span data-testid="rename-preview" className="font-mono text-ui-muted">{finalName}</span></p>
             )}
-            {err && <p className="text-red-300 text-xs">{err}</p>}
+            {err && <p className="text-ui-danger text-xs">{err}</p>}
             <div className="flex gap-2">
                 <button type="submit" disabled={busy || !changed} className="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:opacity-40 text-white transition-colors cursor-pointer">
                     {busy ? 'Saving…' : 'Save name'}
                 </button>
-                <button type="button" onClick={onCancel} disabled={busy} className="text-xs font-semibold px-3.5 py-1.5 rounded-lg border border-white/20 text-white/75 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
+                <button type="button" onClick={onCancel} disabled={busy} className="text-xs font-semibold px-3.5 py-1.5 rounded-lg border border-ui-line text-ui-muted hover:text-ui-ink hover:bg-ui-well transition-colors cursor-pointer">
                     Cancel
                 </button>
             </div>
@@ -409,11 +409,11 @@ function ImportActivities({ onDone }) {
             <button
                 onClick={() => inputRef.current?.click()}
                 disabled={busy}
-                className="text-xs font-semibold px-3.5 py-2 rounded-lg border border-white/20 text-white/85 hover:text-white hover:bg-white/10 disabled:opacity-40 transition-colors cursor-pointer"
+                className="text-xs font-semibold px-3.5 py-2 rounded-lg border border-ui-line text-ui-ink hover:text-ui-ink hover:bg-ui-well disabled:opacity-40 transition-colors cursor-pointer"
             >
                 {busy ? 'Importing…' : 'Import from file'}
             </button>
-            {msg && <p className={`text-xs max-w-xs sm:text-right ${msg.ok ? 'text-[#5be0a4]' : 'text-red-300'}`}>{msg.text}</p>}
+            {msg && <p className={`text-xs max-w-xs sm:text-right ${msg.ok ? 'text-ui-good' : 'text-ui-danger'}`}>{msg.text}</p>}
         </div>
     );
 }
@@ -522,8 +522,8 @@ export default function LibraryPage() {
         <div className="flex flex-col gap-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                    <h2 className="font-display lg-shell-text text-3xl font-bold text-white">Activity Library</h2>
-                    <p className="lg-shell-text text-white/75 mt-1 text-sm">Your saved activities — relaunch them any time.</p>
+                    <h2 className="font-display ui-shell-text text-3xl font-bold text-ui-ink">Activity Library</h2>
+                    <p className="ui-shell-text text-ui-muted mt-1 text-sm">Your saved activities — relaunch them any time.</p>
                 </div>
                 <ImportActivities onDone={reloadLists} />
             </div>
@@ -531,12 +531,12 @@ export default function LibraryPage() {
             {/* Type filter — a dropdown of only the types this library actually holds (it used to be a row of
                 ~30 buttons for every type, which crowded the top of the page). */}
             <div className="flex items-center gap-2">
-                <label htmlFor="type-filter" className="text-white/40 text-xs">Type:</label>
+                <label htmlFor="type-filter" className="text-ui-faint text-xs">Type:</label>
                 <select
                     id="type-filter"
                     value={typeFilter}
                     onChange={e => setTypeFilter(e.target.value)}
-                    className="lg-chip text-white text-sm rounded-lg px-3 py-1.5 border cursor-pointer"
+                    className="ui-chip text-ui-ink text-sm rounded-lg px-3 py-1.5 border cursor-pointer"
                 >
                     <option value="all" className="text-black bg-white">{loading ? 'All types' : `All types (${activities.length})`}</option>
                     {TYPE_FILTERS.filter(f => f !== 'all' && typeCounts[f]).map(f => (
@@ -547,8 +547,8 @@ export default function LibraryPage() {
 
             {/* Trilha filter — only shown once at least one trilha activity has been saved */}
             {hasTrilhaActivities && (
-                <div className="flex flex-wrap gap-2 border-t border-white/10 pt-4">
-                    <span className="text-white/40 text-xs self-center mr-1">Trilha:</span>
+                <div className="flex flex-wrap gap-2 border-t border-ui-line pt-4">
+                    <span className="text-ui-faint text-xs self-center mr-1">Trilha:</span>
                     <button onClick={() => selectTrilha('all')} className={filterBtnCls(trilhaFilter === 'all')}>
                         All
                     </button>
@@ -577,8 +577,8 @@ export default function LibraryPage() {
 
             {/* Stage filter — for tagging a trilha's activities with their lesson-pack stage */}
             {trilhaFilter !== 'all' && trilhaFilter !== '__none__' && (
-                <div className="flex flex-wrap gap-2 border-t border-white/10 pt-4">
-                    <span className="text-white/40 text-xs self-center mr-1">Stage:</span>
+                <div className="flex flex-wrap gap-2 border-t border-ui-line pt-4">
+                    <span className="text-ui-faint text-xs self-center mr-1">Stage:</span>
                     <button onClick={() => setStageFilter('all')} className={filterBtnCls(stageFilter === 'all')}>
                         All
                     </button>
@@ -595,8 +595,8 @@ export default function LibraryPage() {
 
             {/* Folder filter — only shown if there are any folders */}
             {folders.length > 0 && (
-                <div className="flex flex-wrap gap-2 border-t border-white/10 pt-4">
-                    <span className="text-white/40 text-xs self-center mr-1">Folder:</span>
+                <div className="flex flex-wrap gap-2 border-t border-ui-line pt-4">
+                    <span className="text-ui-faint text-xs self-center mr-1">Folder:</span>
                     <button onClick={() => setFolderFilter('all')} className={filterBtnCls(folderFilter === 'all')}>
                         All
                     </button>
@@ -613,18 +613,18 @@ export default function LibraryPage() {
 
             {loading && (
                 <div className="flex justify-center py-12">
-                    <Spinner message="Loading activities…" color="text-white/70" textColor="text-white/55" />
+                    <Spinner message="Loading activities…" color="text-ui-muted" textColor="text-ui-faint" />
                 </div>
             )}
 
             {error && (
-                <div className="rounded-xl bg-red-500/15 border border-red-400/30 backdrop-blur-md px-4 py-3 text-sm text-red-300">
+                <div className="rounded-xl bg-ui-danger-bg border border-ui-danger-line backdrop-blur-md px-4 py-3 text-sm text-ui-danger">
                     {error}
                 </div>
             )}
 
             {!loading && !error && filtered.length === 0 && (
-                <div className="lg-shell-text text-center py-20 text-white/75">
+                <div className="ui-shell-text text-center py-20 text-ui-muted">
                     <p className="text-lg">No saved activities yet.</p>
                     <p className="text-sm mt-1">Generate an activity and click Save to add it here.</p>
                 </div>
@@ -634,7 +634,7 @@ export default function LibraryPage() {
                 {filtered.map(a => (
                     <div
                         key={a.id}
-                        className="lg-surface lg-surface-hover border rounded-2xl p-5 flex flex-col gap-3 transition-colors"
+                        className="ui-card ui-chip-hover border rounded-2xl p-5 flex flex-col gap-3 transition-colors"
                     >
                         <div className="flex items-start justify-between gap-2">
                             {renamingId === a.id
@@ -646,7 +646,7 @@ export default function LibraryPage() {
                                         setRenamingId(null);
                                     }}
                                   />
-                                : <h3 className="font-display text-xl font-bold text-white leading-snug min-w-0 break-words">{a.name}</h3>}
+                                : <h3 className="font-display text-xl font-bold text-ui-ink leading-snug min-w-0 break-words">{a.name}</h3>}
                             <span className={`text-xs font-medium px-2.5 py-1 rounded-full shrink-0 ${TYPE_COLORS[a.type]}`}>
                                 {TYPE_LABELS[a.type]}
                             </span>
@@ -655,17 +655,17 @@ export default function LibraryPage() {
                         {(a.trilha || a.book || a.lesson) && (
                             <div className="flex gap-2 flex-wrap">
                                 {a.trilha && (
-                                    <span className={`text-xs font-semibold text-white px-2.5 py-1 rounded-full ${TRILHAS[a.trilha]?.accent ?? 'bg-white/8'}`}>
+                                    <span className={`text-xs font-semibold text-ui-ink px-2.5 py-1 rounded-full ${TRILHAS[a.trilha]?.accent ?? 'bg-ui-well'}`}>
                                         {TRILHAS[a.trilha]?.label ?? a.trilha}{a.trilha_lesson ? ` · L${String(a.trilha_lesson).padStart(2, '0')}${a.trilha_part ?? ''}` : ''}
                                     </span>
                                 )}
                                 {a.book && (
-                                    <span className="text-xs bg-white/8 text-white/90 px-2.5 py-1 rounded-full border border-white/10">
+                                    <span className="text-xs bg-ui-well text-ui-ink px-2.5 py-1 rounded-full border border-ui-line">
                                         {a.book}
                                     </span>
                                 )}
                                 {a.lesson && (
-                                    <span className="text-xs bg-white/8 text-white/90 px-2.5 py-1 rounded-full border border-white/10">
+                                    <span className="text-xs bg-ui-well text-ui-ink px-2.5 py-1 rounded-full border border-ui-line">
                                         {a.lesson}
                                     </span>
                                 )}
@@ -684,14 +684,14 @@ export default function LibraryPage() {
                         )}
 
                         {a.folder && (
-                            <p className="text-xs text-white/80">📁 {a.folder}</p>
+                            <p className="text-xs text-ui-muted">📁 {a.folder}</p>
                         )}
 
                         {a.built_by && (
-                            <p className="text-xs text-white/60">👤 Built by {a.built_by}</p>
+                            <p className="text-xs text-ui-muted">👤 Built by {a.built_by}</p>
                         )}
 
-                        <p className="text-xs text-white/70 mt-auto">
+                        <p className="text-xs text-ui-muted mt-auto">
                             {new Date(a.created_at).toLocaleDateString('en-GB', {
                                 day: 'numeric', month: 'short', year: 'numeric',
                             })}
@@ -706,13 +706,13 @@ export default function LibraryPage() {
                             </button>
                             <button
                                 onClick={() => setRenamingId(id => (id === a.id ? null : a.id))}
-                                className="bg-white/8 hover:bg-white/15 text-white/80 hover:text-white text-sm px-3 py-2.5 rounded-xl transition-colors cursor-pointer border border-white/12"
+                                className="bg-ui-well hover:bg-ui-well text-ui-muted hover:text-ui-ink text-sm px-3 py-2.5 rounded-xl transition-colors cursor-pointer border border-ui-line"
                             >
                                 Rename
                             </button>
                             <button
                                 onClick={() => handleDelete(a.id)}
-                                className="bg-white/8 hover:bg-red-500 text-white/60 hover:text-white text-sm px-3 py-2.5 rounded-xl transition-colors cursor-pointer border border-white/12"
+                                className="bg-ui-well hover:bg-red-600 text-ui-muted hover:text-white text-sm px-3 py-2.5 rounded-xl transition-colors cursor-pointer border border-ui-line"
                             >
                                 Delete
                             </button>

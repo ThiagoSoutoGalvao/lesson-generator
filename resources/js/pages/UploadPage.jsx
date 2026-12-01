@@ -739,8 +739,8 @@ export default function UploadPage() {
 
     // Working on a lesson (a pack's "+ Add", or the last save): say which, and turn light for an Aurora Business course.
     const [session, setSession] = useState(() => getLessonSession());
-    const L = isLightCourse(session?.trilha);
-    useLightUi(L, toneOf(session?.trilha));
+    const L = useIsLightUi();   // the whole teacher app is light (2026-12-01)
+    useLightUi(isLightCourse(session?.trilha), toneOf(session?.trilha));
 
     if (practiceTab) return <Navigate to="/practice" state={{ tab: practiceTab }} replace />;
 

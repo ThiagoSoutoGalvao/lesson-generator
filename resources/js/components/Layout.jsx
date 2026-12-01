@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import DisplayControls from '@/components/DisplayControls';
-import { useIsLightUi } from '@/lib/uiTheme';
+import { useIsLightUi, useLightUi, BASE_TONE } from '@/lib/uiTheme';
 
 const NAV_LINKS = [
     { to: '/upload',   label: 'Materials' },
@@ -20,6 +20,7 @@ const AURORA_GRADIENT = 'linear-gradient(150deg, #1A0F3D 0%, #2A1560 32%, #5A1B7
 // header with the dark logo, no gradient, veil or watermark.
 export default function Layout({ children }) {
     const location = useLocation();
+    useLightUi(true, BASE_TONE);   // the whole teacher app is light (2026-12-01); a course page adds its own tone
     const light    = useIsLightUi();
     const bgStyle  = light
         ? { background: 'linear-gradient(180deg, var(--wash) 0px, var(--paper) 340px) var(--paper)' } // warm paper + pink wash (2026-11-28, "B")

@@ -305,9 +305,9 @@ export default function GeneratePage() {
     // Starts from the trilha's level while adding to a lesson (Lights → A1), else B1.
     const [level, setLevel] = useState(() => TRILHA_LEVEL[getLessonSession()?.trilha] ?? DEFAULT_LEVEL);
     // Working on an Aurora Business lesson → the form and the activity it makes are drawn in the light theme.
-    const L = isLightCourse(lessonSession?.trilha);
+    const L = useIsLightUi();   // the whole teacher app is light (2026-12-01)
     const B = isBusinessCourse(lessonSession?.trilha);   // group wording + light-only formats
-    useLightUi(L, toneOf(lessonSession?.trilha));
+    useLightUi(isLightCourse(lessonSession?.trilha), toneOf(lessonSession?.trilha));
     const lab  = L ? LF.label : 'text-sm font-medium text-white/80';
     const hint = L ? LF.hint : 'text-white/40 font-normal ml-1';
     const ringPick = on => on
@@ -386,7 +386,7 @@ export default function GeneratePage() {
 
     function pickTemplate(t) {
         setTemplateId(t.id);
-        setPrompt(L && t.groupPrompt ? t.groupPrompt
+        setPrompt(B && t.groupPrompt ? t.groupPrompt
             : t.beginnerPrompt && ['A1', 'A2'].includes(level) ? t.beginnerPrompt
             : t.defaultPrompt);
     }
@@ -490,7 +490,7 @@ export default function GeneratePage() {
                 <form onSubmit={handleSubmit} className="flex flex-col gap-6">
 
                     {/* Optional exam filter — skips the goal step (not on business courses: no exam prep there) */}
-                    <div className={`${L ? 'hidden' : 'flex'} flex-col gap-2`}>
+                    <div className={`${B ? 'hidden' : 'flex'} flex-col gap-2`}>
                         <span className={lab}>
                             Preparing a student for an exam? <span className={hint}>— optional, skips straight to matching formats</span>
                         </span>

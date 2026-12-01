@@ -10,12 +10,17 @@ import { TRILHAS } from '@/lib/trilhas';
 // (TRILHAS[t].tone → <html data-tone="…">, colours in app.css). Business keeps coral (no tone). Business-only
 // behaviour (group wording, taught marker, magazine extras, light-only formats) asks isBusinessCourse instead.
 
+// 2026-12-01: the whole teacher app is light — Layout holds the theme with the neutral BASE tone, and a course page
+// on top of it wins with its own tone (null = Business coral), whatever order the effects run in.
+export const BASE_TONE = 'aurora';
+
 let holders = 0;
-const tones = [];   // the tone of each mounted holder; the last one wins
+const tones = [];   // the tone of each mounted holder; the last course tone wins, BASE only when there is none
 const listeners = new Set();
 const apply = () => {
     const on = holders > 0;
-    const tone = on ? tones[tones.length - 1] : null;
+    const course = tones.filter(t => t !== BASE_TONE);
+    const tone = !on ? null : course.length ? course[course.length - 1] : BASE_TONE;
     if (on) document.documentElement.dataset.ui = 'light';
     else delete document.documentElement.dataset.ui;
     if (tone) document.documentElement.dataset.tone = tone;

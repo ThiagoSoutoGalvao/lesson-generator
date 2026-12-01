@@ -12,7 +12,7 @@ import { A2_PARTS } from '@/lib/cambridgeLevels';
 function PronunciationLauncher() {
     const navigate = useNavigate();
 
-    const drillButtonCls = 'py-6 px-4 rounded-2xl lg-surface lg-surface-hover border text-white text-base font-semibold transition-all cursor-pointer hover:scale-[1.02]';
+    const drillButtonCls = 'py-6 px-4 rounded-2xl ui-card ui-chip-hover border text-ui-ink text-base font-semibold transition-all cursor-pointer hover:scale-[1.02]';
 
     return (
         <div className="flex flex-col gap-4">
@@ -52,12 +52,12 @@ function PronunciationLauncher() {
 function DetPracticeLauncher() {
     const navigate = useNavigate();
 
-    const drillButtonCls = 'py-6 px-4 rounded-2xl lg-surface lg-surface-hover border text-white text-base font-semibold transition-all cursor-pointer hover:scale-[1.02]';
+    const drillButtonCls = 'py-6 px-4 rounded-2xl ui-card ui-chip-hover border text-ui-ink text-base font-semibold transition-all cursor-pointer hover:scale-[1.02]';
 
     return (
         <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-4">
-                <p className="lg-shell-text text-white/75 text-xs font-medium">
+                <p className="ui-shell-text text-ui-muted text-xs font-medium">
                     DET-format reading and vocabulary practice — no scoring, teacher-controlled pace.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -77,7 +77,7 @@ function DetPracticeLauncher() {
             </div>
 
             <div className="flex flex-col gap-4">
-                <p className="lg-shell-text text-white/75 text-xs font-medium">
+                <p className="ui-shell-text text-ui-muted text-xs font-medium">
                     Speaking practice — no timer, no recording, you run it live — plus a quick vocabulary check-in.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -104,13 +104,13 @@ function DetPracticeLauncher() {
 function CambridgePracticeLauncher() {
     const navigate = useNavigate();
 
-    const drillButtonCls = 'py-6 px-4 rounded-2xl lg-surface lg-surface-hover border text-white text-base font-semibold transition-all cursor-pointer hover:scale-[1.02]';
+    const drillButtonCls = 'py-6 px-4 rounded-2xl ui-card ui-chip-hover border text-ui-ink text-base font-semibold transition-all cursor-pointer hover:scale-[1.02]';
 
     return (
         <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-4">
-                <p className="font-display lg-shell-text text-white text-2xl font-bold">A2 easy start</p>
-                <p className="lg-shell-text text-white/75 text-xs font-medium -mt-2">
+                <p className="font-display ui-shell-text text-ui-ink text-2xl font-bold">A2 easy start</p>
+                <p className="ui-shell-text text-ui-muted text-xs font-medium -mt-2">
                     The same Reading &amp; Use of English task styles, written at A2: short texts, everyday topics. Original content; no official score, no recording.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -123,12 +123,12 @@ function CambridgePracticeLauncher() {
             </div>
 
             <div className="flex flex-col gap-4">
-                <p className="font-display lg-shell-text text-white text-2xl font-bold">B2 First</p>
-                <p className="lg-shell-text text-white/75 text-xs font-medium -mt-2">
+                <p className="font-display ui-shell-text text-ui-ink text-2xl font-bold">B2 First</p>
+                <p className="ui-shell-text text-ui-muted text-xs font-medium -mt-2">
                     Cambridge-style practice. Original content, not real exam material; no official score, no recording.
                 </p>
 
-                <p className="lg-shell-text text-white/75 text-xs font-semibold uppercase tracking-wide mt-2">Reading &amp; Use of English</p>
+                <p className="ui-shell-text text-ui-muted text-xs font-semibold uppercase tracking-wide mt-2">Reading &amp; Use of English</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <button onClick={() => navigate('/cambridge/practice/word-formation')} className={drillButtonCls}>
                         Word Formation
@@ -153,7 +153,7 @@ function CambridgePracticeLauncher() {
                     </button>
                 </div>
 
-                <p className="lg-shell-text text-white/75 text-xs font-semibold uppercase tracking-wide mt-2">Writing — Essay / Genre Choice: prompts to write on paper; Exam mode: timed, typed in the app, handed in to the teacher (Students page)</p>
+                <p className="ui-shell-text text-ui-muted text-xs font-semibold uppercase tracking-wide mt-2">Writing — Essay / Genre Choice: prompts to write on paper; Exam mode: timed, typed in the app, handed in to the teacher (Students page)</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <button onClick={() => navigate('/cambridge/practice/writing-exam')} className={drillButtonCls}>
                         Exam mode — 80 minutes
@@ -166,7 +166,7 @@ function CambridgePracticeLauncher() {
                     </button>
                 </div>
 
-                <p className="lg-shell-text text-white/75 text-xs font-semibold uppercase tracking-wide mt-2">Speaking — no timer, no recording, you run it live</p>
+                <p className="ui-shell-text text-ui-muted text-xs font-semibold uppercase tracking-wide mt-2">Speaking — no timer, no recording, you run it live</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <button onClick={() => navigate('/cambridge/practice/interview')} className={drillButtonCls}>
                         Interview
@@ -183,9 +183,9 @@ function CambridgePracticeLauncher() {
                 </div>
             </div>
 
-            <div className="flex flex-col gap-4 border-t border-white/10 pt-6">
-                <p className="font-display lg-shell-text text-white text-2xl font-bold">C1 Advanced</p>
-                <p className="lg-shell-text text-white/75 text-xs font-medium -mt-2">
+            <div className="flex flex-col gap-4 border-t border-ui-line pt-6">
+                <p className="font-display ui-shell-text text-ui-ink text-2xl font-bold">C1 Advanced</p>
+                <p className="ui-shell-text text-ui-muted text-xs font-medium -mt-2">
                     Harder, C1-level practice — currently just one part while B2 First is being validated with real students.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -204,16 +204,16 @@ export default function PracticeHubPage() {
     const location = useLocation();
     const [tab, setTab] = useState(location.state?.tab ?? 'pronunciation');
     const tabs = [
-        { id: 'pronunciation', label: '🔊 Pronunciation', active: 'bg-teal-500/30 border-teal-400/60 text-teal-100' },
-        { id: 'det',           label: '🎯 DET Practice',  active: 'bg-amber-500/30 border-amber-400/60 text-amber-100' },
-        { id: 'cambridge',     label: '🎓 Cambridge',     active: 'bg-rose-500/30 border-rose-400/60 text-rose-100' },
+        { id: 'pronunciation', label: '🔊 Pronunciation', active: 'bg-teal-50 border-teal-600 text-teal-800' },
+        { id: 'det',           label: '🎯 DET Practice',  active: 'bg-amber-50 border-amber-600 text-amber-800' },
+        { id: 'cambridge',     label: '🎓 Cambridge',     active: 'bg-rose-50 border-rose-600 text-rose-800' },
     ];
 
     return (
         <div className="max-w-2xl mx-auto mt-4 flex flex-col gap-6">
             <div>
-                <h2 className="font-display lg-shell-text text-3xl font-bold text-white">Practice</h2>
-                <p className="lg-shell-text text-white/70 mt-1 text-sm">Ready-made practice: pronunciation drills and DET- and Cambridge-style exam tasks. Students see the same under their Practice tab.</p>
+                <h2 className="font-display ui-shell-text text-3xl font-bold text-ui-ink">Practice</h2>
+                <p className="ui-shell-text text-ui-muted mt-1 text-sm">Ready-made practice: pronunciation drills and DET- and Cambridge-style exam tasks. Students see the same under their Practice tab.</p>
             </div>
             <div className="flex flex-wrap gap-2">
                 {tabs.map(t => (
@@ -222,7 +222,7 @@ export default function PracticeHubPage() {
                         onClick={() => setTab(t.id)}
                         aria-pressed={tab === t.id}
                         className={`px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all cursor-pointer whitespace-nowrap ${
-                            tab === t.id ? t.active : 'lg-chip lg-chip-hover text-white/60 hover:text-white/90'
+                            tab === t.id ? t.active : 'ui-chip ui-chip-hover text-ui-muted hover:text-ui-ink'
                         }`}
                     >
                         {t.label}

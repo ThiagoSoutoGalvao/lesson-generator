@@ -634,6 +634,13 @@ body.tf-active main .text-xs:not(.fixed.inset-0 *) {
     --glow-a: #FBE1E9; --glow-b: #F8E3F0; --glow-c: #EEE6F8; --glow-line: #EFC6D4; --glow-sel: #E4A9BF;
     --paper: #F7F5FA; --wash: #F6EAF2; --line-warm: #E6E0EE; --well-warm: #F3F0F7;
 }
+/* Aurora (2026-12-01): the whole teacher app is light; a page that belongs to no course uses this neutral plum
+   (mockup Option 1). A course page switches to its own tone. */
+:root[data-ui="light"][data-tone="aurora"] {
+    --tone: #9B1F7E; --tone-hover: #831A6B; --tone-ink: #7A1663; --tone-soft: #F6E3F2; --tone-2: #5A1B73;
+    --glow-a: #F6E3F2; --glow-b: #FBE6EC; --glow-c: #FDE9DF; --glow-line: #EBCFE3; --glow-sel: #E7A9C9;
+    --paper: #F7F5FA; --wash: #F6EAF2; --line-warm: #E6E0EE; --well-warm: #F3F0F7;
+}
 /* Lights (2026-12-01): blue accent, a cool blue-lilac glow. */
 :root[data-ui="light"][data-tone="lights"] {
     --tone: #1D6AA8; --tone-hover: #175A8F; --tone-ink: #15507F; --tone-soft: #E2EEF8; --tone-2: #5B4BB0;

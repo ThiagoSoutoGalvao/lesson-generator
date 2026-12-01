@@ -6,7 +6,7 @@ import { relativeTime } from '@/lib/time';
 import { activityMeta } from '@/student/lib/activityMeta';
 import { IS_LOCAL } from '@/components/EnvBadge';
 
-const inputCls = 'w-full bg-white/8 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-[#fc6840]';
+const inputCls = 'w-full bg-ui-well border border-ui-line rounded-xl px-3.5 py-2.5 text-sm text-ui-ink placeholder-ui-faint focus:outline-none focus:ring-2 focus:ring-[#fc6840]';
 
 // Same edge-stripping the server applies (App\Support\Credentials): whitespace, Unicode spaces
 // and zero-width characters — so the hand-over card shows the password that was really saved.
@@ -52,7 +52,7 @@ function PasswordField({ value, onChange, placeholder, autoFocus }) {
                 onClick={() => setShown(s => !s)}
                 aria-label={shown ? 'Hide password' : 'Show password'}
                 title={shown ? 'Hide password' : 'Show password'}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/45 hover:text-white transition-colors cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ui-faint hover:text-ui-ink transition-colors cursor-pointer"
             >
                 <EyeIcon off={shown} />
             </button>
@@ -77,13 +77,13 @@ function CopyRow({ label, value, mono }) {
 
     return (
         <>
-            <dt className="text-white/50 self-center">{label}</dt>
+            <dt className="text-ui-faint self-center">{label}</dt>
             <dd className="flex items-center gap-2 min-w-0">
                 <span className={`min-w-0 break-all ${mono ? 'font-mono' : ''}`}>{value}</span>
                 <button
                     type="button"
                     onClick={copy}
-                    className="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-md border border-white/15 text-white/60 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                    className="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-md border border-ui-line text-ui-muted hover:text-ui-ink hover:bg-ui-well transition-colors cursor-pointer"
                 >
                     {copied ? 'Copied ✓' : 'Copy'}
                 </button>
@@ -104,24 +104,24 @@ function Handover({ info, onClose }) {
     }
 
     return (
-        <div className="rounded-2xl border border-[#3ecf8e]/40 bg-[#3ecf8e]/10 p-4 flex flex-col gap-2">
-            <p className="text-[#5be0a4] text-sm font-display font-semibold">{info.heading}</p>
-            <dl className="text-sm text-white/90 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5">
+        <div className="rounded-2xl border border-ui-good-line bg-ui-good-bg p-4 flex flex-col gap-2">
+            <p className="text-ui-good text-sm font-display font-semibold">{info.heading}</p>
+            <dl className="text-sm text-ui-ink grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5">
                 <CopyRow label="Login" value={loginUrl} />
                 <CopyRow label="Email" value={info.email} />
                 <CopyRow label="Password" value={info.password} mono />
             </dl>
             {IS_LOCAL && (
-                <p className="text-[#f5b400] text-xs font-semibold">
+                <p className="text-ui-warn text-xs font-semibold">
                     ⚠ You are on your LOCAL test site. This account does not exist on the live site — a student can't use it. Create it on the Railway address instead.
                 </p>
             )}
-            <p className="text-white/45 text-xs">This is exactly what was saved — no spaces before or after. It won't be shown again.</p>
+            <p className="text-ui-faint text-xs">This is exactly what was saved — no spaces before or after. It won't be shown again.</p>
             <div className="flex gap-2">
                 <button onClick={copy} className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] text-white transition-colors cursor-pointer">
                     {copied ? 'Copied ✓' : 'Copy details'}
                 </button>
-                <button onClick={onClose} className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-white/15 text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
+                <button onClick={onClose} className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-ui-line text-ui-muted hover:text-ui-ink hover:bg-ui-well transition-colors cursor-pointer">
                     Done
                 </button>
             </div>
@@ -162,22 +162,22 @@ function NewStudentForm({ onCreated }) {
 
     return (
         <div className="flex flex-col gap-3">
-            <form onSubmit={submit} className="lg-surface border rounded-2xl p-5 flex flex-col gap-3">
-                <h3 className="font-display text-white font-bold text-sm">New student</h3>
-                {placementId && <p className="text-[#ffb59a] text-xs" data-testid="from-placement">From the placement test: check the name, add their email and a password.</p>}
+            <form onSubmit={submit} className="ui-card border rounded-2xl p-5 flex flex-col gap-3">
+                <h3 className="font-display text-ui-ink font-bold text-sm">New student</h3>
+                {placementId && <p className="text-ui-accent text-xs" data-testid="from-placement">From the placement test: check the name, add their email and a password.</p>}
                 <div className="grid sm:grid-cols-2 gap-3">
                     <input className={inputCls} placeholder="Full name" value={name} onChange={e => setName(e.target.value)} required />
                     <input className={inputCls} type="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} required {...plainText} />
                     <select className={`${inputCls} cursor-pointer`} value={trilha} onChange={e => setTrilha(e.target.value)}>
-                        {TRILHA_NAMES.map(t => <option key={t} value={t} className="bg-[#1c1540]">{TRILHAS[t].label}</option>)}
+                        {TRILHA_NAMES.map(t => <option key={t} value={t} className="bg-white text-[#271D62]">{TRILHAS[t].label}</option>)}
                     </select>
                     <PasswordField placeholder="Password (min 8 chars)" value={password} onChange={e => setPassword(e.target.value)} />
                 </div>
-                {err && <p className="text-red-300 text-xs">{err}</p>}
+                {err && <p className="text-ui-danger text-xs">{err}</p>}
                 <button disabled={busy} className="self-start bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:opacity-40 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors cursor-pointer">
                     {busy ? 'Creating…' : 'Create student'}
                 </button>
-                <p className="text-white/40 text-xs">You set the password and hand it over. The student logs in at the same page you do.</p>
+                <p className="text-ui-faint text-xs">You set the password and hand it over. The student logs in at the same page you do.</p>
             </form>
             {handover && <Handover info={handover} onClose={() => setHandover(null)} />}
         </div>
@@ -187,7 +187,7 @@ function NewStudentForm({ onCreated }) {
 function ProgressScoreBadge({ item }) {
     const hasScore = item.score != null && item.max_score;
     return (
-        <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#3ecf8e]/15 text-[#5be0a4] px-2 py-0.5 text-[11px] font-display font-bold">
+        <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-ui-good-bg text-ui-good px-2 py-0.5 text-[11px] font-display font-bold">
             <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2"><path d="M5 13l4 4L19 7" /></svg>
             {hasScore && `${item.score}/${item.max_score}`}
         </span>
@@ -208,8 +208,8 @@ function StudentProgressPanel({ studentId }) {
         return () => { alive = false; };
     }, [studentId]);
 
-    if (error) return <p className="text-red-300 text-xs px-1">{error}</p>;
-    if (!data) return <p className="text-white/40 text-xs px-1">Loading…</p>;
+    if (error) return <p className="text-ui-danger text-xs px-1">{error}</p>;
+    if (!data) return <p className="text-ui-faint text-xs px-1">Loading…</p>;
 
     const pct = data.activities_total > 0 ? Math.round((data.activities_done / data.activities_total) * 100) : 0;
 
@@ -226,18 +226,18 @@ function StudentProgressPanel({ studentId }) {
     return (
         <div className="flex flex-col gap-4">
             {allLessonsDone && (
-                <p className="text-sm font-display font-semibold text-[#fc6840]">
+                <p className="text-sm font-display font-semibold text-ui-accent">
                     🎉 Every lesson complete — consider moving them to the next trilha (dropdown above).
                 </p>
             )}
             <div className="flex items-center gap-4">
-                <p className="font-display font-bold text-white text-lg shrink-0">
-                    {data.activities_done}<span className="text-white/40 text-sm">/{data.activities_total} done</span>
+                <p className="font-display font-bold text-ui-ink text-lg shrink-0">
+                    {data.activities_done}<span className="text-ui-faint text-sm">/{data.activities_total} done</span>
                 </p>
-                <div className="h-1.5 flex-1 bg-white/10 rounded-full overflow-hidden">
+                <div className="h-1.5 flex-1 bg-ui-well rounded-full overflow-hidden">
                     <div className="h-full bg-[color:var(--tone)] rounded-full" style={{ width: `${pct}%` }} />
                 </div>
-                <p className="text-white/50 text-xs shrink-0">{pct}%</p>
+                <p className="text-ui-faint text-xs shrink-0">{pct}%</p>
             </div>
 
             {data.lessons.length > 0 && (
@@ -247,7 +247,7 @@ function StudentProgressPanel({ studentId }) {
                             key={l.lesson}
                             title={`Lesson ${l.lesson}: ${l.done}/${l.total}`}
                             className={`text-[11px] font-display font-bold rounded-lg px-2 py-1 ${
-                                l.done === l.total ? 'bg-[#3ecf8e]/15 text-[#5be0a4]' : 'bg-white/8 text-white/60'
+                                l.done === l.total ? 'bg-ui-good-bg text-ui-good' : 'bg-ui-well text-ui-muted'
                             }`}
                         >
                             L{l.lesson} · {l.done}/{l.total}
@@ -257,16 +257,16 @@ function StudentProgressPanel({ studentId }) {
             )}
 
             {data.recent.length === 0 ? (
-                <p className="text-white/40 text-xs">No activities completed yet.</p>
+                <p className="text-ui-faint text-xs">No activities completed yet.</p>
             ) : (
                 <div className="flex flex-col gap-1.5">
                     {data.recent.slice(0, 8).map(item => {
                         const meta = activityMeta(item.type);
                         return (
-                            <div key={item.id} className="flex items-center gap-2.5 bg-white/5 rounded-xl px-3 py-2">
+                            <div key={item.id} className="flex items-center gap-2.5 bg-ui-well rounded-xl px-3 py-2">
                                 <span className="shrink-0 text-sm">{meta.icon}</span>
-                                <span className="flex-1 min-w-0 text-white/85 text-xs truncate">{item.name}</span>
-                                <span className="text-white/35 text-[11px] shrink-0">{relativeTime(item.completed_at)}</span>
+                                <span className="flex-1 min-w-0 text-ui-ink text-xs truncate">{item.name}</span>
+                                <span className="text-ui-faint text-[11px] shrink-0">{relativeTime(item.completed_at)}</span>
                                 <ProgressScoreBadge item={item} />
                             </div>
                         );
@@ -276,19 +276,19 @@ function StudentProgressPanel({ studentId }) {
 
             {data.speaking?.length > 0 && (
                 <div className="flex flex-col gap-1.5" aria-label="Speaking in class">
-                    <p className="font-display font-semibold text-[11px] tracking-wide uppercase text-white/40 mt-1">Speaking in class — “Use it!” ticks</p>
+                    <p className="font-display font-semibold text-[11px] tracking-wide uppercase text-ui-faint mt-1">Speaking in class — “Use it!” ticks</p>
                     {data.speaking.slice(0, 8).map(item => {
                         const meta = activityMeta(item.type);
                         const used = item.targets.filter(t => t.used).map(t => t.label);
                         return (
-                            <div key={item.id} className="flex items-start gap-2.5 bg-white/5 rounded-xl px-3 py-2">
+                            <div key={item.id} className="flex items-start gap-2.5 bg-ui-well rounded-xl px-3 py-2">
                                 <span className="shrink-0 text-sm">{meta.icon}</span>
                                 <span className="flex-1 min-w-0">
-                                    <span className="block text-white/85 text-xs truncate">{item.name}</span>
-                                    {used.length > 0 && <span className="block text-[#5be0a4] text-[11px] mt-0.5">✓ {used.join(' · ')}</span>}
+                                    <span className="block text-ui-ink text-xs truncate">{item.name}</span>
+                                    {used.length > 0 && <span className="block text-ui-good text-[11px] mt-0.5">✓ {used.join(' · ')}</span>}
                                 </span>
-                                <span className="text-white/35 text-[11px] shrink-0">{relativeTime(item.completed_at)}</span>
-                                <span className="text-[11px] font-display font-bold rounded-lg px-2 py-0.5 shrink-0 bg-[#3ecf8e]/15 text-[#5be0a4]">{item.used}/{item.total} used</span>
+                                <span className="text-ui-faint text-[11px] shrink-0">{relativeTime(item.completed_at)}</span>
+                                <span className="text-[11px] font-display font-bold rounded-lg px-2 py-0.5 shrink-0 bg-ui-good-bg text-ui-good">{item.used}/{item.total} used</span>
                             </div>
                         );
                     })}
@@ -368,25 +368,25 @@ function HomeworkPanel({ studentId }) {
                 <select
                     value={activityId}
                     onChange={e => setActivityId(e.target.value)}
-                    className="flex-1 min-w-0 bg-white/8 border border-white/15 text-white text-xs rounded-lg px-2.5 py-2 cursor-pointer"
+                    className="flex-1 min-w-0 bg-ui-well border border-ui-line text-ui-ink text-xs rounded-lg px-2.5 py-2 cursor-pointer"
                 >
-                    <option value="" className="bg-[#1c1540]">
+                    <option value="" className="bg-white text-[#271D62]">
                         {library === null ? 'Loading your library…' : 'Choose an activity to assign…'}
                     </option>
                     {grouped.map(g => g.folder
                         ? (
-                            <optgroup key={g.folder} label={`📁 ${g.folder}`} className="bg-[#1c1540] text-white/70">
-                                {g.items.map(a => <option key={a.id} value={a.id} className="bg-[#1c1540]">{a.name}</option>)}
+                            <optgroup key={g.folder} label={`📁 ${g.folder}`} className="bg-white text-[#271D62] text-ui-muted">
+                                {g.items.map(a => <option key={a.id} value={a.id} className="bg-white text-[#271D62]">{a.name}</option>)}
                             </optgroup>
                         )
-                        : g.items.map(a => <option key={a.id} value={a.id} className="bg-[#1c1540]">{a.name}</option>))}
+                        : g.items.map(a => <option key={a.id} value={a.id} className="bg-white text-[#271D62]">{a.name}</option>))}
                 </select>
                 <input
                     value={note}
                     onChange={e => setNote(e.target.value)}
                     placeholder="Note (optional)"
                     maxLength={255}
-                    className="sm:w-40 bg-white/8 border border-white/15 text-white text-xs rounded-lg px-2.5 py-2 placeholder-white/35"
+                    className="sm:w-40 bg-ui-well border border-ui-line text-ui-ink text-xs rounded-lg px-2.5 py-2 placeholder-ui-faint"
                 />
                 <button
                     disabled={busy || !activityId}
@@ -395,30 +395,30 @@ function HomeworkPanel({ studentId }) {
                     Assign
                 </button>
             </form>
-            {assignErr && <p className="text-red-300 text-xs">{assignErr}</p>}
+            {assignErr && <p className="text-ui-danger text-xs">{assignErr}</p>}
 
-            {error && <p className="text-red-300 text-xs px-1">{error}</p>}
-            {!error && homework === null && <p className="text-white/40 text-xs px-1">Loading…</p>}
-            {homework?.length === 0 && <p className="text-white/40 text-xs">Nothing assigned yet.</p>}
+            {error && <p className="text-ui-danger text-xs px-1">{error}</p>}
+            {!error && homework === null && <p className="text-ui-faint text-xs px-1">Loading…</p>}
+            {homework?.length === 0 && <p className="text-ui-faint text-xs">Nothing assigned yet.</p>}
             {homework?.length > 0 && (
                 <div className="flex flex-col gap-1.5">
                     {homework.map(item => {
                         const meta = activityMeta(item.type);
                         return (
-                            <div key={item.id} className="flex items-center gap-2.5 bg-white/5 rounded-xl px-3 py-2">
+                            <div key={item.id} className="flex items-center gap-2.5 bg-ui-well rounded-xl px-3 py-2">
                                 <span className="shrink-0 text-sm">{meta.icon}</span>
                                 <span className="flex-1 min-w-0">
-                                    <span className="block text-white/85 text-xs truncate">{item.name}</span>
-                                    {item.note && <span className="block text-white/40 text-[11px] truncate mt-0.5">{item.note}</span>}
+                                    <span className="block text-ui-ink text-xs truncate">{item.name}</span>
+                                    {item.note && <span className="block text-ui-faint text-[11px] truncate mt-0.5">{item.note}</span>}
                                 </span>
                                 <span className={`shrink-0 text-[11px] font-display font-bold rounded-full px-2 py-0.5 ${
-                                    item.done ? 'bg-[#3ecf8e]/15 text-[#5be0a4]' : 'bg-white/8 text-white/50'
+                                    item.done ? 'bg-ui-good-bg text-ui-good' : 'bg-ui-well text-ui-faint'
                                 }`}>
                                     {item.done ? 'Done' : 'Not done'}
                                 </span>
                                 <button
                                     onClick={() => unassign(item.id)}
-                                    className="shrink-0 text-white/30 hover:text-red-300 text-xs transition-colors cursor-pointer"
+                                    className="shrink-0 text-ui-faint hover:text-ui-danger text-xs transition-colors cursor-pointer"
                                     title="Unassign"
                                 >
                                     ✕
@@ -446,18 +446,18 @@ function WritingPanel({ studentId }) {
         return () => { alive = false; };
     }, [studentId]);
     const mins = s => (s == null ? '' : `${Math.floor(s / 60)} min`);
-    if (error) return <p className="text-white/50 text-sm">{error}</p>;
-    if (!items) return <p className="text-white/40 text-sm">Loading…</p>;
-    if (items.length === 0) return <p className="text-white/40 text-sm">Nothing handed in yet. Practice → Cambridge → Writing → Exam mode.</p>;
+    if (error) return <p className="text-ui-faint text-sm">{error}</p>;
+    if (!items) return <p className="text-ui-faint text-sm">Loading…</p>;
+    if (items.length === 0) return <p className="text-ui-faint text-sm">Nothing handed in yet. Practice → Cambridge → Writing → Exam mode.</p>;
     return (
         <ul className="flex flex-col gap-2" data-testid="writing-list">
             {items.map(w => (
-                <li key={w.id} className="rounded-xl bg-black/20 border border-white/10">
-                    <button type="button" onClick={() => setOpen(open === w.id ? null : w.id)} className="w-full text-left px-3 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white cursor-pointer">
+                <li key={w.id} className="rounded-xl bg-ui-well border border-ui-line">
+                    <button type="button" onClick={() => setOpen(open === w.id ? null : w.id)} className="w-full text-left px-3 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ui-ink cursor-pointer">
                         <span className="font-semibold">{new Date(w.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span>
-                        <span className="text-white/60">{w.parts.map(p => `${p.genre} ${p.words}w`).join(' · ')}</span>
-                        <span className="text-white/40">{mins(w.seconds_used)}{w.timed_out ? ' · time ran out' : ''}</span>
-                        <span className="ml-auto text-white/50">{open === w.id ? 'Hide' : 'Read'}</span>
+                        <span className="text-ui-muted">{w.parts.map(p => `${p.genre} ${p.words}w`).join(' · ')}</span>
+                        <span className="text-ui-faint">{mins(w.seconds_used)}{w.timed_out ? ' · time ran out' : ''}</span>
+                        <span className="ml-auto text-ui-faint">{open === w.id ? 'Hide' : 'Read'}</span>
                     </button>
                     {open === w.id && (
                         <div className="px-3 pb-3 flex flex-col gap-3">
@@ -520,70 +520,70 @@ function StudentRow({ s, onChange, onRemoved }) {
     }
 
     return (
-        <div className={`lg-surface border rounded-2xl overflow-hidden ${s.is_active ? '' : 'opacity-55'}`}>
+        <div className={`ui-card border rounded-2xl overflow-hidden ${s.is_active ? '' : 'opacity-55'}`}>
             <div className="p-4 flex flex-wrap items-center gap-3">
                 {/* Its own full-width line: with five buttons on the row a flex-1 name shrank to a couple of letters. */}
                 <div className="min-w-0 basis-full">
-                    <p className="font-display font-semibold text-white text-sm break-words">{s.name}</p>
+                    <p className="font-display font-semibold text-ui-ink text-sm break-words">{s.name}</p>
                     {/* wraps instead of "…": the email is exactly what the student has to type, so show all of it */}
-                    <p className="text-white/50 text-xs break-all">{s.email}</p>
+                    <p className="text-ui-faint text-xs break-all">{s.email}</p>
                 </div>
                 <select
                     value={s.trilha}
                     disabled={busy}
                     onChange={e => patch({ trilha: e.target.value })}
-                    className="bg-white/8 border border-white/15 text-white text-xs rounded-lg px-2 py-1.5 cursor-pointer"
+                    className="bg-ui-well border border-ui-line text-ui-ink text-xs rounded-lg px-2 py-1.5 cursor-pointer"
                 >
-                    {TRILHA_NAMES.map(t => <option key={t} value={t} className="bg-[#1c1540]">{TRILHAS[t].label}</option>)}
+                    {TRILHA_NAMES.map(t => <option key={t} value={t} className="bg-white text-[#271D62]">{TRILHAS[t].label}</option>)}
                 </select>
                 {/* Aurora Business: the student app opens lessons up to this one (normally moved with "Mark 4B as
                     taught" on the lesson page; set here to fix one student or go back). */}
                 {TRILHAS[s.trilha]?.program === 'business' && (
-                    <label className="flex items-center gap-1.5 text-white/60 text-xs">
+                    <label className="flex items-center gap-1.5 text-ui-muted text-xs">
                         Taught up to
                         <select
                             value={`${s.taught_lesson ?? 1}${s.taught_part ?? 'A'}`}
                             disabled={busy}
                             onChange={e => patch({ taught: e.target.value })}
                             aria-label="Taught up to"
-                            className="bg-white/8 border border-white/15 text-white text-xs rounded-lg px-2 py-1.5 cursor-pointer"
+                            className="bg-ui-well border border-ui-line text-ui-ink text-xs rounded-lg px-2 py-1.5 cursor-pointer"
                         >
                             {Array.from({ length: TRILHAS[s.trilha].lessons }, (_, i) => i + 1).flatMap(n =>
-                                (TRILHAS[s.trilha].parts ?? ['A']).map(p => <option key={`${n}${p}`} value={`${n}${p}`} className="bg-[#1c1540]">{n}{p}</option>))}
+                                (TRILHAS[s.trilha].parts ?? ['A']).map(p => <option key={`${n}${p}`} value={`${n}${p}`} className="bg-white text-[#271D62]">{n}{p}</option>))}
                         </select>
                     </label>
                 )}
                 <button
                     onClick={() => setExpanded(e => !e)}
-                    className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-white/15 text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                    className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-ui-line text-ui-muted hover:text-ui-ink hover:bg-ui-well transition-colors cursor-pointer"
                 >
                     {expanded ? 'Hide progress & homework' : 'Progress & Homework'}
                 </button>
                 <button
                     disabled={busy}
                     onClick={() => patch({ is_active: !s.is_active })}
-                    className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-white/15 text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                    className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-ui-line text-ui-muted hover:text-ui-ink hover:bg-ui-well transition-colors cursor-pointer"
                 >
                     {s.is_active ? 'Deactivate' : 'Reactivate'}
                 </button>
                 <button
                     disabled={busy}
                     onClick={() => { setResetting(r => !r); setResetErr(''); setHandover(null); }}
-                    className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-white/15 text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                    className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-ui-line text-ui-muted hover:text-ui-ink hover:bg-ui-well transition-colors cursor-pointer"
                 >
                     Reset password
                 </button>
                 <button
                     disabled={busy}
                     onClick={() => { setConfirmingRemove(c => !c); setRemoveErr(''); }}
-                    className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-red-400/30 text-red-300/80 hover:text-red-200 hover:bg-red-500/15 transition-colors cursor-pointer"
+                    className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-ui-danger-line text-ui-danger hover:text-ui-danger hover:bg-ui-danger-bg transition-colors cursor-pointer"
                 >
                     Remove
                 </button>
             </div>
             {confirmingRemove && (
-                <div className="border-t border-red-400/20 bg-red-500/10 px-4 py-3 flex flex-col gap-2">
-                    <p className="text-red-100 text-xs leading-relaxed">
+                <div className="border-t border-ui-danger-line bg-ui-danger-bg px-4 py-3 flex flex-col gap-2">
+                    <p className="text-ui-danger text-xs leading-relaxed">
                         Remove <strong>{s.name}</strong> for good? Their login, progress and assigned homework are deleted and this can't be undone.
                         Your activities are not touched. (To just pause the login and keep the history, use <em>Deactivate</em>.)
                     </p>
@@ -591,41 +591,41 @@ function StudentRow({ s, onChange, onRemoved }) {
                         <button disabled={busy} onClick={remove} className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 disabled:opacity-40 text-white transition-colors cursor-pointer">
                             {busy ? 'Removing…' : 'Yes, remove'}
                         </button>
-                        <button disabled={busy} onClick={() => setConfirmingRemove(false)} className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-white/15 text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
+                        <button disabled={busy} onClick={() => setConfirmingRemove(false)} className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-ui-line text-ui-muted hover:text-ui-ink hover:bg-ui-well transition-colors cursor-pointer">
                             Cancel
                         </button>
                     </div>
-                    {removeErr && <p className="text-red-300 text-xs">{removeErr}</p>}
+                    {removeErr && <p className="text-ui-danger text-xs">{removeErr}</p>}
                 </div>
             )}
             {resetting && (
-                <form onSubmit={resetPassword} className="border-t border-white/10 bg-black/15 px-4 py-3 flex flex-col gap-2">
+                <form onSubmit={resetPassword} className="border-t border-ui-line bg-ui-well px-4 py-3 flex flex-col gap-2">
                     <div className="flex flex-wrap gap-2">
                         <PasswordField placeholder="New password (min 8 chars)" value={newPassword} onChange={e => setNewPassword(e.target.value)} autoFocus />
                         <button disabled={busy} className="text-xs font-semibold px-4 py-2 rounded-lg bg-[color:var(--tone)] hover:bg-[color:var(--tone-hover)] disabled:opacity-40 text-white transition-colors cursor-pointer">
                             Save password
                         </button>
                     </div>
-                    {resetErr && <p className="text-red-300 text-xs">{resetErr}</p>}
+                    {resetErr && <p className="text-ui-danger text-xs">{resetErr}</p>}
                 </form>
             )}
             {handover && (
-                <div className="border-t border-white/10 bg-black/15 px-4 py-3">
+                <div className="border-t border-ui-line bg-ui-well px-4 py-3">
                     <Handover info={handover} onClose={() => setHandover(null)} />
                 </div>
             )}
             {expanded && (
-                <div className="border-t border-white/10 bg-black/15 px-4 py-4 flex flex-col gap-5">
+                <div className="border-t border-ui-line bg-ui-well px-4 py-4 flex flex-col gap-5">
                     <div>
-                        <p className="font-display font-semibold text-[11px] tracking-wide uppercase text-white/40 mb-2.5">Trilha progress</p>
+                        <p className="font-display font-semibold text-[11px] tracking-wide uppercase text-ui-faint mb-2.5">Trilha progress</p>
                         <StudentProgressPanel studentId={s.id} />
                     </div>
-                    <div className="border-t border-white/10 pt-4">
-                        <p className="font-display font-semibold text-[11px] tracking-wide uppercase text-white/40 mb-2.5">Homework — assigned directly, outside the trilha</p>
+                    <div className="border-t border-ui-line pt-4">
+                        <p className="font-display font-semibold text-[11px] tracking-wide uppercase text-ui-faint mb-2.5">Homework — assigned directly, outside the trilha</p>
                         <HomeworkPanel studentId={s.id} />
                     </div>
-                    <div className="border-t border-white/10 pt-4">
-                        <p className="font-display font-semibold text-[11px] tracking-wide uppercase text-white/40 mb-2.5">Writing — handed in from Cambridge exam mode</p>
+                    <div className="border-t border-ui-line pt-4">
+                        <p className="font-display font-semibold text-[11px] tracking-wide uppercase text-ui-faint mb-2.5">Writing — handed in from Cambridge exam mode</p>
                         <WritingPanel studentId={s.id} />
                     </div>
                 </div>
@@ -660,20 +660,20 @@ export default function StudentsPage() {
     return (
         <div className="max-w-2xl mx-auto flex flex-col gap-6">
             <div>
-                <h2 className="font-display lg-shell-text text-3xl font-bold text-white">Students</h2>
-                <p className="lg-shell-text text-[#c6b8e6] mt-1 text-sm">
+                <h2 className="font-display ui-shell-text text-3xl font-bold text-ui-ink">Students</h2>
+                <p className="ui-shell-text text-ui-muted mt-1 text-sm">
                     Create logins for your students and put each one on a trilha. They practise its activities from home.
                 </p>
             </div>
 
             <NewStudentForm onCreated={upsert} />
 
-            {loading && <p className="text-white/50 text-sm">Loading…</p>}
-            {error && <div className="rounded-xl bg-red-500/15 border border-red-400/30 px-4 py-3 text-sm text-red-300">{error}</div>}
+            {loading && <p className="text-ui-faint text-sm">Loading…</p>}
+            {error && <div className="rounded-xl bg-ui-danger-bg border border-ui-danger-line px-4 py-3 text-sm text-ui-danger">{error}</div>}
 
             {!loading && !error && (
                 students.length === 0
-                    ? <p className="lg-shell-text text-[#c6b8e6] text-sm">No students yet — create one above.</p>
+                    ? <p className="ui-shell-text text-ui-muted text-sm">No students yet — create one above.</p>
                     : <div className="flex flex-col gap-2.5">
                         {students.map(s => <StudentRow key={s.id} s={s} onChange={upsert} onRemoved={removeStudent} />)}
                       </div>
