@@ -57,7 +57,7 @@ export default function TaughtMarker({ trilha, lesson, part }) {
                 <span className="text-ui-ink text-sm font-semibold">Student app</span>
                 <span className="text-ui-muted text-sm flex-1 min-w-[12rem]">
                     {students.length === 0 ? 'No students on this course yet.'
-                        : openFor.length === students.length ? `${code} is open for all ${students.length} students.`
+                        : openFor.length === students.length ? (students.length === 1 ? `${code} is open for your student.` : `${code} is open for all ${students.length} students.`)
                         : openFor.length ? `${code} is open for ${openFor.length} of ${students.length} students.`
                         : `Students see lessons up to the last one marked as taught — ${code} isn’t open yet.`}
                 </span>

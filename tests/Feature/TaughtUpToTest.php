@@ -7,7 +7,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-/** Aurora Business "taught up to" (2026-11-28): students see lessons up to the teacher's mark, with readings + presentations. */
+/** "Taught up to" (Aurora Business 2026-11-28, every course 2026-12-01): students see lessons up to the teacher's mark, with readings + presentations. */
 class TaughtUpToTest extends TestCase
 {
     use RefreshDatabase;
@@ -86,15 +86,20 @@ class TaughtUpToTest extends TestCase
         $this->actingAs($this->teacher)->getJson('/api/students')->assertOk()->assertJsonFragment(['taught_part' => null]);
     }
 
-    public function test_other_courses_keep_the_whole_trilha_and_no_readings(): void
+    public function test_trilhas_follow_the_taught_mark_too(): void
     {
+        // 2026-12-01: Lights / Glow / Radiant moved to the same rule ("students only see taught lessons").
         $this->act('Radiant', 1, 'A');
-        $this->act('Radiant', 9, 'C');
-        $reading = $this->act('Radiant', 1, 'A', 'reading_text');
+        $late = $this->act('Radiant', 9, 'C');
+        $this->act('Radiant', 1, 'A', 'reading_text');
         $s = $this->student('Radiant');
-        $this->assertSame(['Radiant 1A quiz', 'Radiant 9C quiz'], $this->names($s));
-        $this->actingAs($s)->getJson('/api/student/lessons')->assertJson(['taught' => null]);
-        $this->actingAs($s)->getJson("/api/student/activities/{$reading->id}")->assertNotFound();
-        $this->actingAs($this->teacher)->patchJson("/api/students/{$s->id}", ['taught' => '2A'])->assertStatus(422);
+        $this->assertSame(['Radiant 1A reading_text', 'Radiant 1A quiz'], $this->names($s));
+        $this->actingAs($s)->getJson('/api/student/lessons')->assertJson(['taught' => ['lesson' => 1, 'part' => 'A']]);
+        $this->actingAs($s)->getJson("/api/student/activities/{$late->id}")->assertNotFound();
+
+        $this->actingAs($this->teacher)->postJson('/api/students/taught', ['trilha' => 'Radiant', 'lesson' => 9, 'part' => 'C', 'student_ids' => [$s->id]])->assertOk();
+        $this->assertSame(['Radiant 1A reading_text', 'Radiant 1A quiz', 'Radiant 9C quiz'], $this->names($s));
+        $this->actingAs($this->teacher)->patchJson("/api/students/{$s->id}", ['taught' => '2A'])->assertOk();
+        $this->assertSame(['Radiant 1A reading_text', 'Radiant 1A quiz'], $this->names($s));
     }
 }

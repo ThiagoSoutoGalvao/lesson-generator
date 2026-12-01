@@ -538,7 +538,7 @@ function StudentRow({ s, onChange, onRemoved }) {
                 </select>
                 {/* Aurora Business: the student app opens lessons up to this one (normally moved with "Mark 4B as
                     taught" on the lesson page; set here to fix one student or go back). */}
-                {TRILHAS[s.trilha]?.program === 'business' && (
+                {TRILHAS[s.trilha] && (   /* every course since 2026-12-01 */
                     <label className="flex items-center gap-1.5 text-ui-muted text-xs">
                         Taught up to
                         <select

@@ -53,23 +53,26 @@ class PresentationHomeworkTest extends TestCase
         $this->actingAs($student)->getJson("/api/student/activities/{$activity->id}")->assertNotFound();
     }
 
-    public function test_a_trilha_presentation_still_does_not_reach_the_automatic_trilha_list(): void
+    public function test_a_trilha_presentation_reaches_the_list_only_in_a_taught_lesson(): void
     {
+        // 2026-12-01: trilha students see the lesson's presentation, like Aurora Business — up to the taught mark (1A by default).
         $teacher = User::factory()->create(['role' => 'teacher']);
         $student = $this->student($teacher);
         $this->presentation($teacher, ['trilha' => 'Lights', 'trilha_lesson' => 1, 'student_visible' => true]);
+        $this->presentation($teacher, ['trilha' => 'Lights', 'trilha_lesson' => 2, 'student_visible' => true]);
 
         $lessons = $this->actingAs($student)->getJson('/api/student/lessons')->assertOk()->json('lessons');
-        $this->assertSame([], $lessons, 'a presentation must never appear in the auto-browsed trilha list, assigned or not');
+        $this->assertSame([1], array_keys($lessons), 'only the taught lesson (1A) shows its presentation');
     }
 
-    public function test_a_trilha_presentation_is_still_blocked_even_if_it_matches_the_students_trilha(): void
+    public function test_a_trilha_presentation_in_an_untaught_lesson_is_blocked(): void
     {
         $teacher = User::factory()->create(['role' => 'teacher']);
         $student = $this->student($teacher);
         $activity = $this->presentation($teacher, ['trilha' => 'Lights', 'trilha_lesson' => 1, 'student_visible' => true]);
 
-        // Not homework-assigned — trilha match alone must not be enough for a teacher-only type.
+        // Not homework-assigned, and lesson 2 isn't taught yet: the trilha match alone is not enough.
+        $activity->update(['trilha_lesson' => 2]);
         $this->actingAs($student)->getJson("/api/student/activities/{$activity->id}")->assertNotFound();
     }
 

@@ -304,7 +304,7 @@ class StudentController extends Controller
         $this->guardTeacher();
 
         $data = $request->validate([
-            'trilha'        => ['required', Rule::in(Trilhas::BUSINESS)],
+            'trilha'        => ['required', Rule::in(Trilhas::NAMES)],   // every course since 2026-12-01
             'lesson'        => ['required', 'integer', 'min:1', 'max:99'],
             'part'          => ['required', Rule::in(['A', 'B', 'C'])],
             'student_ids'   => ['present', 'array', 'max:50'],

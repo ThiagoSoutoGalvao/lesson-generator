@@ -83,12 +83,12 @@ function DrillRow({ to, label }) {
     return (
         <Link
             to={to}
-            className="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-[#291f66]/55 backdrop-blur-md p-3.5 transition-colors hover:border-white/20 hover:bg-[#342874]/70"
+            className="flex items-center gap-3.5 rounded-2xl border border-[#DDE1E8] bg-white p-4 min-h-[52px] transition-colors hover:border-[color:var(--tone)] hover:bg-[color:var(--tone-soft)]"
         >
             <span className="flex-1 min-w-0">
-                <span className="block font-display font-semibold text-[14.5px] text-white">{label}</span>
+                <span className="block font-semibold text-[17px] text-[#271D62]">{label}</span>
             </span>
-            <svg className="w-4 h-4 text-white/30 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M9 5l7 7-7 7" /></svg>
+            <svg className="w-4 h-4 text-[#8A93A3] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M9 5l7 7-7 7" /></svg>
         </Link>
     );
 }
@@ -96,8 +96,8 @@ function DrillRow({ to, label }) {
 function Section({ label, note, items, base }) {
     return (
         <div className="mb-7">
-            <p className="font-display font-semibold text-[11px] tracking-[0.13em] uppercase text-[#9384bd] mb-2">{label}</p>
-            {note && <p className="text-white/45 text-[12px] mb-3 leading-relaxed">{note}</p>}
+            <p className="text-[13px] font-semibold uppercase tracking-[0.05em] text-[#4A5163] mb-2">{label}</p>
+            {note && <p className="text-[#4A5163] text-[15px] mb-3 leading-relaxed">{note}</p>}
             <div className="flex flex-col gap-2.5">
                 {items.map(item => (
                     <DrillRow key={item.type} to={`${base}/${item.type}`} label={item.label} />
@@ -114,32 +114,32 @@ export default function PracticePage() {
     const [mode, setMode] = useState(location.state?.mode ?? 'cambridge');
 
     return (
-        <div className="px-5 pt-8">
-            <p className="font-display font-semibold text-[11px] tracking-[0.14em] uppercase text-[#9384bd] mb-2">
+        <div className="px-4 pt-6">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.05em] text-[#4A5163] mb-1">
                 Exam prep
             </p>
-            <h1 className="font-display font-bold text-[26px] text-white leading-tight">Practice</h1>
-            <p className="text-white/60 text-sm mt-2">
+            <h1 className="font-display font-semibold text-[24px] text-[#271D62] leading-tight">Practice</h1>
+            <p className="text-[#4A5163] text-[16px] mt-2">
                 Extra drills, separate from your trilha. Come back to any of these as many times as you like.
             </p>
 
             <div className="flex gap-2 mt-6 mb-7">
                 <button
                     onClick={() => setMode('cambridge')}
-                    className={`flex-1 py-2.5 rounded-xl text-sm font-display font-semibold border transition-colors cursor-pointer ${
+                    className={`flex-1 min-h-11 py-2.5 rounded-xl text-[16px] font-semibold border transition-colors cursor-pointer ${
                         mode === 'cambridge'
-                            ? 'bg-[#fc6840]/20 border-[#fc6840]/60 text-[#ffceb8]'
-                            : 'bg-white/5 border-white/10 text-white/50'
+                            ? 'bg-[color:var(--tone-soft)] border-[color:var(--tone)] text-[color:var(--tone-ink)]'
+                            : 'bg-white border-[#DDE1E8] text-[#4A5163]'
                     }`}
                 >
                     🎓 Cambridge
                 </button>
                 <button
                     onClick={() => setMode('det')}
-                    className={`flex-1 py-2.5 rounded-xl text-sm font-display font-semibold border transition-colors cursor-pointer ${
+                    className={`flex-1 min-h-11 py-2.5 rounded-xl text-[16px] font-semibold border transition-colors cursor-pointer ${
                         mode === 'det'
-                            ? 'bg-[#f8c63d]/20 border-[#f8c63d]/60 text-[#fbe3a1]'
-                            : 'bg-white/5 border-white/10 text-white/50'
+                            ? 'bg-[color:var(--tone-soft)] border-[color:var(--tone)] text-[color:var(--tone-ink)]'
+                            : 'bg-white border-[#DDE1E8] text-[#4A5163]'
                     }`}
                 >
                     🎯 DET

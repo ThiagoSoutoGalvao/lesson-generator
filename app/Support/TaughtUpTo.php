@@ -7,10 +7,10 @@ use App\Models\User;
 use Illuminate\Support\Collection;
 
 /**
- * "Taught up to" (2026-11-28): on an Aurora Business course a student sees lessons only up to the last one
- * their teacher marked as taught ("Mark 4B as taught" on the lesson page) — 1A … 4B, never ahead. Nothing
- * marked yet = 1A only. Business students also see the lesson's reading and presentation, which stay
- * teacher-only on Lights / Glow / Radiant (those courses keep showing the whole trilha, as before).
+ * "Taught up to" (2026-11-28): a student sees lessons only up to the last one their teacher marked as taught
+ * ("Mark 4B as taught" on the lesson page) — 1A … 4B, never ahead. Nothing marked yet = 1A only. Students also
+ * see the lesson's reading and presentation. Aurora Business first; every course since 2026-12-01 (Lights / Glow /
+ * Radiant moved to the same clean student app — Thiago: "students only see taught lessons").
  *
  * The one place that decides what a student's course list holds — the lessons list, the progress counts and
  * the per-activity gate all use it, so they can't disagree.
@@ -22,7 +22,7 @@ final class TaughtUpTo
 
     public static function applies(?string $trilha): bool
     {
-        return in_array($trilha, Trilhas::BUSINESS, true);
+        return in_array($trilha, Trilhas::NAMES, true);
     }
 
     /** The student's mark, defaulting to 1A. */

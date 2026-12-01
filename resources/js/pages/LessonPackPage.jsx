@@ -337,7 +337,7 @@ export default function LessonPackPage() {
 
             {part && <PlanLine key={code} code={code} plan={plan} onSave={savePlan} />}
 
-            {part && isBusinessCourse(trilha) && <TaughtMarker trilha={trilha} lesson={lesson} part={part} />}
+            {part && <TaughtMarker trilha={trilha} lesson={lesson} part={part} />}
 
             {!loading && core && (
                 <p className="ui-shell-text text-ui-muted text-sm -mt-2" data-testid="pack-source">

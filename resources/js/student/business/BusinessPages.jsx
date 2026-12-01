@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import axios from 'axios';
-import { TRILHAS, TRILHA_TOC, focusFromName } from '@/lib/trilhas';
+import { TRILHAS, TRILHA_TOC, TRILHA_LEVEL, focusFromName } from '@/lib/trilhas';
 import { relativeTime } from '@/lib/time';
 import { activityMeta } from '@/student/lib/activityMeta';
 import { useStudentLessons } from '@/student/lib/useStudentLessons';
@@ -9,7 +9,8 @@ import { logout } from '@/student/lib/logout';
 
 // The clean student app for Aurora Business (AuroraBusiness.md §5, mockup "Student app · My course"): two tabs —
 // Course and Progress — light theme, homework first. No Cambridge / DET practice (decided 2026-11-10: "as clean
-// as possible"). StudentShell picks these pages for a student whose course is a business one.
+// as possible"). StudentShell picks these pages for a student whose course is a business one — and, since 2026-12-01,
+// for Lights / Glow / Radiant students too (in their trilha's colour, plus a Practice tab).
 
 const card = 'bg-white border border-[#DDE1E8] rounded-2xl';
 const eyebrow = 'text-[13px] font-semibold text-[#4A5163] uppercase tracking-[0.05em]';
@@ -117,7 +118,7 @@ export function BusinessHomePage({ user }) {
                 <img src="/brand/aurora-symbol.png" alt="" aria-hidden="true" className="w-10 h-10 object-contain" />
                 <div>
                     <h1 className="font-display text-[22px] font-semibold leading-tight">Hi, {firstName}</h1>
-                    <p className="text-[15px] text-[#4A5163]">{meta?.label ? titleCase(meta.label) : user.trilha} · Aurora Business</p>
+                    <p className="text-[15px] text-[#4A5163]">{meta?.label ? titleCase(meta.label) : user.trilha} · {meta?.program === 'business' ? 'Aurora Business' : `Level ${TRILHA_LEVEL[user.trilha] ?? ''}`}</p>
                 </div>
             </div>
 
