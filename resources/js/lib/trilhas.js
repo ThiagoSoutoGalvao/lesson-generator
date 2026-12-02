@@ -216,6 +216,12 @@ export const TRILHA_TOC = {
             'B Decisions: future plans and intentions. Decisions. Weak forms of are you and going to',
             'C Can I ask you…? How to make polite inquiries. Facilities; places in a city. Polite intonation',
         ],
+        5: [
+            'News: "How do you get your news?"',
+            'A Fake news: relative clauses. News and social media. Pronunciation of wh-. Reading: real and fake news',
+            'B Newsmakers: reported speech. Social issues; the environment. Silent letters',
+            'C Good news: how to give and respond to personal news. Events and occasions. Intonation to exaggerate feelings',
+        ],
     },
 };
 
