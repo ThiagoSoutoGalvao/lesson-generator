@@ -8,12 +8,12 @@ namespace App\Support;
  * resources/js/lib/trilhas.js (labels, lesson counts and tables of contents live there).
  *
  * Lights / Glow / Radiant are Aurora's general courses; FirstSteps / EverydayBusiness / TakeTheLead
- * are the three Aurora Business modules (AuroraBusiness.md, 2026-11-10). LayraneB1 is a personal course
- * (2026-12-02) on Thiago's own login; the client hides it from other logins (TRILHAS[…].owner).
+ * are the three Aurora Business modules (AuroraBusiness.md, 2026-11-10). SpeakoutB1 is a personal course
+ * (2026-12-02, renamed from LayraneB1 2026-12-03) on Thiago's own login; the client hides it from other logins (TRILHAS[…].owner).
  */
 final class Trilhas
 {
-    public const NAMES = ['Lights', 'Glow', 'Radiant', 'FirstSteps', 'EverydayBusiness', 'TakeTheLead', 'LayraneB1'];
+    public const NAMES = ['Lights', 'Glow', 'Radiant', 'FirstSteps', 'EverydayBusiness', 'TakeTheLead', 'SpeakoutB1'];
 
     /** The Aurora Business modules (TRILHAS[…].program === 'business' on the client). */
     public const BUSINESS = ['FirstSteps', 'EverydayBusiness', 'TakeTheLead'];

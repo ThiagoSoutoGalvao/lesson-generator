@@ -18,10 +18,10 @@ export const TRILHAS = {
     FirstSteps:       { label: 'FIRST STEPS',       lessons: 16, parts: PARTS, accent: 'bg-orange-600/80', badge: 'bg-orange-100 text-orange-800', program: 'business' },
     EverydayBusiness: { label: 'EVERYDAY BUSINESS', lessons: 16, parts: PARTS, accent: 'bg-orange-700/80', badge: 'bg-orange-100 text-orange-800', program: 'business' },
     TakeTheLead:      { label: 'TAKE THE LEAD',     lessons: 16, parts: PARTS, accent: 'bg-red-700/80', badge: 'bg-red-100 text-red-800',    program: 'business' },
-    // Personal courses (2026-12-02): a course built for one student on one teacher's own login. `owner` hides it
-    // from every other login's menus (TRILHA_NAMES); its activities are that login's anyway. Layrane: B1, using
-    // Speakout B1 (3rd ed.) as a reference only, 8 units, the book's D lessons (video) left out.
-    LayraneB1: { label: 'LAYRANE B1', lessons: 8, parts: PARTS, accent: 'bg-teal-600/80', badge: 'bg-teal-100 text-teal-800', theme: 'light', tone: 'teal', owner: 't.soutogalvao@gmail.com' },
+    // Personal courses (2026-12-02): a course on one teacher's own login. `owner` hides it from every other login's
+    // menus (TRILHA_NAMES); its activities are that login's anyway. SpeakoutB1 (renamed from LayraneB1 on 2026-12-03 so
+    // Thiago can use it with several students): Speakout B1 3rd ed., 8 units, the book's D lessons (video) left out.
+    SpeakoutB1: { label: 'SPEAKOUT B1', lessons: 8, parts: PARTS, accent: 'bg-teal-600/80', badge: 'bg-teal-100 text-teal-800', theme: 'light', tone: 'teal', owner: 't.soutogalvao@gmail.com' },
 };
 
 const signedInEmail = (typeof window !== 'undefined' ? window.__AURORA_USER__?.email : '') ?? '';
@@ -51,7 +51,7 @@ export function partOf(activity) {
 export const TRILHA_LEVEL = {
     Lights: 'A1', Glow: 'B1', Radiant: 'B2',
     FirstSteps: 'A2', EverydayBusiness: 'B1', TakeTheLead: 'B2',
-    LayraneB1: 'B1',
+    SpeakoutB1: 'B1',
 };
 
 // Verbatim table-of-contents per lesson, taken from the PDFs in `trilhas/`.
@@ -196,8 +196,8 @@ export const TRILHA_TOC = {
             'Project management: how to analyze material, gather information, make and deliver a presentation',
         ],
     },
-    // Speakout B1 3rd ed. contents, as a reference only (the lessons are our own). A/B/C = the book's A/B/C lessons.
-    LayraneB1: {
+    // Speakout B1 3rd ed. contents, as a reference (the lessons are our own). A/B/C = the book's A/B/C lessons.
+    SpeakoutB1: {
         1: [
             'People: "How would your friends describe you?"',
             'A Who are you? Present simple and present continuous; state verbs; adverbs of frequency. People and relationships; personality adjectives. Connected speech: do you',

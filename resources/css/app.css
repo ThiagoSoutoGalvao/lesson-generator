@@ -647,7 +647,7 @@ body.tf-active main .text-xs:not(.fixed.inset-0 *) {
     --glow-a: #E4EEFA; --glow-b: #ECE8F8; --glow-c: #F6E9F3; --glow-line: #CFDDF0; --glow-sel: #A9C4E6;
     --paper: #F5F7FB; --wash: #EAF1FA; --line-warm: #DEE5EF; --well-warm: #F0F3F8;
 }
-/* Personal courses (2026-12-02, LayraneB1): teal accent, a cool mint glow. */
+/* Personal courses (2026-12-02, SpeakoutB1): teal accent, a cool mint glow. */
 :root[data-ui="light"][data-tone="teal"] {
     --tone: #0F766E; --tone-hover: #0C625B; --tone-ink: #0B5751; --tone-soft: #DDF2EF; --tone-2: #3E5BB0;
     --glow-a: #DFF3F0; --glow-b: #E6EEF8; --glow-c: #EFEAF7; --glow-line: #C7E5E0; --glow-sel: #9FD3CB;

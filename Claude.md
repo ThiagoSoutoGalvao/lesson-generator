@@ -354,9 +354,9 @@ tokens, plan and the "done so far" log — is in `AuroraBusiness.md`; read it fi
 something finishes.** Courses are listed in **two places only**: `TRILHAS` (+ `TRILHA_LEVEL`, `TRILHA_TOC`) in
 `lib/trilhas.js` and `App\Support\Trilhas::NAMES` on the server — a new course goes in both.
 **Personal courses (2026-12-02):** a `TRILHAS` entry with `owner: '<email>'` shows only in that login's menus
-(`courseVisible`, needs `email` in `__AURORA_USER__`). First one: **LayraneB1** (Thiago's one-to-one B1 student, Speakout B1
-3rd ed. as reference only, D lessons skipped, teal `tone`). `lessons:build` is Business-only; 1A was built with
-`scratchpad/build_layrane_1a.php` (hand-written plan, one-to-one prompts).
+(`courseVisible`, needs `email` in `__AURORA_USER__`). First one: **SpeakoutB1** (renamed from LayraneB1 on 2026-12-03 by a
+migration; Speakout B1 3rd ed., D lessons skipped, teal `tone`; Unit 1 is personalised for Layrane). `lessons:build` is
+Business-only; lessons are built with `scratchpad/build_layrane_1*.php` (hand-written plan, one-to-one prompts).
 
 ---
 
