@@ -41,25 +41,25 @@ general courses (cast instead of company, C = a real-life task instead of a work
 `lessons:build Lights 1 8` writes each unit plan into the 📝 brief and builds the lessons. The same command then
 rebuilds **Glow and Radiant** later.
 
-## 4. Storyline: Sunny Street
+## 4. Texts: a different text type every lesson (no fixed cast)
 
-One apartment building, a few neighbours, met in Unit 1 and followed through the course (it reaches Unit 7's
-house and neighbourhood naturally). Suggested cast: **Ana** (new in the building, starts English classes),
-**Mr and Mrs Park** (retired, 60s), **Leo** (student, 20), **Sofia** (nurse, works nights), **Max** (the dog).
-Names are international, no nationality stereotypes.
+Decided 2026-12-07: **no storyline or recurring cast.** Each reading uses the text type that fits its language
+(a chat, a contact list, a magazine profile, an email, a flat ad, a notice, a blog post) with its own people.
+Reading layouts that help A1: email cards and the magazine layout exist; **chat thread**, **profile / form cards**
+and **ad / noticeboard** are proposed (mockup first).
 
 ## 5. Units → lessons
 
 | Unit | A — input | B — practice | C — real-life task |
 |---|---|---|---|
-| **1** Hello! | I / you + *to be* (I'm, you're, are you?), my / your, the alphabet (spell your name) · Reading: Ana's first message in the building chat | Numbers + age, countries and nationalities · Reading: welcome cards on the noticeboard | Favourite things + class expressions · **Task:** meet a neighbour in the lift (name, spell it, age, country, favourites) |
-| **2** People | he / she / it + *is* (all forms), jobs · Reading: "Who's who on Sunny Street" | his / her / its, email address, phone number · Reading: the building contact list | "How are you?" + feelings · **Task:** fill in a gym sign-up form, then chat at the door |
+| **1** Hello! | I / you + *to be* (I'm, you're, are you?), my / your, the alphabet (spell your name) · Reading: a new student's first message in a class group chat | Numbers + age, countries and nationalities · Reading: welcome cards on a language-school noticeboard | Favourite things + class expressions · **Task:** meet someone new at a party (name, spell it, age, country, favourites) |
+| **2** People | he / she / it + *is* (all forms), jobs · Reading: magazine "Meet the team" profiles of a small café | his / her / its, email address, phone number · Reading: a club's contact list | "How are you?" + feelings · **Task:** fill in a gym sign-up form, then chat at the door |
 | **3** Right now | Everyday verbs (eat, work, live, study, watch, read, wear) + present continuous I / you · Reading: "What are you doing?" chat thread | Present continuous he / she / they, questions · Reading: photos from a party | Clothes and accessories (+ state verbs if they come up) · **Task:** describe people in photos: who, what they're wearing, what they're doing |
-| **4** My week | Routine verbs, days, time · Reading: Sofia's week of night shifts | Present simple I / you / we / they (no 3rd person), frequency · Reading: "What do you have for breakfast?" | Food and drinks · **Task:** at the café — order, and agree a day and time to meet |
-| **5** Family and friends | Present simple 3rd person (works, doesn't, does she?) · Reading: a day in the life of Mrs Park | Object pronouns (me, him, her, us, them) · Reading: Leo's message about his family | Personality adjectives · **Task:** describe a friend or family member |
-| **6** I can do it! | *can* (all forms) + new verbs · Reading: the building's talent show | Adverbs of manner (well, fast, slowly, carefully) · Reading: Max's dog-training report | Rules (can / can't) · **Task:** read the building and gym rules (signs), then explain them to a new neighbour |
-| **7** Home and town | *There is / there are* + parts of a house · Reading: an apartment ad | Places in a city + prepositions of place · Reading: "Our neighbourhood" guide | Present continuous + places (my son is playing football at school) · **Task:** "Where is everyone?" — describe a busy Saturday on Sunny Street |
-| **8** Plans | Future time expressions + *going to* · Reading: weekend plans in the chat | *will* (offers, promises, quick decisions) · Reading: planning the street party | Free time and holidays · **Task:** plan the street party together |
+| **4** My week | Routine verbs, days, time · Reading: a nurse's week of night shifts (blog) | Present simple I / you / we / they (no 3rd person), frequency · Reading: "What do you have for breakfast?" | Food and drinks · **Task:** at the café — order, and agree a day and time to meet |
+| **5** Family and friends | Present simple 3rd person (works, doesn't, does she?) · Reading: magazine "A day in the life of a farmer" | Object pronouns (me, him, her, us, them) · Reading: an email about my family | Personality adjectives · **Task:** describe a friend or family member |
+| **6** I can do it! | *can* (all forms) + new verbs · Reading: a talent-show poster + entries | Adverbs of manner (well, fast, slowly, carefully) · Reading: a dog-training class report | Rules (can / can't) · **Task:** read the gym rules (signs), then explain them to a new member |
+| **7** Home and town | *There is / there are* + parts of a house · Reading: an apartment ad | Places in a city + prepositions of place · Reading: "Our neighbourhood" guide | Present continuous + places (my son is playing football at school) · **Task:** "Where is everyone?" — describe a busy Saturday in town |
+| **8** Plans | Future time expressions + *going to* · Reading: weekend plans in a group chat | *will* (offers, promises, quick decisions) · Reading: emails planning a birthday party | Free time and holidays · **Task:** plan a party together |
 
 ## 6. Cost and order
 
@@ -75,5 +75,5 @@ Order: (1) teach `lessons:build` general courses → (2) back up → (3) Unit 1:
 1. **Old work goes unit by unit**, after one full backup: each old unit is deleted just before its new version is
    built.
 2. **One-to-one** (teacher + student roles, about 8 items per activity), like Radiant and Speakout B1.
-3. **Sunny Street** storyline and cast kept.
+3. **No fixed cast**: a different text type and people each lesson (changed later the same day).
 4. **Lights stays general English.** A Business Starter for business beginners is a separate idea for later.
