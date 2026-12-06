@@ -1,6 +1,7 @@
 # Lights — rebuild plan (draft)
 
-Started 2026-12-07. Status: **plan agreed 2026-12-07** (decisions in §7). Nothing is built or deleted yet.
+Started 2026-12-07. Status: **plan agreed 2026-12-07** (decisions in §7). Built with `lessons:build Lights <unit> --parts=<A|B|C>`, lesson by
+lesson. **Done:** old Unit 1 deleted (8 activities, 14 attempts; backup `backups/lights_backup_2026-12-07.json`) · 1A built live.
 
 ## 1. Why and what
 
