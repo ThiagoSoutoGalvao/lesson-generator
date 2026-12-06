@@ -30,6 +30,8 @@ class LessonBuilder
     ];
     // Same sentence as GROUP in resources/js/lib/lessonGrids.js.
     private const GROUP = ' The class is a small group of 2–4 adults: items are short enough to take in turns, and speaking tasks are for pairs or the whole group (Ask your partner…, Find someone who…).';
+    // General courses (2026-12-07) are taught one-to-one.
+    private const ONE_TO_ONE = ' One-to-one class: one student and the teacher (speaking tasks are for the student and the teacher, about 8 items).';
     private const PART_ORDER = ['A' => ['reading', 'vocabulary', 'grammar'], 'B' => ['grammar', 'check', 'reading'], 'C' => ['simulation', 'grammar', 'reading']];
 
     /** @var callable(string): void */
@@ -51,7 +53,7 @@ class LessonBuilder
     {
         $this->log = $log;
         $this->by = $by;
-        $level = LessonDrafter::LEVEL[$trilha];
+        $level = LessonDrafter::level($trilha);
         $code = "{$lesson}{$part}";
         $here = fn () => Activity::where('user_id', $userId)->where('trilha', $trilha)->where('trilha_lesson', $lesson)
             ->where(fn ($q) => $part === 'A' ? $q->where('trilha_part', 'A')->orWhereNull('trilha_part') : $q->where('trilha_part', $part))
@@ -77,7 +79,7 @@ class LessonBuilder
             if (! $reading) {
                 $r = $draft['reading'];
                 $this->say("{$code}: writing the reading “{$r['topic']}”…");
-                $content = $this->claude->generateReadingText($r['topic'], $r['vocabulary'], $r['paragraphs'], $r['extra'], $level, true); // business: magazine extras
+                $content = $this->claude->generateReadingText($r['topic'], $r['vocabulary'], $r['paragraphs'], $r['extra'], $level, LessonDrafter::isBusiness($trilha)); // business: magazine extras
                 $reading = $this->save($userId, $trilha, $lesson, $part, 'reading_text', 'presentation', $content, preg_split('/[—:–]/u', $r['topic'])[0], true);
             }
             if (! $pres) {
@@ -90,8 +92,8 @@ class LessonBuilder
 
         // 3: the grid
         $grid = $photos === 'only'
-            ? $this->gridBuiltWith($part, $acts)
-            : $this->defaultGrid($part, $this->previousLessonTypes($userId, $trilha, $lesson, $part));
+            ? $this->gridBuiltWith($trilha, $part, $acts)
+            : $this->defaultGrid($trilha, $part, $this->previousLessonTypes($userId, $trilha, $lesson, $part));
         $this->say("{$code}: grid “{$grid['label']}”" . ($photos === 'none' ? ' (photo formats later)' : ($photos === 'only' ? ' — photo pass' : '')));
         $earlier = $this->earlierSummary($userId, $trilha, $lesson, $part);
         $made = 0; $failed = 0;
@@ -107,7 +109,7 @@ class LessonBuilder
             $src = $slot['source'] === 'presentation' ? ($pres ?? $reading) : ($reading ?? $pres);
             try {
                 $source = ActivityMaker::withEarlier(\App\Support\LessonMaterial::sourceFor($src) ?? throw new \RuntimeException('the lesson material has no text'), $earlier);
-                $content = $this->maker->make($slot['type'], $source, mb_substr($slot['prompt'] . self::GROUP, 0, 1000), $level, true, $userId);
+                $content = $this->maker->make($slot['type'], $source, mb_substr($slot['prompt'] . self::classNote($trilha), 0, 1000), $level, LessonDrafter::isBusiness($trilha), $userId);
                 $a = $this->save($userId, $trilha, $lesson, $part, $slot['type'], $slot['stage'], $content, $content['topic'] ?? $content['title'] ?? '', false);
                 $this->say("  ✓ {$slot['stage']} {$a->name}");
                 $made++;
@@ -128,7 +130,7 @@ class LessonBuilder
     public function refill(int $userId, string $trilha, int $lesson, string $part, callable $log, array $only = [], ?int $fromId = null): array
     {
         $this->log = $log;
-        $level = LessonDrafter::LEVEL[$trilha];
+        $level = LessonDrafter::level($trilha);
         $acts = Activity::where('user_id', $userId)->where('trilha', $trilha)->where('trilha_lesson', $lesson)
             ->where(fn ($q) => $part === 'A' ? $q->where('trilha_part', 'A')->orWhereNull('trilha_part') : $q->where('trilha_part', $part))
             ->orderBy('id')->get();
@@ -138,7 +140,7 @@ class LessonBuilder
             $this->say("{$lesson}{$part}: no reading or presentation — skipped");
             return [0, 0];
         }
-        $slots = collect($this->grids())->flatMap(fn ($g) => $g['slots']);
+        $slots = collect($this->grids($trilha))->flatMap(fn ($g) => $g['slots']);
         $earlier = $this->earlierSummary($userId, $trilha, $lesson, $part);
         $done = 0; $failed = 0;
         foreach ($acts as $a) {
@@ -153,7 +155,7 @@ class LessonBuilder
             if ($fromId && $src->id !== $fromId) continue;
             try {
                 $source = ActivityMaker::withEarlier(\App\Support\LessonMaterial::sourceFor($src) ?? throw new \RuntimeException('the lesson material has no text'), $earlier);
-                $content = $this->maker->make($a->type, $source, mb_substr($slot['prompt'] . self::GROUP, 0, 1000), $level, true, $userId);
+                $content = $this->maker->make($a->type, $source, mb_substr($slot['prompt'] . self::classNote($trilha), 0, 1000), $level, LessonDrafter::isBusiness($trilha), $userId);
                 $a->update(['content' => $content]);
                 $this->say("  ✓ {$a->name} — " . $this->countOf($content) . ' items');
                 $done++;
@@ -195,7 +197,12 @@ class LessonBuilder
         }
         $focus = rtrim(implode(' ', $words), ',:;–—-') ?: (self::TYPE_LABELS[$type] ?? $type);
         $focus = mb_strtoupper(mb_substr($focus, 0, 1)) . mb_substr($focus, 1);
-        return sprintf('%s L%02d%s · %s · %s', self::LABEL[$trilha], $lesson, $part, self::TYPE_LABELS[$type] ?? $type, $focus);
+        return sprintf('%s L%02d%s · %s · %s', self::LABEL[$trilha] ?? mb_strtoupper($trilha), $lesson, $part, self::TYPE_LABELS[$type] ?? $type, $focus);
+    }
+
+    private static function classNote(string $trilha): string
+    {
+        return LessonDrafter::isBusiness($trilha) ? self::GROUP : self::ONE_TO_ONE;
     }
 
     private function say(string $line): void
@@ -210,20 +217,25 @@ class LessonBuilder
         return $lesson * 10 + (ord($part ?? 'A') - 64);
     }
 
-    /** The business grids. Every slot in them is a light (business) format, so no filtering is needed here. */
-    private function grids(): array
+    /**
+     * The grids a course uses: 'business' or 'general' (data/lessonGrids.json). Every business slot is a light format, so
+     * no filtering is needed there; a general course below B2 leaves out the Accuracy (B2) grid.
+     */
+    private function grids(string $trilha): array
     {
         $all = json_decode(file_get_contents(resource_path('js/data/lessonGrids.json')), true);
-        return array_values(array_filter($all, fn ($g) => in_array('business', $g['courses'], true)));
+        $kind = LessonDrafter::isBusiness($trilha) ? 'business' : 'general';
+        $b2 = LessonDrafter::level($trilha) === 'B2';
+        return array_values(array_filter($all, fn ($g) => in_array($kind, $g['courses'], true) && ($b2 || $kind === 'business' || $g['id'] !== 'transform')));
     }
 
     private const PHOTO_TYPES = ['picture_prompts', 'image_vocab_match'];
 
     /** The grid a lesson was built with: the one most of its activities belong to (ties → the usual order). */
-    private function gridBuiltWith(string $part, $acts): array
+    private function gridBuiltWith(string $trilha, string $part, $acts): array
     {
         $order = self::PART_ORDER[$part] ?? [];
-        $grids = $this->grids();
+        $grids = $this->grids($trilha);
         $has = fn ($g) => count(array_filter($g['slots'], fn ($s) => $acts->contains(fn ($a) => $a->type === $s['type'] && $a->stage === $s['stage'])));
         usort($grids, function ($a, $b) use ($has, $order) {
             $rk = fn ($g) => ($i = array_search($g['id'], $order, true)) === false ? 99 : $i;
@@ -232,10 +244,10 @@ class LessonBuilder
         return $grids[0];
     }
 
-    private function defaultGrid(string $part, array $previousTypes): array
+    private function defaultGrid(string $trilha, string $part, array $previousTypes): array
     {
         $order = self::PART_ORDER[$part] ?? [];
-        $grids = $this->grids();
+        $grids = $this->grids($trilha);
         // A C lesson is the unit's simulation: always the Simulation grid (2026-11-25 — 4C lost it on overlap).
         foreach ($grids as $g) if ($part === 'C' && $g['id'] === 'simulation') return $g;
         usort($grids, function ($a, $b) use ($order, $previousTypes) {

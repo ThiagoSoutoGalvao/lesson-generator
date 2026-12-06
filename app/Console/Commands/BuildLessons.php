@@ -27,13 +27,13 @@ class BuildLessons extends Command
         {--no-photos : build everything except Picture Prompts / Image Match (the photo search allows 50 an hour)}
         {--photos-only : add just the missing Picture Prompts / Image Match to lessons already built}';
 
-    protected $description = 'Build Aurora Business lessons (plan, reading, presentation, grid) — activities saved hidden until approved';
+    protected $description = 'Build course lessons — Aurora Business, or Lights / Glow / Radiant one-to-one (plan, reading, presentation, grid) — activities saved hidden until approved';
 
     public function handle(LessonBuilder $builder): int
     {
         $trilha = $this->argument('trilha');
-        if (! isset(LessonDrafter::BUSINESS[$trilha])) {
-            $this->error('Only Aurora Business courses: ' . implode(', ', array_keys(LessonDrafter::BUSINESS)));
+        if (! LessonDrafter::buildable($trilha)) {
+            $this->error('Courses it can build: ' . implode(', ', [...array_keys(LessonDrafter::BUSINESS), ...array_keys(LessonDrafter::GENERAL)]));
             return self::FAILURE;
         }
         $owner = User::where('email', $this->option('owner'))->first();

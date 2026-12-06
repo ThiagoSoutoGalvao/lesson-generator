@@ -53,13 +53,15 @@ and **ad / noticeboard** are proposed (mockup first).
 | Unit | A — input | B — practice | C — real-life task |
 |---|---|---|---|
 | **1** Hello! | I / you + *to be* (I'm, you're, are you?), my / your, the alphabet (spell your name) · Reading: a new student's first message in a class group chat | Numbers + age, countries and nationalities · Reading: welcome cards on a language-school noticeboard | Favourite things + class expressions · **Task:** meet someone new at a party (name, spell it, age, country, favourites) |
-| **2** People | he / she / it + *is* (all forms), jobs · Reading: magazine "Meet the team" profiles of a small café | his / her / its, email address, phone number · Reading: a club's contact list | "How are you?" + feelings · **Task:** fill in a gym sign-up form, then chat at the door |
+| **2** People | he / she / it + *is* (all forms), jobs · Reading: magazine "Meet the team" profiles of a small café | his / her / its, email address, phone number · Reading: a club secretary's email introducing new members | "How are you?" + feelings · **Task:** join a gym — give your details at reception, chat with a member |
 | **3** Right now | Everyday verbs (eat, work, live, study, watch, read, wear) + present continuous I / you · Reading: "What are you doing?" chat thread | Present continuous he / she / they, questions · Reading: photos from a party | Clothes and accessories (+ state verbs if they come up) · **Task:** describe people in photos: who, what they're wearing, what they're doing |
 | **4** My week | Routine verbs, days, time · Reading: a nurse's week of night shifts (blog) | Present simple I / you / we / they (no 3rd person), frequency · Reading: "What do you have for breakfast?" | Food and drinks · **Task:** at the café — order, and agree a day and time to meet |
 | **5** Family and friends | Present simple 3rd person (works, doesn't, does she?) · Reading: magazine "A day in the life of a farmer" | Object pronouns (me, him, her, us, them) · Reading: an email about my family | Personality adjectives · **Task:** describe a friend or family member |
 | **6** I can do it! | *can* (all forms) + new verbs · Reading: a talent-show poster + entries | Adverbs of manner (well, fast, slowly, carefully) · Reading: a dog-training class report | Rules (can / can't) · **Task:** read the gym rules (signs), then explain them to a new member |
 | **7** Home and town | *There is / there are* + parts of a house · Reading: an apartment ad | Places in a city + prepositions of place · Reading: "Our neighbourhood" guide | Present continuous + places (my son is playing football at school) · **Task:** "Where is everyone?" — describe a busy Saturday in town |
 | **8** Plans | Future time expressions + *going to* · Reading: weekend plans in a group chat | *will* (offers, promises, quick decisions) · Reading: emails planning a birthday party | Free time and holidays · **Task:** plan a party together |
+
+The detailed unit plans the builder follows are `docs/lights/units/lights-01.md` … `-08.md`.
 
 ## 6. Cost and order
 

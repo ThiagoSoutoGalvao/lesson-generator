@@ -19,19 +19,46 @@ class LessonDrafter
     public const BUSINESS = ['FirstSteps' => 'first-steps', 'EverydayBusiness' => 'everyday-business', 'TakeTheLead' => 'take-the-lead'];
     public const LEVEL    = ['FirstSteps' => 'A2', 'EverydayBusiness' => 'B1', 'TakeTheLead' => 'B2'];
 
+    // General courses (2026-12-07, the Lights rebuild): no company or cast, a text type that fits each lesson, taught
+    // one-to-one. Unit plans can live in docs/<dir>/units/<dir>-NN.md (written by hand), like the business ones.
+    public const GENERAL = [
+        'Lights'  => ['level' => 'A1', 'dir' => 'lights'],
+        'Glow'    => ['level' => 'B1', 'dir' => 'glow'],
+        'Radiant' => ['level' => 'B2', 'dir' => 'radiant'],
+    ];
+
     public function __construct(private ClaudeService $claude) {}
 
-    /** The unit's syllabus lines (resources/js/data/businessToc.json, shared with the app). */
+    public static function isBusiness(string $trilha): bool
+    {
+        return isset(self::BUSINESS[$trilha]);
+    }
+
+    /** A course lessons:build can make: the business modules and the general courses. */
+    public static function buildable(string $trilha): bool
+    {
+        return self::isBusiness($trilha) || isset(self::GENERAL[$trilha]);
+    }
+
+    public static function level(string $trilha): string
+    {
+        return self::LEVEL[$trilha] ?? self::GENERAL[$trilha]['level'];
+    }
+
+    /** The unit's syllabus lines (resources/js/data/businessToc.json / trilhaToc.json, shared with the app). */
     public static function syllabus(string $trilha, int $lesson): string
     {
         static $toc = null;
-        $toc ??= json_decode(file_get_contents(resource_path('js/data/businessToc.json')), true);
+        $toc ??= json_decode(file_get_contents(resource_path('js/data/businessToc.json')), true)
+            + json_decode(file_get_contents(resource_path('js/data/trilhaToc.json')), true);
         return implode("\n", $toc[$trilha][(string) $lesson] ?? []);
     }
 
     public function unitPlan(int $userId, string $trilha, int $lesson): ?string
     {
-        $file = base_path(sprintf('docs/aurora-business/units/%s-%02d.md', self::BUSINESS[$trilha], $lesson));
+        $file = self::isBusiness($trilha)
+            ? base_path(sprintf('docs/aurora-business/units/%s-%02d.md', self::BUSINESS[$trilha], $lesson))
+            : base_path(sprintf('docs/%1$s/units/%1$s-%2$02d.md', self::GENERAL[$trilha]['dir'], $lesson));
         if (is_file($file)) {
             return mb_substr(file_get_contents($file), 0, 3000);
         }
@@ -49,6 +76,9 @@ class LessonDrafter
     /** A new unit's plan (company, cast, what's new in A / B / C), saved in the unit's brief. Returns the plan text. */
     public function writeUnitPlan(int $userId, string $trilha, int $lesson, string $by = 'Thiago'): string
     {
+        if (! self::isBusiness($trilha)) {
+            return $this->writeGeneralUnitPlan($userId, $trilha, $lesson, $by);
+        }
         $cefr = self::LEVEL[$trilha];
         $used = $this->usedCompanies($userId, $trilha, $lesson);
         $prompt = "Plan unit {$lesson} of an Aurora Business course ({$cefr}), taught as three 60-minute lessons A / B / C to a small group of 2–4 adults: "
@@ -93,6 +123,9 @@ TXT;
      */
     public function draft(int $userId, string $trilha, int $lesson, string $part, string $syllabus, ?string $earlier, ?array $redo = null): array
     {
+        if (! self::isBusiness($trilha)) {
+            return $this->draftGeneral($userId, $trilha, $lesson, $part, $syllabus, $earlier, $redo);
+        }
         $cefr = self::LEVEL[$trilha];
         $code = "{$lesson}{$part}";
         $plan = $this->unitPlan($userId, $trilha, $lesson);
@@ -128,7 +161,13 @@ Rules:
 - Plain English the teacher can edit. No markdown.
 TXT;
 
-        $data = $this->askJsonTwice([['type' => 'text', 'text' => $ctx . "\n" . $rules]]);
+        return $this->draftFields([['type' => 'text', 'text' => $ctx . "\n" . $rules]], $cefr);
+    }
+
+    /** The draft's JSON → the two tools' fields (shared by business and general drafts). */
+    private function draftFields(array $content, string $cefr): array
+    {
+        $data = $this->askJsonTwice($content);
         $r = $data['reading'] ?? [];
         $p = $data['presentation'] ?? [];
         $cut = fn ($s, $n) => mb_substr(trim(is_array($s) ? implode(', ', $s) : (string) $s), 0, $n);
@@ -149,6 +188,80 @@ TXT;
                 'slides' => max(4, min(10, (int) ($p['slides'] ?? 6))),
             ],
         ];
+    }
+
+    /** A general course's unit plan (no company, no cast): language, vocabulary, mistakes and what each lesson does. */
+    private function writeGeneralUnitPlan(int $userId, string $trilha, int $lesson, string $by): string
+    {
+        $cefr = self::level($trilha);
+        $prompt = "Plan unit {$lesson} of a general English course for adults ({$cefr}), taught one-to-one (one student and the teacher) as three 60-minute lessons A / B / C: "
+            . "A = input, B = practice, C = a real-life task (a short role-play or simulation from everyday life). Unit syllabus:\n" . self::syllabus($trilha, $lesson) . "\n"
+            . <<<TXT
+
+Return JSON:
+{"language": "the unit's target language", "vocabulary": "8–12 words or phrases",
+ "mistakes": "2–3 common mistakes with this language, written as wrong → right",
+ "A": "lesson A: the language that is NEW in A, and the reading — its text type (chat, email, magazine profile, blog post, interview, ad, story…) and topic", "B": "the same for B (new language, not A's again, a different text type)", "C": "the same for C, ending in the real-life task"}
+Rules: split the syllabus over A, B and C so each lesson adds something new; no recurring characters across lessons; never mention the student's nationality or first language; plain English, no markdown.
+TXT;
+        for ($try = 1; ; $try++) {
+            $d = $this->askJsonTwice([['type' => 'text', 'text' => $prompt]]);
+            $missing = array_values(array_filter(['A', 'B', 'C'], fn ($k) => ! filled($d[$k] ?? null)));
+            if (! $missing) break;
+            if ($try >= 2) throw new RuntimeException("Claude's unit plan for unit {$lesson} is missing “{$missing[0]}”.");
+        }
+        $s = fn ($v, $n = 600) => mb_substr(trim(is_array($v) ? implode(', ', $v) : (string) $v), 0, $n);
+        TrilhaLessonBrief::updateOrCreate(
+            ['user_id' => $userId, 'trilha' => $trilha, 'trilha_lesson' => $lesson],
+            [
+                'target_language' => $s($d['language'] ?? ''),
+                'vocabulary'      => $s($d['vocabulary'] ?? ''),
+                'level_notes'     => 'Common mistakes: ' . $s($d['mistakes'] ?? ''),
+                'part_plans'      => ['A' => $s($d['A'], 1200), 'B' => $s($d['B'], 1200), 'C' => $s($d['C'], 1200)],
+                'updated_by'      => $by,
+            ],
+        );
+        return (string) $this->unitPlan($userId, $trilha, $lesson);
+    }
+
+    /** The Reading Text + Presentation fields for a general-course lesson (one-to-one, a text type per lesson). */
+    private function draftGeneral(int $userId, string $trilha, int $lesson, string $part, string $syllabus, ?string $earlier, ?array $redo): array
+    {
+        $cefr = self::level($trilha);
+        $code = "{$lesson}{$part}";
+        $plan = $this->unitPlan($userId, $trilha, $lesson);
+        $unitSoFar = $this->unitSoFar($userId, $trilha, $lesson, $part);
+
+        $ctx = "Course: general English for adults, {$cefr} level, one-to-one. Lesson {$code} (unit {$lesson}, lesson {$part} of A / B / C: A = input, B = practice, C = a real-life task).\n";
+        $ctx .= "Unit syllabus:\n" . trim($syllabus) . "\n";
+        if ($plan) $ctx .= "\nThe unit plan (follow it: what is new in each lesson, the text type of each reading):\n{$plan}\n";
+        if ($unitSoFar) $ctx .= "\nThis unit's earlier lessons (build on them; don't repeat their language, topic or text type):\n{$unitSoFar}\n";
+        if (filled($earlier)) $ctx .= "\nThe course's recent lessons (don't repeat their topics):\n" . trim($earlier) . "\n";
+        if ($redo) {
+            $note = trim((string) ($redo['note'] ?? '')) ?: 'It did not work well in class. Make it clearer and more natural.';
+            $ctx .= "\nThe teacher asked for a NEW version of this lesson's {$redo['what']}. Keep the same target language, "
+                . "but write a different, better one. What the teacher wants changed: {$note}\nThe current {$redo['what']} (don't repeat it):\n"
+                . mb_substr(trim((string) $redo['text']), 0, 1800) . "\n";
+        }
+        $short = in_array($cefr, ['A1', 'A2'], true)
+            ? " At {$cefr} the reading is short (about 80–150 words), with short sentences and only the language taught so far."
+            : '';
+
+        $rules = <<<TXT
+You plan general English lessons for adults. Draft the prompts a teacher will paste into two tools that write the lesson's core material: a Reading Text and a Presentation. Return JSON:
+{"reading": {"topic": "...", "vocabulary": "...", "paragraphs": 3, "extra": "..."}, "presentation": {"topic": "...", "extra": "...", "slides": 6}}
+
+Rules:
+- Something new every lesson: introduce the language that is new in lesson {$code} (from the unit plan if there is one, otherwise the right step of the unit's syllabus for lesson {$part}). Don't re-teach what the unit's earlier lessons already taught.
+- Pick the text type that fits the language (a chat, an email, a magazine profile, a blog post, an interview, an ad, a short story), with its own people and topic — no recurring characters from other lessons. Everyday adult life: home, friends, work, food, travel, free time.{$short}
+- The reading reads naturally from start to finish. Never a calendar, timetable, table or form. A chat is written as one message per paragraph, "Name: message". An email is its own paragraph with "From: …", "To: …", "Subject: …" on three lines, an empty line, the greeting on its own line, the body, an empty line, the sign-off and the name on their own lines. Say this in reading.extra when it applies.
+- The class is one-to-one: one student and the teacher.
+- Never mention the student's nationality or first language. Say "common mistakes", not whose mistakes.
+- reading.topic: a short title + a one-line premise, under 150 characters. reading.vocabulary: 6–10 comma-separated words or phrases at {$cefr} level that the lesson needs. reading.paragraphs: 2–5. reading.extra: under 2 short paragraphs and under 1200 characters: the text type and voice, the target language to include (several times, in natural sentences), "use every target word at least once", what to avoid, how to end.
+- presentation.topic: the language point as a short title, under 120 characters. presentation.extra: under 1200 characters: "{$cefr} level" (the tool has no level setting), the forms to teach with examples from the reading, a slide of common mistakes, short check questions for the student. presentation.slides: 5–7.
+- Plain English the teacher can edit. No markdown.
+TXT;
+        return $this->draftFields([['type' => 'text', 'text' => $ctx . "\n" . $rules]], $cefr);
     }
 
     /** One retry when Claude's reply isn't valid JSON (2026-11-26: a build stopped at EB 9A on one bad reply). */
