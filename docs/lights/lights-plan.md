@@ -1,6 +1,6 @@
 # Lights — rebuild plan (draft)
 
-Started 2026-12-07. Status: **draft for Thiago to decide on.** Nothing is built or deleted yet.
+Started 2026-12-07. Status: **plan agreed 2026-12-07** (decisions in §7). Nothing is built or deleted yet.
 
 ## 1. Why and what
 
@@ -30,7 +30,7 @@ have something to open.
   **C = a real-life task** (a short role-play / simulation that uses everything from A and B).
 - Per lesson: **reading** (A1: 2–4 short paragraphs, mostly 3–8-word sentences, present simple / "to be" / "can")
   + **presentation** (5–6 slides, examples from the reading, a "common mistakes" slide) + **6 activities**
-  (1 warmer · 3 practice · 2 production), about 8–10 items each.
+  (1 warmer · 3 practice · 2 production), about 8 items each, one-to-one.
 - A1-friendly formats first: Match Pairs, Image Vocab Match, Flashcards, Unjumble, Quiz, Signs & Notices,
   Picture Prompts, Dialog Gap-Fill; production = Role-play with "You can say…" starters, Picture Prompts,
   Mini Presentation.
@@ -70,10 +70,10 @@ searches an hour), so they run in a later photo pass.
 Order: (1) teach `lessons:build` general courses → (2) back up → (3) Unit 1: delete old, build, Thiago reviews →
 (4) units 2–8 in one run → (5) set the students' "Taught up to".
 
-## 7. Decisions for Thiago
+## 7. Decided (2026-12-07)
 
-1. Delete the old Lights work (with the backup and the 24 attempts lost from Progress)? Unit by unit, or all at once?
-2. Groups or one-to-one? (Changes the role-plays and how many items each activity has.)
-3. The Sunny Street storyline and cast — keep, or another idea?
-4. Is Lights still general English, or does it also become the beginner step before First Steps (the "Business
-   Starter" idea in `docs/aurora-business/beginner-prep-plan.md`)?
+1. **Old work goes unit by unit**, after one full backup: each old unit is deleted just before its new version is
+   built.
+2. **One-to-one** (teacher + student roles, about 8 items per activity), like Radiant and Speakout B1.
+3. **Sunny Street** storyline and cast kept.
+4. **Lights stays general English.** A Business Starter for business beginners is a separate idea for later.
