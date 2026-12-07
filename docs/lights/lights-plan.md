@@ -1,7 +1,9 @@
 # Lights — rebuild plan (draft)
 
 Started 2026-12-07. Status: **plan agreed 2026-12-07** (decisions in §7). Built with `lessons:build Lights <unit> --parts=<A|B|C>`, lesson by
-lesson. **Done:** old Unit 1 deleted (8 activities, 14 attempts; backup `backups/lights_backup_2026-12-07.json`) · 1A built live.
+lesson. **Done (2026-12-07/08):** all 8 units rebuilt live (24 lessons), old work deleted unit by unit (81 activities, 24
+attempts; backup `backups/lights_backup_2026-12-07.json`). Units 1–7 approved; unit 8 hidden for review. Photo
+formats for 6A, 7A, 8A were added by a later `--photos-only` pass (Unsplash demo key: 50 searches an hour).
 
 ## 1. Why and what
 
