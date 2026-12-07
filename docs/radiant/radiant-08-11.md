@@ -3,7 +3,7 @@
 Planned 2026-12-01 with the same structure as Lesson 7 (A input · B practice · C a realistic task), for a one-to-one
 B2 student. The plans to build from are `scratchpad/qa_2026-09/radiant{8,9,10,11}_plan.json`, run with
 `build_from_plan.php` (see `radiant-07.md`). Activities are saved **hidden from students** until the teacher presses
-Approve. **8A built on the live site 2026-12-03** (ids 1820–1826, `radiant8A_plan.json`); 8B, 8C and L9–L11 not built yet.
+Approve. **8A built on the live site 2026-12-03** (ids 1820–1826, `radiant8A_plan.json`); **8B and 8C built 2026-12-08** (ids 2139–2153, `radiant8BC_plan.json`); L9–L11 not built yet.
 
 Storyline: the shared flat continues. L8 the house meeting's aftermath, L9 the missing birthday cake, L10 Clara moves
 out and Sam moves in, L11 Sam's voice-to-text mix-ups.
