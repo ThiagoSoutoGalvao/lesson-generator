@@ -6,6 +6,7 @@
 // back to the other one if the lesson doesn't have it) and the Instructions sent to Claude (≤ 1000 characters).
 // 6 slots per grid (1 warmer, 3 practice, 2 production); the teacher unticks any they don't want before building.
 // `courses`: 'business' (Aurora Business, light formats only, group wording) or 'general' (Lights / Glow / Radiant).
+// `general` (2026-12-07): the slot's one-to-one Instructions for a general course, where `prompt` talks about a group.
 
 import { LIGHT_TYPES, isBusinessCourse } from '@/lib/uiTheme';
 
@@ -25,9 +26,9 @@ export function gridsFor(trilha) {
         .filter(g => g.slots.length > 0);
 }
 
-/** The Instructions for a slot, with group wording on a business course. */
+/** The Instructions for a slot: group wording on a business course; a general course uses the one-to-one `general` version. */
 export function slotPrompt(slot, trilha) {
-    return isBusinessCourse(trilha) ? (slot.prompt + GROUP).slice(0, 1000) : slot.prompt;
+    return isBusinessCourse(trilha) ? (slot.prompt + GROUP).slice(0, 1000) : (slot.general ?? slot.prompt);
 }
 
 /**

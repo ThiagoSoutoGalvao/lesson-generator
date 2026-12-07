@@ -12,7 +12,8 @@
         "stage": "warmer",
         "type": "picture_prompts",
         "source": "reading",
-        "prompt": "A short warm-up: 3 picture prompts that bring up the topic of the reading before students read it, each with a simple question and 3 sentence starters."
+        "prompt": "A short warm-up: 3 picture prompts that bring up the topic of the reading before students read it, each with a simple question and 3 sentence starters.",
+        "general": "A short warm-up: 3 picture prompts that bring up the topic of the reading before the student reads it, each with a simple question and 3 sentence starters."
       },
       {
         "stage": "practice",
@@ -36,7 +37,8 @@
         "stage": "production",
         "type": "discussion_questions",
         "source": "reading",
-        "prompt": "Generate 8 discussion questions that connect the reading to the students’ own lives and work, each with 2 follow-up prompts, using the reading’s vocabulary."
+        "prompt": "Generate 8 discussion questions that connect the reading to the students’ own lives and work, each with 2 follow-up prompts, using the reading’s vocabulary.",
+        "general": "Generate 8 conversation questions for the teacher to ask the student, connecting the reading to the student’s own life, each with 2 follow-up prompts, using the reading’s vocabulary."
       },
       {
         "stage": "production",
@@ -71,25 +73,29 @@
         "stage": "practice",
         "type": "error_correction",
         "source": "presentation",
-        "prompt": "Write 10 sentences, each with one typical mistake with the presentation’s target language, for students to correct."
+        "prompt": "Write 10 sentences, each with one typical mistake with the presentation’s target language, for students to correct.",
+        "general": "Write 10 sentences, each with one typical mistake with the presentation’s target language, for the student to correct."
       },
       {
         "stage": "practice",
         "type": "unjumble",
         "source": "presentation",
-        "prompt": "Create 10 useful sentences that use the presentation’s target language for students to put in order."
+        "prompt": "Create 10 useful sentences that use the presentation’s target language for students to put in order.",
+        "general": "Create 10 useful sentences that use the presentation’s target language for the student to put in order."
       },
       {
         "stage": "production",
         "type": "discussion_questions",
         "source": "presentation",
-        "prompt": "Create a “Find someone who…” speaking task: 10 prompts that make students ask each other questions with the presentation’s target language, each with 2 follow-up questions."
+        "prompt": "Create a “Find someone who…” speaking task: 10 prompts that make students ask each other questions with the presentation’s target language, each with 2 follow-up questions.",
+        "general": "Create an interview for the teacher and the student: 10 questions they ask each other with the presentation’s target language (the student asks the teacher too), each with 2 follow-up questions. Never “Find someone who…” — there is only one student."
       },
       {
         "stage": "production",
         "type": "mini_presentation",
         "source": "presentation",
-        "prompt": "Create 4 short talk topics where students talk about their own work using the presentation’s target language, each with 4 steps."
+        "prompt": "Create 4 short talk topics where students talk about their own work using the presentation’s target language, each with 4 steps.",
+        "general": "Create 4 short talk topics where the student talks about their own life using the presentation’s target language, each with 4 steps."
       }
     ]
   },
@@ -136,7 +142,8 @@
         "stage": "production",
         "type": "story_builder",
         "source": "reading",
-        "prompt": "Create 4 stories set in an office like the one in the reading that the group builds by asking and answering questions, each answer using one of the reading’s words."
+        "prompt": "Create 4 stories set in an office like the one in the reading that the group builds by asking and answering questions, each answer using one of the reading’s words.",
+        "general": "Create 4 stories set in a place like the one in the reading that the student builds by answering the teacher’s questions, each answer using one of the reading’s words."
       }
     ]
   },
@@ -165,13 +172,15 @@
         "stage": "practice",
         "type": "unjumble",
         "source": "presentation",
-        "prompt": "Create 10 useful sentences from the lesson’s target language for students to put in order."
+        "prompt": "Create 10 useful sentences from the lesson’s target language for students to put in order.",
+        "general": "Create 10 useful sentences from the lesson’s target language for the student to put in order."
       },
       {
         "stage": "practice",
         "type": "error_correction",
         "source": "presentation",
-        "prompt": "Write 10 short lines from a conversation in the lesson’s situation, each with one typical mistake with the lesson’s target language, for students to correct."
+        "prompt": "Write 10 short lines from a conversation in the lesson’s situation, each with one typical mistake with the lesson’s target language, for students to correct.",
+        "general": "Write 10 short lines from a conversation in the lesson’s situation, each with one typical mistake with the lesson’s target language, for the student to correct."
       },
       {
         "stage": "production",
@@ -183,7 +192,8 @@
         "stage": "production",
         "type": "story_builder",
         "source": "reading",
-        "prompt": "Create 4 stories about a day in the lesson’s situation that went wrong, which the group builds by asking and answering questions with the lesson’s target language."
+        "prompt": "Create 4 stories about a day in the lesson’s situation that went wrong, which the group builds by asking and answering questions with the lesson’s target language.",
+        "general": "Create 4 stories about a day in the lesson’s situation that went wrong, which the student builds by answering the teacher’s questions with the lesson’s target language."
       }
     ]
   },
@@ -224,13 +234,15 @@
         "stage": "production",
         "type": "mini_presentation",
         "source": "presentation",
-        "prompt": "Create 4 short talk topics linked to the lesson that students can talk about from their own work, each with 4 steps."
+        "prompt": "Create 4 short talk topics linked to the lesson that students can talk about from their own work, each with 4 steps.",
+        "general": "Create 4 short talk topics linked to the lesson that the student can talk about from their own life, each with 4 steps."
       },
       {
         "stage": "production",
         "type": "discussion_questions",
         "source": "reading",
-        "prompt": "Generate 8 discussion questions that connect the reading to the students’ own work, each with 2 follow-up prompts."
+        "prompt": "Generate 8 discussion questions that connect the reading to the students’ own work, each with 2 follow-up prompts.",
+        "general": "Generate 8 conversation questions for the teacher to ask the student, connecting the reading to the student’s own life, each with 2 follow-up prompts."
       }
     ]
   },

@@ -109,7 +109,7 @@ class LessonBuilder
             $src = $slot['source'] === 'presentation' ? ($pres ?? $reading) : ($reading ?? $pres);
             try {
                 $source = ActivityMaker::withEarlier(\App\Support\LessonMaterial::sourceFor($src) ?? throw new \RuntimeException('the lesson material has no text'), $earlier);
-                $content = $this->maker->make($slot['type'], $source, mb_substr($slot['prompt'] . self::classNote($trilha), 0, 1000), $level, LessonDrafter::isBusiness($trilha), $userId);
+                $content = $this->maker->make($slot['type'], $source, self::slotPrompt($trilha, $slot), $level, LessonDrafter::isBusiness($trilha), $userId);
                 $a = $this->save($userId, $trilha, $lesson, $part, $slot['type'], $slot['stage'], $content, $content['topic'] ?? $content['title'] ?? '', false);
                 $this->say("  ✓ {$slot['stage']} {$a->name}");
                 $made++;
@@ -155,7 +155,7 @@ class LessonBuilder
             if ($fromId && $src->id !== $fromId) continue;
             try {
                 $source = ActivityMaker::withEarlier(\App\Support\LessonMaterial::sourceFor($src) ?? throw new \RuntimeException('the lesson material has no text'), $earlier);
-                $content = $this->maker->make($a->type, $source, mb_substr($slot['prompt'] . self::classNote($trilha), 0, 1000), $level, LessonDrafter::isBusiness($trilha), $userId);
+                $content = $this->maker->make($a->type, $source, self::slotPrompt($trilha, $slot), $level, LessonDrafter::isBusiness($trilha), $userId);
                 $a->update(['content' => $content]);
                 $this->say("  ✓ {$a->name} — " . $this->countOf($content) . ' items');
                 $done++;
@@ -200,9 +200,12 @@ class LessonBuilder
         return sprintf('%s L%02d%s · %s · %s', self::LABEL[$trilha] ?? mb_strtoupper($trilha), $lesson, $part, self::TYPE_LABELS[$type] ?? $type, $focus);
     }
 
-    private static function classNote(string $trilha): string
+    /** A slot's Instructions: group wording on a business course; on a general one, its one-to-one version (`general`). */
+    private static function slotPrompt(string $trilha, array $slot): string
     {
-        return LessonDrafter::isBusiness($trilha) ? self::GROUP : self::ONE_TO_ONE;
+        return LessonDrafter::isBusiness($trilha)
+            ? mb_substr($slot['prompt'] . self::GROUP, 0, 1000)
+            : mb_substr(($slot['general'] ?? $slot['prompt']) . self::ONE_TO_ONE, 0, 1000);
     }
 
     private function say(string $line): void
