@@ -130,7 +130,7 @@
         "stage": "practice",
         "type": "flashcards",
         "source": "reading",
-        "prompt": "Create 12 flashcards with the reading’s key words and phrases, each with a short example sentence about work."
+        "prompt": "Create 12 flashcards with the reading’s key words and phrases, each with a short example sentence about work.", "general": "Create 12 flashcards with the reading’s key words and phrases, each with a short example sentence on the reading’s topic or from everyday life."
       },
       {
         "stage": "production",
