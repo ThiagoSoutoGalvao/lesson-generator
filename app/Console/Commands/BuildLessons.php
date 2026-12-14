@@ -25,7 +25,8 @@ class BuildLessons extends Command
         {--refill : remake the existing activities with the current grid instructions instead of building}
         {--only= : with --refill, just these formats (comma-separated, e.g. picture_prompts,image_vocab_match)}
         {--no-photos : build everything except Picture Prompts / Image Match (the photo search allows 50 an hour)}
-        {--photos-only : add just the missing Picture Prompts / Image Match to lessons already built}';
+        {--photos-only : add just the missing Picture Prompts / Image Match to lessons already built}
+        {--grid= : use this grid (reading, grammar, vocabulary, simulation, check, transform) instead of the automatic choice}';
 
     protected $description = 'Build course lessons — Aurora Business, or Lights / Glow / Radiant one-to-one (plan, reading, presentation, grid) — activities saved hidden until approved';
 
@@ -43,6 +44,7 @@ class BuildLessons extends Command
         }
         $from = (int) $this->argument('from');
         $to = (int) ($this->argument('to') ?? $from);
+        $builder->forceGrid = $this->option('grid') ?: null;
         $log = function (string $line) { $this->line('[' . now()->format('H:i:s') . '] ' . $line); };
 
         foreach (range($from, $to) as $unit) {

@@ -37,6 +37,9 @@ class LessonBuilder
     /** @var callable(string): void */
     private $log;
 
+    /** A grid id (data/lessonGrids.json) to use instead of the automatic choice — lessons:build --grid= (2026-12-15). */
+    public ?string $forceGrid = null;
+
     public function __construct(private ClaudeService $claude, private LessonDrafter $drafter, private ActivityMaker $maker) {}
 
     /** Builds one lesson (e.g. 4 + 'B'). Returns [made, failed] activity counts; throws if the lesson's material can't be made. */
@@ -251,6 +254,7 @@ class LessonBuilder
     {
         $order = self::PART_ORDER[$part] ?? [];
         $grids = $this->grids($trilha);
+        foreach ($grids as $g) if ($this->forceGrid && $g['id'] === $this->forceGrid) return $g;
         // A C lesson is the unit's simulation: always the Simulation grid (2026-11-25 — 4C lost it on overlap).
         foreach ($grids as $g) if ($part === 'C' && $g['id'] === 'simulation') return $g;
         usort($grids, function ($a, $b) use ($order, $previousTypes) {
