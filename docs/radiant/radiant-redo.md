@@ -22,3 +22,4 @@ Built with `lessons:build Radiant <unit> --parts=…` from `docs/radiant/units/r
 
 ## Done so far
 - 2026-12-15: plan drafted. Unit 8 topics agreed (misquotes / Beatles 1964 / Agatha Christie); `radiant-08.md` written; building 8A first.
+- 2026-12-15: old 8A deleted (7 acts, 2 attempts; backup `backups/radiant_8A_backup_2026-12-15.json`). **New 8A built live and approved** (ids 2160–2167): reading "They Never Said That" + presentation + Vocabulary-led grid (automatic: Reading-led overlapped 7C). Flashcards remade (2165) because the grid's flashcard slot said "about work" (fixed in `lessonGrids.json`, 678371f). `lessons:build --grid=` added (751e6c7) to pick a grid by hand. Helpers: `scratchpad/qa_2026-09/course_part.php list|delete|approve <Trilha> <unit> <part>`, `remake_activity.php <id> <reading id> <prompt file>`. On Railway start builds with `setsid nohup … < /dev/null &` (a plain nohup died with the SSH session). Next: 8B, 8C.
