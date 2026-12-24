@@ -23,6 +23,7 @@ class AnswerOptions
             'mc_reading'      => self::mcReading($data),
             'mc_cloze'        => self::mcCloze($data),
             'signs_notices'   => self::signs($data),
+            'odd_one_out'     => self::oddOneOut($data),
             default           => $data,
         };
     }
@@ -191,6 +192,26 @@ class AnswerOptions
             $items[$i]['answer']  = $deal[$i];
         }
         $data['items'] = $items;
+
+        return $data;
+    }
+
+    /** Odd One Out: Claude nearly always writes the odd word last (2026-12-25). */
+    private static function oddOneOut(array $data): array
+    {
+        $groups = $data['groups'] ?? [];
+        $deal   = self::deal(array_map(fn ($g) => count($g['words'] ?? []), $groups));
+        foreach ($groups as $i => $g) {
+            $words = array_values($g['words'] ?? []);
+            $odd   = array_search($g['odd_one'] ?? null, $words, true);
+            if ($odd === false) {
+                continue; // the odd word isn't one of the tiles: nothing to move
+            }
+            $others = $words;
+            unset($others[$odd]);
+            $groups[$i]['words'] = self::place($others, $words[$odd], $deal[$i]);
+        }
+        $data['groups'] = $groups;
 
         return $data;
     }
